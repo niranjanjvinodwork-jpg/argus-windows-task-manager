@@ -1,0 +1,3776 @@
+/* Homepage: the app on its own Windows desktop, then three claims with live proof. */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* First screen: the copy kept close together, so that a laptop's screen shows
+   much of the demo under it. In steps of 4 px, so that the room for the
+   language offer below closes by whole device pixels at every display scale
+   in steps of 25 % (100, 125, 150 % …): out of sight, the page is then
+   scrolled by exactly as much and nothing in view moves. */
+.hero {
+  padding-top: round(clamp(24px, 3vw, 48px), 4px);
+}
+/* For a visitor who will be offered the page in another language (languages.ts,
+   offerMark), the title starts under the offer's tab, which slides out from
+   under the header once the page has arrived: from the first frame, so that
+   nothing moves when it does. Once the offer goes without taking the visitor
+   to the other page, the room closes after it, at once where it is out of
+   sight (LanguageSwitch.tsx, closeRoom). */
+:root[data-language-offer] .hero {
+  padding-top: 60px;
+}
+@media (max-width: 640px) {
+  :root[data-language-offer] .hero {
+    padding-top: 120px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-language-offer-fold]) .hero {
+    transition: padding-top 220ms var(--ease);
+  }
+}
+.hero-copy {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+/* Under the title: Argus can take Task Manager's place, and its shortcut. */
+.hero-replace {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+  margin-top: 14px;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+}
+.hero-replace-what {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero-replace-what svg {
+  color: var(--accent);
+}
+.hero-replace-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 18px;
+  border-left: 1px solid var(--stroke-2);
+  color: var(--ink-2);
+}
+.hero-replace kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  height: 1.75em;
+  padding: 0 0.5em;
+  border: 1px solid var(--stroke-2);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface-solid);
+  color: var(--ink);
+  font: 600 0.8125em var(--font);
+}
+.hero-replace kbd:last-of-type {
+  margin-right: 4px;
+}
+/* One line where the title fits, else broken between its two parts. */
+.hero h1 {
+  font-size: clamp(2.25rem, 1.45rem + 2.3vw, 3.5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.hero h1 span {
+  display: inline-block;
+}
+.lead {
+  max-width: 34em;
+  margin-top: 12px;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  line-height: 1.6;
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+.hero .button-row {
+  align-items: center;
+  margin-top: 22px;
+}
+/* The latest release and what it needs, in two lines beside the buttons. Short
+   of room, it narrows down to 18rem and its requirements take another line. */
+.hero-meta {
+  display: grid;
+  flex: 1 1 18rem;
+  gap: 3px;
+  max-width: max-content;
+  margin-left: 8px;
+  padding-left: 20px;
+  border-left: 1px solid var(--stroke-2);
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.hero-meta a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.hero-meta a:hover {
+  color: var(--ink);
+}
+.hero-meta b {
+  margin-right: 6px;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.hero-meta-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.hero-meta-more svg {
+  transition: translate 200ms var(--ease);
+}
+.hero-meta a:hover .hero-meta-more svg {
+  translate: 2px 0;
+}
+.hero-meta span {
+  white-space: nowrap;
+}
+.hero-meta p {
+  margin: 0;
+}
+/* Under the buttons, centred, below the width at which every language has room
+   for it beside them (Russian, the longest, from about 1180 px at its widest;
+   narrowed, from 1100 px). */
+@media (max-width: 1100px) {
+  .hero-meta {
+    flex-basis: 100%;
+    max-width: none;
+    margin: 6px 0 0;
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+}
+
+/* Sponsors strip above the desktop demo (scheme 2: flat horizontal mini-cards,
+   capped at one row so the demo remains visible on the first screen). */
+.hero-sponsors {
+  margin-top: 14px;
+  text-align: center;
+}
+.hero-sponsors-head {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 20px;
+}
+.hero-sponsors-head a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.hero-sponsors-head a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-sponsors-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.hero-sponsor-card {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  width: 288px;
+  min-height: 74px;
+  padding: 12px 16px 11px;
+  border: 1px solid var(--stroke);
+  border-radius: 11px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 220ms var(--ease);
+  --sponsor-lh: 24px;
+  --sponsor-lw: 156px;
+}
+.hero-sponsor-card:hover {
+  border-color: var(--stroke-2);
+  background: var(--surface-solid);
+  transform: translateY(-2px);
+}
+.hero-sponsor-card p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hero-sponsor-go {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 180ms ease, transform 220ms var(--ease);
+}
+.hero-sponsor-card:hover .hero-sponsor-go {
+  stroke: var(--ink);
+  transform: translate(1px, -1px);
+}
+.hero:has(.hero-sponsors) .stage {
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .hero-sponsor-card {
+    width: 100%;
+  }
+}
+
+/* The desktop: a 16:9 Windows 11 screen as wide as the page, drawn at the scale
+   a 1920 × 1080 screen has on a wide page (the stage at its widest, 1600 px):
+   its resolution (--dw wide) follows the stage down to 1024 × 576, so a laptop
+   shows the demo at the size a wide screen does, and only a narrower stage
+   draws it smaller. --k turns the stage's width into that scale (tan(atan2(a,
+   b)) is a / b as a number). The window opens at five sixths of the desktop's
+   width in the middle of the work area above the 48 px taskbar, resizes from
+   its edges down to the app's minimum and maximizes over the work area
+   (DeskWindow.tsx). The demo's controls sit under the stage; full screen, the
+   stage fills the screen with a 1920 × 1080 desktop. */
+/* Registered, so that it computes to pixels on .desk, against the stage. */
+@property --dw {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1920px;
+}
+.stage {
+  --k: tan(atan2(100cqw, max(1024px, 120cqw)));
+  position: relative;
+  width: min(100% - 2 * var(--pad), 1600px);
+  aspect-ratio: 16 / 9;
+  margin: clamp(28px, 3vw, 40px) auto 64px;
+  container-type: inline-size;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: var(--wall);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 0.25);
+}
+.desk {
+  --dw: max(1024px, 120cqw);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--dw);
+  height: calc(var(--dw) * 9 / 16);
+  overflow: clip;
+  border-radius: calc(15px / var(--k));
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+}
+.stage.is-full {
+  --k: min(tan(atan2(100cqw, 1920px)), tan(atan2(100cqh, 1080px)));
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: auto;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  container-type: size;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  animation: none;
+}
+.stage.is-full .desk {
+  --dw: 1920px;
+  border-radius: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--k));
+  transform-origin: 50% 50%;
+}
+:root.is-stage-full {
+  overflow: hidden;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: var(--wall);
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 46%;
+  height: 72%;
+  border-radius: 50% 50% 46% 54% / 62% 62% 38% 38%;
+  filter: blur(36px);
+  opacity: 0.85;
+  transform-origin: 50% 100%;
+}
+.petal.p1 {
+  background: linear-gradient(160deg, var(--petal-b), var(--petal-a) 60%, transparent);
+  transform: translate(-50%, -80%) rotate(-38deg);
+}
+.petal.p2 {
+  background: linear-gradient(200deg, var(--petal-b), var(--petal-c) 65%, transparent);
+  transform: translate(-50%, -80%) rotate(34deg);
+}
+.petal.p3 {
+  background: linear-gradient(180deg, var(--petal-a), var(--petal-c) 70%, transparent);
+  transform: translate(-50%, -84%) rotate(-4deg) scale(0.9);
+  opacity: 0.7;
+}
+.petal.p4 {
+  background: radial-gradient(closest-side, var(--petal-b), transparent);
+  transform: translate(-50%, -60%) scale(1.3, 0.5);
+  opacity: 0.6;
+}
+/* Where the window opens (1600 × 900 on a 1920 × 1080 desktop); once moved or
+   resized, DeskWindow.tsx sets these on the element itself. */
+.window {
+  --wx: calc(var(--dw) / 12);
+  --wy: calc(var(--dw) * 3 / 64 - 24px);
+  --ww: calc(var(--dw) * 5 / 6);
+  --wh: calc(var(--dw) * 15 / 32);
+  position: absolute;
+  top: var(--wy);
+  left: var(--wx);
+  z-index: 1;
+  width: var(--ww);
+  height: var(--wh);
+}
+/* While the tour has the window, a clear sheet over it holds the pointer: no
+   hover inside, and the wheel scrolls the page. A press hands the window over
+   and is passed on to what is under the sheet (HeroTour.tsx). */
+.stage[data-touring] .window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+}
+/* Unopened while it waits for the demo to come alive (windowWait.ts). What it
+   holds is hidden rather than the window itself: Chrome gives a hidden element
+   none of the layers its opening animates, and then plays the opening on the
+   main thread even once it shows, where long tasks hold it. */
+:root[data-window-wait] .window > * {
+  visibility: hidden;
+}
+/* Resize borders: 8 px wide, mostly outside the frame, corners on top. */
+.win-edge {
+  position: absolute;
+  z-index: 3;
+}
+.win-edge.is-n,
+.win-edge.is-s {
+  left: 8px;
+  right: 8px;
+  height: 8px;
+  cursor: ns-resize;
+}
+.win-edge.is-e,
+.win-edge.is-w {
+  top: 8px;
+  bottom: 8px;
+  width: 8px;
+  cursor: ew-resize;
+}
+.win-edge.is-n {
+  top: -6px;
+}
+.win-edge.is-s {
+  bottom: -6px;
+}
+.win-edge.is-e {
+  right: -6px;
+}
+.win-edge.is-w {
+  left: -6px;
+}
+.win-edge.is-ne,
+.win-edge.is-nw,
+.win-edge.is-se,
+.win-edge.is-sw {
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+}
+.win-edge.is-ne {
+  top: -6px;
+  right: -6px;
+  cursor: nesw-resize;
+}
+.win-edge.is-sw {
+  bottom: -6px;
+  left: -6px;
+  cursor: nesw-resize;
+}
+.win-edge.is-nw {
+  top: -6px;
+  left: -6px;
+  cursor: nwse-resize;
+}
+.win-edge.is-se {
+  right: -6px;
+  bottom: -6px;
+  cursor: nwse-resize;
+}
+.window:has(> .argus-app.is-max, > .argus-app.is-tray) .win-edge {
+  display: none;
+}
+.window:has(> .argus-app.is-max) {
+  top: 0;
+  left: 0;
+  width: var(--dw);
+  height: calc(var(--dw) * 9 / 16 - 48px);
+}
+/* The app's window surface follows its own theme on the simulated desktop. */
+.window .a-window {
+  border-color: var(--a-frame);
+  background: var(--a-window);
+  box-shadow: var(--a-frame-shadow);
+}
+/* Mica samples the desktop wallpaper. Its colour field stays fixed in desktop
+   coordinates while only the frame and its content move. Inactive windows
+   cross-fade to the theme surface, as DWMSBT_MAINWINDOW does. */
+.window .a-window {
+  isolation: isolate;
+}
+.window .a-window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse at 57% 65%, var(--mica-petal), transparent 63%),
+    linear-gradient(135deg, var(--mica-wall), var(--mica-base) 50%, var(--mica-wall));
+  background-size: var(--dw) calc(var(--dw) * 9 / 16);
+  background-position: calc(0px - var(--wx)) calc(0px - var(--wy));
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.window .argus-app[data-active="true"] .a-window::before {
+  opacity: 1;
+}
+.window .is-max .a-window::before {
+  background-position: 0 0;
+}
+.window .argus-app {
+  --mica-base: #f6f6f6;
+  --mica-wall: color-mix(in srgb, var(--wall) 6%, var(--mica-base));
+  --mica-petal: color-mix(in srgb, var(--petal-b) 10%, var(--mica-base));
+}
+:root[data-theme="dark"] .window .argus-app:not([data-mode="light"]),
+.window .argus-app[data-mode="dark"] {
+  --mica-base: #1f2021;
+  --mica-wall: color-mix(in srgb, var(--wall) 5%, var(--mica-base));
+  --mica-petal: color-mix(in srgb, var(--petal-b) 5%, var(--mica-base));
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .window .argus-app[data-active="true"] .a-window::before {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window .a-window::before {
+    transition: none;
+  }
+}
+.window .is-max .a-window {
+  box-shadow: none;
+}
+
+/* Taskbar: the 48 px bar of Windows 11, apps in the middle. */
+.taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  background: var(--taskbar);
+  backdrop-filter: blur(40px) saturate(1.4);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+:root[data-theme="light"] .taskbar {
+  border-top-color: rgb(0 0 0 / 0.08);
+}
+.tb-weather {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+.tb-weather > span {
+  display: grid;
+}
+.tb-weather small {
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.tb-apps {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+.tb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 83ms linear;
+}
+.tb:hover,
+.tb-weather:hover,
+.tb-small:hover,
+.tb-small.is-open,
+.tb-status:hover,
+.tb-clock:hover {
+  background: rgb(255 255 255 / 0.06);
+}
+:root[data-theme="light"] :is(.tb, .tb-weather, .tb-small, .tb-status, .tb-clock):hover,
+:root[data-theme="light"] .tb-small.is-open {
+  background: rgb(0 0 0 / 0.05);
+}
+/* Running apps carry a short grey line, the window in front a longer accent one. */
+.tb.is-running::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 6px;
+  height: 3px;
+  margin-left: -3px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  transition:
+    width 200ms var(--ease-fluent),
+    margin 200ms var(--ease-fluent),
+    background-color 200ms;
+}
+.stage:has(> .desk > .window > .argus-app:is([data-window="normal"], [data-window="maximized"])) .tb-argus {
+  background: rgb(255 255 255 / 0.06);
+}
+:root[data-theme="light"] .stage:has(> .desk > .window > .argus-app:is([data-window="normal"], [data-window="maximized"])) .tb-argus {
+  background: rgb(0 0 0 / 0.05);
+}
+.stage:has(> .desk > .window > .argus-app:is([data-window="normal"], [data-window="maximized"])) .tb-argus::after {
+  width: 16px;
+  margin-left: -8px;
+  background: var(--accent);
+}
+.stage:has(> .desk > .window > .argus-app[data-window="exited"]) .tb-argus {
+  display: none;
+}
+.tb-folder,
+.tb-browser,
+.tb-terminal {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.tb-folder {
+  border-radius: 3px 3px 4px 4px;
+  background: linear-gradient(#f2c14e, #d99a22);
+}
+.tb-browser {
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3fb3e8, #1d6fd1);
+}
+.tb-terminal {
+  border-radius: 5px;
+  background: #2b2d33;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.tb-tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  margin-left: auto;
+}
+.tb-small,
+.tb-status,
+.tb-clock {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+}
+.tb-status {
+  gap: 8px;
+}
+.tb-clock {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+}
+.tb-flyout {
+  position: absolute;
+  bottom: 54px;
+  left: -36px;
+  display: flex;
+  padding: 6px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+  backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.26);
+  animation: tb-flyout 167ms var(--ease-fluent);
+}
+.tb-flyout .tb-small {
+  width: 40px;
+  justify-content: center;
+}
+@keyframes tb-flyout {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.tb-peek {
+  width: 8px;
+  height: 100%;
+  margin-left: 4px;
+  border-left: 1px solid var(--stroke-2);
+}
+
+/* Narrow portrait screens would show the desktop too small to read: the
+   README's feature demos take its place (FeatureCards.tsx), one to the page's
+   width with the next one's edge in view, swiped sideways. Hidden, the desktop
+   holds still (replica/sight.ts). Drawn 440 × 260, a demo's text keeps about
+   nine tenths of its size on a 390 px phone. */
+.feature-cards {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  .stage:has(+ .feature-cards) {
+    display: none;
+  }
+  .feature-cards {
+    display: block;
+    margin: 36px 0 56px;
+  }
+}
+.fc-track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 var(--pad) 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pad);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+.fc-track::-webkit-scrollbar {
+  display: none;
+}
+.fc-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.fc-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+}
+.fc-dark {
+  display: none !important;
+}
+:root[data-theme="dark"] .fc-light {
+  display: none !important;
+}
+:root[data-theme="dark"] .fc-dark {
+  display: block !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .fc-light {
+    display: none !important;
+  }
+  :root:not([data-theme]) .fc-dark {
+    display: block !important;
+  }
+}
+.fc-card p {
+  margin: 12px 2px 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.fc-card b {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Each dot is a 32 px target around a 6 px mark; the one on show widens. */
+.fc-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+.fc-dots button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.fc-dots button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ink-3);
+  opacity: 0.5;
+  transition:
+    width 220ms var(--ease),
+    opacity 220ms var(--ease);
+}
+.fc-dots button[aria-current="true"]::before {
+  width: 18px;
+  background: var(--accent);
+  opacity: 1;
+}
+.fc-dots button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: 8px;
+}
+.fc-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px var(--pad) 0;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Guided demo, and the controls under the stage. In full screen they take the
+   place of the taskbar's widgets, where they cover nothing of the window. */
+.tour-bar {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+/* The chapters: the one on show fills its underline as its steps go by. */
+.tour-chapters {
+  display: flex;
+  flex: none;
+  max-width: 100%;
+  height: 34px;
+  padding: 3px;
+  overflow-x: auto;
+  border: 1px solid var(--stroke-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  backdrop-filter: blur(20px);
+  scrollbar-width: none;
+}
+.tour-chapters button {
+  position: relative;
+  flex: none;
+  height: 26px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.tour-chapters button:hover {
+  color: var(--ink);
+}
+.tour-chapters button[aria-pressed="true"] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.tour-chapters button::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform 500ms var(--ease);
+}
+.stage.is-full .tour-chapters {
+  display: none;
+}
+.stage.is-full .tour-bar {
+  right:auto;
+  width:max-content;
+  max-width:calc(40% - 16px);
+  flex-wrap:nowrap;
+  justify-content:flex-start;
+  top: auto;
+  bottom: calc((100cqh - 1080px * var(--k)) / 2 + (48px * var(--k) - 34px) / 2);
+  left: calc((100cqw - 1920px * var(--k)) / 2 + 12px * var(--k));
+  transform: none;
+}
+.stage.is-full .tour-chip {min-width:0}
+.stage.is-full .tour-text {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage.is-full:has(.w-task-monitor.at-start) .tour-bar {bottom:calc((100cqh - 1080px * var(--k))/2 + 48px * var(--k) + 6px)}
+.stage.is-full .tb-weather {
+  visibility: hidden;
+}
+.tour-full {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  backdrop-filter: blur(20px);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.tour-full:hover {
+  background: var(--surface-solid);
+}
+.tour {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+/* How to take the window: beside the visitor's own pointer for a moment, as
+   it moves on the window while the tour plays (HeroTour.tsx places it). */
+.tour-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+}
+.tour-tip.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 180ms ease,
+    visibility 0s;
+}
+.tour-tip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.tour-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0 -4px;
+  opacity: 0;
+  transform: translate(50%, 40%);
+  transition:
+    transform 720ms var(--ease),
+    opacity 300ms ease;
+  will-change: transform;
+}
+.tour-cursor.is-on {
+  opacity: 1;
+}
+.tour-cursor svg {
+  position: relative;
+  z-index: 1;
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35));
+}
+.tour-cursor i {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+.tour-cursor.is-press svg {
+  animation: cursor-press 260ms var(--ease);
+}
+.tour-cursor.is-press i {
+  animation: cursor-ripple 600ms var(--ease);
+}
+@keyframes cursor-press {
+  50% {
+    transform: scale(0.82);
+  }
+}
+@keyframes cursor-ripple {
+  from {
+    opacity: 0.45;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.tour-chip {
+  display: flex;
+  flex: none;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  width: min(400px, 100%);
+  height: 34px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+  backdrop-filter: blur(20px);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.tour-chip.is-playing .tour-dot {
+  background: var(--accent);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+.tour-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tour-chip button {
+  height: 26px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.8125rem;
+}
+.tour-chip button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* What the demo is, in a tip above the bar: under the pointer, on focus, or tapped. */
+.tour-note {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  margin-right: -4px;
+}
+.tour-chip .tour-note-button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-3);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+.tour-chip .tour-note-button:hover,
+.tour-note[data-open] .tour-note-button {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.tour-note-tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  z-index: 20;
+  width: 300px;
+  padding: 10px 12px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-solid) 94%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.24);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  white-space: normal;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--ease),
+    visibility 0s linear 220ms;
+  pointer-events: none;
+}
+/* The tip's pointer, down to the button. */
+.tour-note-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-right: 1px solid var(--stroke-2);
+  border-bottom: 1px solid var(--stroke-2);
+  background: inherit;
+  transform: rotate(45deg);
+}
+.tour-note:hover .tour-note-tip,
+.tour-note-button:focus-visible + .tour-note-tip,
+.tour-note[data-open] .tour-note-tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--ease),
+    visibility 0s;
+}
+
+/* Entrance: the copy rises out of a blur, the window opens the way Windows 11
+   opens one. All of it plays on the compositor, which the main thread's long
+   tasks while the page hydrates cannot hold up: a filter animation plays on
+   the main thread, where the copy and its blur stopped mid-rise and then
+   jumped. So each part of the copy only moves, and over it two layers fade out
+   on the part's own delay: the page's colour, for its fade-in, and a backdrop
+   blur of what is under it. The part itself stays opaque: one that is not is
+   its own backdrop root, and a blur inside it would see only its text, on
+   nothing, and leave it sharp under a glow. The veil can be the page's colour
+   because the copy stands on the plain page. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span,
+  .lead,
+  .hero .button-row,
+  .hero-replace,
+  .hero-sponsors {
+    position: relative;
+    animation: hero-rise 800ms var(--ease) both;
+  }
+  :is(.hero h1 span, .lead, .hero .button-row, .hero-replace, .hero-sponsors)::before,
+  :is(.hero h1 span, .lead, .hero .button-row, .hero-replace, .hero-sponsors)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    animation: hero-clear 800ms var(--ease) backwards;
+    animation-delay: inherit;
+  }
+  /* Over the part's ink: the title's descenders reach below its 1.12 lines. */
+  :is(.hero h1 span, .lead, .hero .button-row, .hero-replace, .hero-sponsors)::before {
+    inset: 0 -0.06em -0.1em;
+    background: var(--bg);
+  }
+  /* Over most of the blur's spread around the part. A blurred and a sharp
+     image cross-faded read sharper than one blur of the same weight, so the
+     blur clears over a little longer than the part takes to rise. */
+  :is(.hero h1 span, .lead, .hero .button-row, .hero-replace, .hero-sponsors)::after {
+    inset: -12px;
+    backdrop-filter: blur(6px);
+    animation-duration: 1000ms;
+  }
+  /* Small text loses its shape to the blur sooner and regains it later than
+     the title: its blur holds longer, then clears as fast. */
+  :is(.lead, .hero .button-row, .hero-replace, .hero-sponsors)::after {
+    animation-timing-function: cubic-bezier(0.3, 0.3, 0.2, 1);
+  }
+  .hero h1 span:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .lead {
+    animation-delay: 140ms;
+  }
+  .hero .button-row {
+    animation-delay: 210ms;
+  }
+  .hero-sponsors {
+    animation-delay: 250ms;
+  }
+  .stage {
+    animation: stage-rise 900ms var(--ease) 200ms both;
+  }
+  .window {
+    animation: window-open 520ms var(--ease-fluent) 760ms both;
+  }
+  .taskbar {
+    animation: taskbar-up 600ms var(--ease-fluent) 520ms both;
+  }
+  /* Each keyframe interval of breathe steps 24 times: 12 moves a second. */
+  .wallpaper {
+    animation: breathe 18s steps(24, end) infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .wallpaper .petal {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+@keyframes hero-clear {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes stage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes window-open {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+}
+@keyframes taskbar-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+/* The wallpaper breathes by at most 7 px a second, at the corners of a
+   1920×1080 desk where it shows only its plain colour, and by about half
+   that where the petals are, under their 36 px blur. Moved 12 times a second
+   it looks as smooth as on every frame, while the desk and every backdrop
+   blur over it are composited a fraction as often: moved on every frame, the
+   drift alone kept the compositor and the GPU busy while the demo was in
+   view. The keyframes follow ease-in-out every 2 seconds. */
+@keyframes breathe {
+  from {
+    transform: scale(1) rotate(0deg);
+  }
+  11.111% {
+    transform: scale(1.00147) rotate(0.0367deg);
+  }
+  22.222% {
+    transform: scale(1.00608) rotate(0.1521deg);
+  }
+  33.333% {
+    transform: scale(1.01391) rotate(0.3477deg);
+  }
+  44.444% {
+    transform: scale(1.0243) rotate(0.6074deg);
+  }
+  55.556% {
+    transform: scale(1.0357) rotate(0.8926deg);
+  }
+  66.667% {
+    transform: scale(1.04609) rotate(1.1523deg);
+  }
+  77.778% {
+    transform: scale(1.05392) rotate(1.3479deg);
+  }
+  88.889% {
+    transform: scale(1.05853) rotate(1.4633deg);
+  }
+  to {
+    transform: scale(1.06) rotate(1.5deg);
+  }
+}
+@keyframes drift {
+  to {
+    translate: 0 -12%;
+  }
+}
+
+/* The project in figures, under the demo. */
+.stats {
+  margin-top: 40px;
+}
+.stat-band {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--stroke);
+}
+.stat-band li {
+  display: grid;
+  gap: 6px;
+  padding: 26px 28px;
+}
+.stat-band li + li {
+  border-left: 1px solid var(--stroke);
+}
+.stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.stat-label svg {
+  color: var(--ink-3);
+}
+.stat-band b {
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.stat-band small {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+
+/* Below the first screen, a section is laid out and painted only as it nears
+   the viewport; once seen, its real height is remembered. */
+.intro,
+.section,
+.cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Statement */
+.intro {
+  margin-top: clamp(112px, 12vw, 176px);
+  text-align: center;
+}
+.intro p {
+  max-width: 28em;
+  margin-inline: auto;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+.intro span,
+.section-head p span {
+  color: var(--ink-3);
+}
+/* Centred text breaks between phrases (at punctuation and spaces) rather than
+   inside a Chinese word, in lines of about equal length. */
+.lead,
+.intro p,
+.section-head p,
+.cta-inner > p,
+.fine {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Sections */
+.section {
+  margin-top: clamp(112px, 12vw, 176px);
+}
+.section-head {
+  max-width: 44em;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+.section-head h2 {
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+}
+.section-head p {
+  margin-top: 14px;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+}
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(24px);
+  transition:
+    border-color 200ms ease,
+    transform 300ms var(--ease);
+}
+.cell:hover {
+  border-color: var(--stroke-2);
+}
+.cell h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.cell > p {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.cell-curves {
+  grid-column: span 7;
+}
+.cell-accent {
+  grid-column: span 5;
+}
+.cell-keys {
+  grid-column: span 5;
+}
+.cell-native {
+  grid-column: span 7;
+  container: pipeline-card / inline-size;
+}
+.feature-grid.is-short .cell-curves {
+  grid-column: span 7;
+}
+.feature-grid.is-short .cell-keys {
+  grid-column: span 5;
+}
+.feature-grid.is-short .cell-native {
+  grid-column: 1 / -1;
+}
+
+/* Keys press on their own and the window answers. */
+.keys {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: auto;
+  padding-bottom: 28px;
+}
+/* The key's thick lower edge and its pressed tint are layers of their own,
+   so a press only moves and fades layers on the compositor. */
+.keys kbd {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 58px;
+  padding: 0 16px 3px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-family: var(--display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.16);
+}
+.keys kbd::before,
+.keys kbd::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+/* The accent at 18% over the key's own colour is the same colour as the
+   two mixed, which the press used to switch the background to. */
+.keys kbd::before {
+  inset: -1px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  opacity: 0;
+}
+.keys kbd::after {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 0 0 9px 9px;
+  background: var(--stroke-2);
+  transform-origin: bottom;
+}
+.keys kbd span {
+  display: block;
+}
+.mini-window {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 44px;
+  margin-left: 12px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 6px;
+  background: var(--glass);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.25);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .keys kbd {
+    animation: key-press 4.4s var(--ease) infinite;
+  }
+  .keys kbd::before {
+    animation: key-tint 4.4s var(--ease) infinite;
+  }
+  .keys kbd::after {
+    animation: key-edge 4.4s var(--ease) infinite;
+  }
+  .keys kbd span {
+    animation: key-label 4.4s var(--ease) infinite;
+  }
+  .keys kbd:nth-child(2),
+  .keys kbd:nth-child(2)::before,
+  .keys kbd:nth-child(2)::after,
+  .keys kbd:nth-child(2) span {
+    animation-delay: 120ms;
+  }
+  .keys kbd:nth-child(3),
+  .keys kbd:nth-child(3)::before,
+  .keys kbd:nth-child(3)::after,
+  .keys kbd:nth-child(3) span {
+    animation-delay: 240ms;
+  }
+  .mini-window {
+    animation: window-toggle 8.8s var(--ease-fluent) infinite;
+  }
+}
+@keyframes key-press {
+  0%,
+  12%,
+  30%,
+  100% {
+    transform: none;
+  }
+  18%,
+  24% {
+    transform: translateY(3px);
+  }
+}
+/* Only the pressed frames set the tint: it rises from the start of the cycle
+   and fades out over the rest, as the background colour did. */
+@keyframes key-tint {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  24% {
+    opacity: 1;
+  }
+}
+/* The thick lower edge thins from the top, as the border it replaces did. */
+@keyframes key-edge {
+  0%,
+  12%,
+  30%,
+  100% {
+    transform: none;
+  }
+  18%,
+  24% {
+    transform: scaleY(0);
+  }
+}
+/* The label sinks half the edge further: the key's face grows as it thins. */
+@keyframes key-label {
+  0%,
+  12%,
+  30%,
+  100% {
+    transform: none;
+  }
+  18%,
+  24% {
+    transform: translateY(1.5px);
+  }
+}
+@keyframes window-toggle {
+  0%,
+  22% {
+    opacity: 1;
+    transform: none;
+  }
+  28%,
+  72% {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  78%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Data flowing from the system to the screen. */
+.pipeline {
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: auto 0 0;
+  padding: 24px 0 4px;
+  list-style: none;
+}
+.pipeline li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding-inline: 6px;
+}
+/* The beam slides inside the line it travels: a moved layer, not a repaint. */
+.pipe-line {
+  position: absolute;
+  top: 22px;
+  right: 50%;
+  width: 100%;
+  margin-right: 0;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--stroke-2);
+}
+.pipe-line i {
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+  transform: translateX(-100%);
+}
+.pipe-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+}
+.pipe-node b {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  border: 1px solid var(--stroke-2);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  font-family: var(--display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+/* The node's lit ring fades in over its resting border, and its 4px halo
+   shows behind it, as the border colour and box shadow used to. */
+.pipe-node b::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  opacity: 0;
+}
+.pipe-node b::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--glow);
+  opacity: 0;
+}
+.pipe-node small {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin-top: 8px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+@container pipeline-card (max-width: 380px) {
+  .cell-native .pipeline { grid-template-columns: 1fr; gap: 16px; }
+  .pipeline li { padding-inline: 0; }
+  .pipe-node { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 16px; }
+  .pipe-node b { width: 100%; }
+  .pipe-node small { margin: 0; text-align: start; }
+  .pipe-line { left: calc(25% - 12px); right: auto; top: -9px; width: 16px; transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pipe-line i {
+    animation: beam 2.4s linear infinite;
+    animation-delay: calc(var(--i) * 300ms);
+  }
+  .pipe-node b::after {
+    animation: node-glow 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 300ms + 400ms);
+  }
+  .pipe-node b::before {
+    animation: node-halo 2.4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 300ms + 400ms);
+  }
+}
+@keyframes beam {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+@keyframes node-glow {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+/* The shadow it replaces could not blend with the node's inset highlight, so
+   it switched halfway through each stretch: on at 10% of the cycle, off at 60%. */
+@keyframes node-halo {
+  0%,
+  9.99%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  59.99% {
+    opacity: 1;
+  }
+}
+
+/* Comparison */
+.rich {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+}
+.rich.is-full {
+  grid-template-columns: 1fr;
+}
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.diff-table th,
+.diff-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid var(--stroke);
+  text-align: start;
+  vertical-align: top;
+}
+.diff-table thead th {
+  padding-block: 10px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.diff-table tbody th {
+  width: 26%;
+  font-weight: 600;
+}
+.diff-table tbody tr {
+  transition: background-color 160ms ease;
+}
+.diff-table tbody tr:hover {
+  background: var(--surface);
+}
+.yes {
+  position: relative;
+  padding-left: 38px !important;
+}
+.yes::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 23px;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+.no {
+  width: 30%;
+  color: var(--ink-3);
+}
+.demo-link {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+}
+.demo-link::after {
+  content: " ↑";
+}
+.demo-link:hover {
+  text-decoration: underline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .diff-table tbody tr {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+.drop {
+  position: sticky;
+  top: calc(var(--header) + 32px);
+}
+
+/* Questions: answers open with a smooth height change where the browser allows it. */
+/* Changelog: one row per release on a line of dots, the latest lit. */
+.releases {
+  position: relative;
+  display: grid;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.release {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 36px;
+}
+.release::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: -10px;
+  left: 199.5px;
+  width: 1px;
+  background: var(--stroke-2);
+}
+.release:last-child::before {
+  bottom: 0;
+  background: linear-gradient(var(--stroke-2), transparent);
+}
+.release::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 196px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--ink-3);
+  box-sizing: content-box;
+  translate: -2px 0;
+}
+.release.is-latest::after {
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--glow);
+}
+.release-meta {
+  display: grid;
+  justify-items: end;
+  align-content: start;
+  gap: 2px;
+  text-align: right;
+}
+.release-tag {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.release-tag:hover {
+  color: var(--accent-text);
+}
+.release-meta time {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.release-body {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+.release-body > p {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.release.is-latest .release-body > p:not(.release-counts) {
+  color: var(--ink);
+}
+.release.is-withdrawn .release-body {
+  opacity: 0.72;
+}
+.release.is-withdrawn .release-tag {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.release-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* The list eases between heights when it opens (ReleasePoints.tsx). */
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+.release-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.release-points li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+.release-points .is-feature::before {
+  background: var(--series-net);
+}
+.release-points .is-fix::before {
+  background: var(--series-cpu);
+}
+.release-points .is-performance::before {
+  background: var(--series-io);
+}
+.release-points .is-more {
+  padding: 0;
+  border: 0;
+}
+.release-points .is-more::before {
+  display: none;
+}
+.release-points .is-more button {
+  height: 100%;
+  min-height: 26px;
+  padding: 3px 11px;
+  border: 1px dashed var(--stroke-2);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+.release-points .is-more button:hover {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--stroke-2));
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.release-points .is-more button[aria-expanded="true"] {
+  border-style: solid;
+}
+.release-counts {
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.release-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-top: 8px;
+}
+
+/* Open source: the repository, its pace, building it and where to talk. */
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.cell-repo,
+.cell-community {
+  grid-column: span 5;
+}
+/* As tall as the chart beside it: the rows share the extra height. */
+.cell-repo {
+  justify-content: space-between;
+}
+.cell-activity,
+.cell-build {
+  grid-column: span 7;
+}
+.repo-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.repo-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.repo-head div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.repo-head a {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.repo-head a:hover {
+  color: var(--accent-text);
+}
+.repo-head small {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.repo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.repo-stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.repo-stats li:first-child svg {
+  color: var(--series-io);
+  fill: currentColor;
+}
+.repo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.repo-tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+}
+.repo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 18px;
+}
+.commit-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 148px;
+  margin-top: 14px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--stroke-2);
+}
+.commit-bars i {
+  flex: 1;
+  min-height: 3px;
+  height: calc(var(--h) * 100%);
+  border-radius: 3px 3px 1px 1px;
+  background: color-mix(in srgb, var(--accent) calc(35% + var(--h) * 65%), transparent);
+  transition: background-color 160ms ease;
+}
+.commit-bars i[data-empty] {
+  background: var(--surface-2);
+}
+.commit-bars i:hover {
+  background: var(--accent-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .commit-bars i {
+      transform-origin: bottom;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.1);
+  }
+}
+.commit-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.terminal {
+  margin: 6px 0 4px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 70%, #000 30%);
+  color: #e6e8ee;
+  font: 0.8125rem/1.75 var(--mono);
+}
+:root:not([data-theme="dark"]) .terminal {
+  background: #1d2027;
+}
+.terminal code {
+  display: grid;
+}
+.term-line::before {
+  content: "> ";
+  color: #6fcfff;
+}
+.term-out {
+  color: #8b90a0;
+}
+.community {
+  display: grid;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.community li + li {
+  border-top: 1px solid var(--stroke);
+}
+.community a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.community a span {
+  display: grid;
+  gap: 2px;
+}
+.community small {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.community a svg {
+  flex: none;
+  color: var(--ink-3);
+  transition: translate 200ms var(--ease);
+}
+.community a:hover b {
+  color: var(--accent-text);
+}
+.community a:hover svg {
+  translate: 3px 0;
+}
+
+/* Project support and special thanks: one card per supporter (Supporters.tsx).
+   Five lights in the colours of the supporter's avatar drift behind the
+   portrait. Each light is three nested boxes (across, up and down,
+   breathing), each on its own clock, so the field never repeats the same way
+   and never stops all at once. They change only transform; a still clip-path
+   keeps them inside the rounded card. On dark the lights add up like light
+   (screen) and a still shade keeps the words readable. */
+.cell-thanks {
+  --c0: var(--l0);
+  --c1: var(--l1);
+  --c2: var(--l2);
+  --c3: var(--l3);
+  --thanks-base: #fbfbfa;
+  --thanks-ink: #111214;
+  --thanks-ink-2: rgb(0 0 0 / 0.66);
+  --thanks-glass: rgb(255 255 255 / 0.66);
+  --thanks-glass-edge: rgb(0 0 0 / 0.07);
+  --thanks-light: 78%;
+  container: thanks / inline-size;
+  grid-column: 1 / -1;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--c0) 40%, var(--stroke-2));
+  border-radius: 20px;
+  background: var(--thanks-base);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  backdrop-filter: none;
+}
+:root[data-theme="dark"] .cell-thanks {
+  --c0: var(--d0);
+  --c1: var(--d1);
+  --c2: var(--d2);
+  --c3: var(--d3);
+  --thanks-base: #0e0f12;
+  --thanks-ink: #f6f7f9;
+  --thanks-ink-2: rgb(255 255 255 / 0.76);
+  --thanks-glass: rgb(255 255 255 / 0.08);
+  --thanks-glass-edge: rgb(255 255 255 / 0.14);
+  --thanks-light: 82%;
+  border-color: color-mix(in srgb, var(--c0) 26%, var(--stroke-2));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.cell-thanks[data-spotlight]::before {
+  background: radial-gradient(420px circle at var(--x) var(--y), color-mix(in srgb, var(--c0) 30%, transparent), transparent 60%);
+}
+.cell-thanks a {
+  text-decoration: none;
+}
+.thanks-sky,
+.thanks-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.thanks-sky {
+  clip-path: inset(0 round 19px);
+}
+:root[data-theme="dark"] .thanks-sky::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 0;
+  width: 62%;
+  height: 100%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0.16) 60%, transparent);
+}
+.thanks-grain {
+  z-index: -1;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAQAAAD9CzEMAAAJI0lEQVR42i2Y2ZLiUAxDT3ayko3s8P9/qSm556mpaiD32rJ0DKT6qKPSRqGRlpEvFzm1dm4t+upRQkvCTs+jDy25GhYSPTr1MOrWqa9GoUajvjpZNFGR6ERo1o+fDp38NNFxaNNPm97MupgYeTEACZdSOjZafTSqkw/x0qmeh5aTr3pGbv305qNJhTp0UfPRlxebDn35MvLRokUvDWxMulVQq9Olm7dWNfoKdlK99NJGr9SP5M3AyM5HCZteWsj4oZdS9SpUUCrh0VsfRmadTP4Kag5d8iM/dGr8CD5s6jmYtCqNz9T+Ft5cGlVQ8FHJoFoPTKpZGFm1adeuWX51aeGlUolGvWjiNA8FGx+++qrTi1WjWlV07DQ0urUJSoYo6EJNrwtt+nLp0EcNBzuTKlbVTCR0rDq069Goh1tvXnzVaNOmk0MF7tSjQpUGdZqVcXGwcJAz82VBRahkpqZg0KOV1idWSspHaTx+oFLOoU67VkqdvHWScuurgZaBjJFFP6tMvR41dCRK6eFRq4ZZXyXRvEopJ7luLjUkfDWEkFdyJl6adKn3ef0uKiVqlJFEyV50POysutjl27dw6mT2v/RoY6JwCdj4qtXGSklPqQ+ZHiZ2Tn7MvDUqpyUFPfqxcivF4u61Mmvh0c1HPfTx9kIpHpFdg24KLr+iVzRLmUaKEGTGS+7FqFoTkx7tdDriBiMXsz6qOFWzMqlRhV4hqjGE1+jDpLce3cp4VCvXrZxeo95atGmklsX4ItXAwpdVmWpuPiw8lMyU5Lq4tGHtWemqVKrRJJfj0qZEO4saCm6Vmj2lul0UHTo089NbBe7cKkuyIFfpsnlqcIMvPZo56FCqWSUVuWZSK103OYl6djpe6rWQsDHE7UrlsixrLSzRnZJHpTZeMVY9tXIecrUcVCqgYouGVLYAprjwpE5fMg36cusjm0mrkoQPM7syfP1HmXYe9ZRUngLbHpsKJbLU57ilLg9KVLnVrRc/Ml00Qik5qTKKULhVPauMXnzZfSv1LJT6MWrRSueDMdJqUaWOt3IKq+TkVMEcE9mFE21xmypa/2bkrY9KdVrY7UxhYgV1lHWg00sfKhHu2arXzMYeVv+Chlq9GhV8tSrh9/cFyliVqCOhjytvalg1KdVIFY5kvX9CoJNqVWR8KJnssMp4k+okQTcr1vRsLfhKcUnbnm0rUR8qn+Pkzg2X0Bq6OYQGXdysWjSr5WMHZqOkUKZUtx9QaIua7bYGrcp50+AhS8i4VWFtuFynUiUuGJlegsGTy8Wfyg465X8BxK1c7l/uSf6xkfF1SfjRUukTWmjiPrP8tgpPSYWbescw5YStMOgVg+kp3kMEjzNCP5Vy+OTE/OVaudTxotSkH28dlIJRrvXJw8jJoFs12/97VCr0wdlsa3AI+e+oQrs2dezy0F3oZKSjdEup7fsORZawQGeZDeFldbAxyjV+M2OV1VzYiT03CXPEfc+izQbCxGDrs4p6MiUcQQYpX1VyyWx3P0otsqEvtIJbd8SPH3Lw5qVEL31jRiZOMs+vLkOCHJ4fN7lWQqLBQe+8wudPZAN/sZI6Du2msjUPzHozxeMqvclVcNKoplUdc/SopdU3IrRWzwaD+pBdrVm5fUcuWR8iK6MzMxVX2LoRp1PBo8cFo1eFBTw5RJ0MIexVp0ZSuxyJVfSRDbvXQMNPObPpyGWxQdBq5c2i2kiilxwtg2NTGzmjZlaSaLst0nZ4cgVzLIzugWfA6p8c2PYj5jCFmUEJTi1Xsgc7vkpHKLbsRJdW+nisbaULmBk4OPSxUZCGDQbrVEqjdlXcxpZgQWba9IqUWmOMDlXaVOvmljPA2OhHVmrV+T+MarQHGbX8Gc7kPLALmncMV4kemjDnT5wzJ6fTKs+13bYMMVS0vHEsnY6jcJ+PjI62lzUob3Sa6zQo3ToZItyroM9BJs3EBqxbfVBEiU0616KLlJfSyOqdPqDnrSNIbpcLvYemmj/bh1Ymg17GwIdBI+aFXIkydRQYSQ5/mNrzqiMyOYspPeSBcsQuf+oi1xaBlIaFHgKtjCS6bdQ4iU3Otwy5K6cGE5J23WTsapUxk7kn4bIXlW6DohIa9Ux8XTrbIJXpVjWsWvWmZdaNKTXnVsNXORUlrUrdBnNMnrk8VLU+mDoGFRajZ52vR1MnBf62084aEbagLmJwZlPp6tLIyt+5cGyM2nQEE520rLYF35NSdUBvr1plILPr/f2bcJu5bs02D/AmEnPHrsKhoU+Q6uycs6cz2OFxYtlG/GFH5qKK0gIlM4792Z/a/5x3/lE6K8H+D15DzD0nW8BWoS8m71RvTYwqPTQqmAKrPNdt8IMRIGfkMW2bM9jZgox6OaQOgpQ7DTY3GfkK9eqFlhDvGdznkzuZ/xYj7zUjxoPbjY+V5M9CusCZ0zuO/TlIUW7rW+aKJSx3DpGhik1t4MzCCkE6HTmZTq3qlOI2HzFULV+NNP+5aeBUq1GVHk9yQhE87+C3z5zM9EEPDsTce6Q66liewgiNZkF/g9Y4Xs0QnetCRU72gTe1kYU3QK8yGuYtZ9KAkyC1wjUbJ90D729ayci5NMd8r3+uT0/DhYO+kZv+4+sdlDIe0VgRtS7+aLNRokGz3jLIutkNFpsJ6G9JMmCdpiA1Dh6NZLHRvP/87P8MmwZb1ohPfPqVgEHNsYInPMF6RseLVE2YRxrxctrYTT4qlcXYdbgks3a+/OxiKjSGUF5MfzL9M9hER1TW4LQyqNWlTIv2WI2807d6cXrXYVEW47UoC8yvPMHB5gstcOiIHfNHikZ54flFMQbekdBZ/Fxg2reWvyHS3uEStlfFVv2LnDh1mL09I9pU8bX1xbprebx5Y2/kwfBk6Xm5fntb9wIbsrMidv5iP49F27ucReoENAf20a9WmyaNdlELwUYpbwl0EY0+4RleM2sJLRwWrvwzgVeOSrtfq4/88j7ayDBgjM90qYwvP2hp6X1cbk08nqBcR6yyRwzLR97T7YunV3Ql8TtEqncApk3R+1jGGYTqUviXDEdOGzxeO2rCif1N6CDacQbs1eSclGEZBx/lsRv41wyvIN44DVxT7DQLJQ6kjjsW9puXeTqKM/K4hLr56v4H4L70LLg/akUAAAAASUVORK5CYII=") 0 0 / 48px 48px;
+  opacity: 0.45;
+}
+:root[data-theme="dark"] .thanks-grain {
+  opacity: 0.7;
+}
+/* Each light runs one closed path (a Lissajous figure, so it ends where it
+   starts), linearly, so it never stops; its breathing rides the same clock.
+   One animation per light keeps the per-frame work small. */
+.thanks-light {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  display: block;
+  width: var(--w);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) var(--thanks-light), transparent), color-mix(in srgb, var(--c) calc(var(--thanks-light) * 0.72), transparent) 35%, color-mix(in srgb, var(--c) calc(var(--thanks-light) * 0.24), transparent) 70%, transparent);
+  animation: var(--path) var(--period) linear infinite;
+}
+:root[data-theme="dark"] .thanks-light {
+  mix-blend-mode: screen;
+}
+.thanks-light-0 {
+  --c: var(--c0);
+  --w: 44%;
+  --left: -10%;
+  --top: -55%;
+  --path: thanks-l0;
+  --period: 15s;
+}
+.thanks-light-1 {
+  --c: var(--c1);
+  --w: 46%;
+  --left: 26%;
+  --top: -120%;
+  --path: thanks-l1;
+  --period: 17s;
+}
+.thanks-light-2 {
+  --c: var(--c2);
+  --w: 46%;
+  --left: 64%;
+  --top: -30%;
+  --path: thanks-l2;
+  --period: 16s;
+}
+.thanks-light-3 {
+  --c: var(--c3);
+  --w: 40%;
+  --left: 22%;
+  --top: 10%;
+  --path: thanks-l3;
+  --period: 18s;
+}
+.thanks-light-4 {
+  --c: var(--c0);
+  --w: 34%;
+  --left: 58%;
+  --top: -60%;
+  --path: thanks-l4;
+  --period: 14s;
+}
+@keyframes thanks-l0 {
+  0% {
+    transform: translate(0%, 0%) scale(1.12);
+  }
+  6.3% {
+    transform: translate(11.5%, 6.7%) scale(1.166);
+  }
+  12.5% {
+    transform: translate(21.2%, 4.2%) scale(1.205);
+  }
+  18.8% {
+    transform: translate(27.7%, -6.1%) scale(1.231);
+  }
+  25% {
+    transform: translate(30%, -18.1%) scale(1.24);
+  }
+  31.3% {
+    transform: translate(27.7%, -24.8%) scale(1.231);
+  }
+  37.5% {
+    transform: translate(21.2%, -22.2%) scale(1.205);
+  }
+  43.8% {
+    transform: translate(11.5%, -12%) scale(1.166);
+  }
+  50% {
+    transform: translate(0%, 0%) scale(1.12);
+  }
+  56.3% {
+    transform: translate(-11.5%, 6.7%) scale(1.074);
+  }
+  62.5% {
+    transform: translate(-21.2%, 4.2%) scale(1.035);
+  }
+  68.8% {
+    transform: translate(-27.7%, -6.1%) scale(1.009);
+  }
+  75% {
+    transform: translate(-30%, -18.1%) scale(1);
+  }
+  81.3% {
+    transform: translate(-27.7%, -24.8%) scale(1.009);
+  }
+  87.5% {
+    transform: translate(-21.2%, -22.2%) scale(1.035);
+  }
+  93.8% {
+    transform: translate(-11.5%, -12%) scale(1.074);
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1.12);
+  }
+}
+@keyframes thanks-l1 {
+  0% {
+    transform: translate(0%, 0%) scale(1.1);
+  }
+  6.3% {
+    transform: translate(-8.3%, -3.7%) scale(1.171);
+  }
+  12.5% {
+    transform: translate(-19.5%, -17.9%) scale(1.2);
+  }
+  18.8% {
+    transform: translate(-32%, -34.4%) scale(1.171);
+  }
+  25% {
+    transform: translate(-43.8%, -43.4%) scale(1.1);
+  }
+  31.3% {
+    transform: translate(-53.1%, -39.7%) scale(1.029);
+  }
+  37.5% {
+    transform: translate(-58.6%, -25.4%) scale(1);
+  }
+  43.8% {
+    transform: translate(-59.3%, -9%) scale(1.029);
+  }
+  50% {
+    transform: translate(-55.2%, 0%) scale(1.1);
+  }
+  56.3% {
+    transform: translate(-47%, -3.7%) scale(1.171);
+  }
+  62.5% {
+    transform: translate(-35.7%, -17.9%) scale(1.2);
+  }
+  68.8% {
+    transform: translate(-23.3%, -34.4%) scale(1.171);
+  }
+  75% {
+    transform: translate(-11.5%, -43.4%) scale(1.1);
+  }
+  81.3% {
+    transform: translate(-2.1%, -39.7%) scale(1.029);
+  }
+  87.5% {
+    transform: translate(3.3%, -25.4%) scale(1);
+  }
+  93.8% {
+    transform: translate(4.1%, -9%) scale(1.029);
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1.1);
+  }
+}
+@keyframes thanks-l2 {
+  0% {
+    transform: translate(0%, 0%) scale(1.12);
+  }
+  6.3% {
+    transform: translate(-6.5%, -15.1%) scale(1.166);
+  }
+  12.5% {
+    transform: translate(-8.2%, -27.4%) scale(1.205);
+  }
+  18.8% {
+    transform: translate(-4.6%, -29.7%) scale(1.231);
+  }
+  25% {
+    transform: translate(3.5%, -20.6%) scale(1.24);
+  }
+  31.3% {
+    transform: translate(15%, -5.5%) scale(1.231);
+  }
+  37.5% {
+    transform: translate(28.2%, 6.8%) scale(1.205);
+  }
+  43.8% {
+    transform: translate(41%, 9.1%) scale(1.166);
+  }
+  50% {
+    transform: translate(51.5%, 0%) scale(1.12);
+  }
+  56.3% {
+    transform: translate(58%, -15.1%) scale(1.074);
+  }
+  62.5% {
+    transform: translate(59.6%, -27.4%) scale(1.035);
+  }
+  68.8% {
+    transform: translate(56.1%, -29.7%) scale(1.009);
+  }
+  75% {
+    transform: translate(48%, -20.6%) scale(1);
+  }
+  81.3% {
+    transform: translate(36.4%, -5.5%) scale(1.009);
+  }
+  87.5% {
+    transform: translate(23.3%, 6.8%) scale(1.035);
+  }
+  93.8% {
+    transform: translate(10.5%, 9.1%) scale(1.074);
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1.12);
+  }
+}
+@keyframes thanks-l3 {
+  0% {
+    transform: translate(0%, 0%) scale(1.1);
+  }
+  6.3% {
+    transform: translate(-0.6%, -9.5%) scale(1.171);
+  }
+  12.5% {
+    transform: translate(-19.4%, -17%) scale(1.2);
+  }
+  18.8% {
+    transform: translate(-45.4%, -21.2%) scale(1.171);
+  }
+  25% {
+    transform: translate(-63.4%, -21.6%) scale(1.1);
+  }
+  31.3% {
+    transform: translate(-62.8%, -18%) scale(1.029);
+  }
+  37.5% {
+    transform: translate(-44%, -11.2%) scale(1);
+  }
+  43.8% {
+    transform: translate(-18%, -1.9%) scale(1.029);
+  }
+  50% {
+    transform: translate(0%, 8.2%) scale(1.1);
+  }
+  56.3% {
+    transform: translate(-0.6%, 17.7%) scale(1.171);
+  }
+  62.5% {
+    transform: translate(-19.4%, 25.2%) scale(1.2);
+  }
+  68.8% {
+    transform: translate(-45.4%, 29.4%) scale(1.171);
+  }
+  75% {
+    transform: translate(-63.4%, 29.8%) scale(1.1);
+  }
+  81.3% {
+    transform: translate(-62.8%, 26.3%) scale(1.029);
+  }
+  87.5% {
+    transform: translate(-44%, 19.4%) scale(1);
+  }
+  93.8% {
+    transform: translate(-18%, 10.1%) scale(1.029);
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1.1);
+  }
+}
+@keyframes thanks-l4 {
+  0% {
+    transform: translate(0%, 0%) scale(1.14);
+  }
+  6.3% {
+    transform: translate(7.7%, 14.1%) scale(1.194);
+  }
+  12.5% {
+    transform: translate(19.4%, 15.8%) scale(1.239);
+  }
+  18.8% {
+    transform: translate(33.1%, 4.1%) scale(1.269);
+  }
+  25% {
+    transform: translate(46.9%, -14.2%) scale(1.28);
+  }
+  31.3% {
+    transform: translate(58.7%, -28.3%) scale(1.269);
+  }
+  37.5% {
+    transform: translate(66.5%, -30%) scale(1.239);
+  }
+  43.8% {
+    transform: translate(69.3%, -18.3%) scale(1.194);
+  }
+  50% {
+    transform: translate(66.7%, 0%) scale(1.14);
+  }
+  56.3% {
+    transform: translate(58.9%, 14.1%) scale(1.086);
+  }
+  62.5% {
+    transform: translate(47.3%, 15.8%) scale(1.041);
+  }
+  68.8% {
+    transform: translate(33.5%, 4.1%) scale(1.011);
+  }
+  75% {
+    transform: translate(19.7%, -14.2%) scale(1);
+  }
+  81.3% {
+    transform: translate(8%, -28.3%) scale(1.011);
+  }
+  87.5% {
+    transform: translate(0.1%, -30%) scale(1.041);
+  }
+  93.8% {
+    transform: translate(-2.7%, -18.3%) scale(1.086);
+  }
+  100% {
+    transform: translate(0%, 0%) scale(1.14);
+  }
+}
+/* A round button in the corner: the card leads to the supporter's page. */
+.thanks-go {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--thanks-glass-edge);
+  border-radius: 50%;
+  background: var(--thanks-glass);
+  color: var(--thanks-ink);
+  transition: transform 200ms var(--ease);
+}
+.thanks-go:hover {
+  transform: translate(1px, -1px);
+}
+.thanks-go svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thanks-body {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  min-height: 228px;
+  padding: 34px 44px;
+}
+.thanks-avatar {
+  position: relative;
+  flex: none;
+  width: 124px;
+  height: 124px;
+}
+.thanks-avatar::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c0) 50%, transparent), transparent);
+}
+.thanks-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.95),
+    0 10px 30px -10px rgb(0 0 0 / 0.35);
+}
+:root[data-theme="dark"] .thanks-avatar img {
+  box-shadow:
+    0 0 0 1.5px rgb(255 255 255 / 0.4),
+    0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+.thanks-text {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+}
+.thanks-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 14px 0 9px;
+  border: 1px solid var(--thanks-glass-edge);
+  border-radius: 999px;
+  background: var(--thanks-glass);
+  color: var(--thanks-ink-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.thanks-chip b {
+  color: var(--thanks-ink);
+  font-family: var(--display);
+  font-weight: 600;
+}
+.thanks-chip i {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: var(--thanks-glass-edge);
+}
+.thanks-name {
+  margin-top: 12px;
+  color: var(--thanks-ink);
+  font-family: var(--display);
+  font-size: 2.625rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+/* The nickname as script outlines, painted through the outline file as a mask
+   (one request instead of the path twice in the HTML and its RSC payload). */
+.thanks-signature {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 2px;
+  font-size: 3.75rem;
+  background: currentColor;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+/* Forced colours would paint the background as Canvas, the page's own colour,
+   and the name would vanish; draw it in the text colour instead. */
+@media (forced-colors: active) {
+  .thanks-signature {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+.thanks-note {
+  margin-top: 10px;
+  color: var(--thanks-ink-2);
+  font-size: 1rem;
+}
+@container thanks (max-width: 720px) {
+  .thanks-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 24px 26px;
+  }
+  .thanks-avatar {
+    width: 92px;
+    height: 92px;
+  }
+  .thanks-name {
+    font-size: 1.875rem;
+  }
+  .thanks-signature {
+    font-size: 2.875rem;
+  }
+  .thanks-chip {
+    height: auto;
+    min-height: 30px;
+    padding-block: 4px;
+    white-space: normal;
+  }
+  /* A narrow card is tall: larger lights, spread down it. */
+  .thanks-light-0 {
+    --w: 86%;
+    --left: -28%;
+    --top: -12%;
+  }
+  .thanks-light-1 {
+    --w: 80%;
+    --left: 36%;
+    --top: -26%;
+  }
+  .thanks-light-2 {
+    --w: 86%;
+    --left: 28%;
+    --top: 42%;
+  }
+  .thanks-light-3 {
+    --w: 72%;
+    --left: -22%;
+    --top: 56%;
+  }
+  .thanks-light-4 {
+    --w: 60%;
+    --left: 52%;
+    --top: 12%;
+  }
+  :root[data-theme="dark"] .thanks-sky::after {
+    left: 0;
+    top: 30%;
+    width: 100%;
+    height: 70%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanks-light {
+    animation: none;
+  }
+}
+
+.faq-list {
+  max-width: 880px;
+  margin-inline: auto;
+  border-top: 1px solid var(--stroke);
+}
+.faq-list details {
+  border-bottom: 1px solid var(--stroke);
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 4px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.faq-list summary:hover {
+  color: var(--accent-text);
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary svg {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 260ms var(--ease);
+}
+.faq-list details[open]:not(.is-closing) summary svg {
+  transform: rotate(45deg);
+}
+.faq-answer {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: 0 4px 22px;
+  color: var(--ink-2);
+}
+.faq-answer p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+/* A 62ch measure holds only about 34 Chinese characters: answers wrapped after
+   half the row, often inside a word. Chinese text keeps the row's width, clear
+   of the toggle column. */
+.faq-answer p:lang(zh) {
+  max-width: none;
+  padding-right: 38px;
+}
+.faq-answer .text-link {
+  font-size: 0.875rem;
+}
+
+/* Close */
+.cta {
+  margin-top: clamp(112px, 12vw, 176px);
+}
+.cta-inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  overflow: clip;
+  padding: clamp(48px, 7vw, 96px) 24px;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  backdrop-filter: blur(24px);
+  text-align: center;
+}
+.cta-inner h2 {
+  margin-top: 4px;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
+}
+.cta-inner > p {
+  max-width: 34em;
+  color: var(--ink-2);
+}
+.cta-inner .button-row {
+  margin-top: 12px;
+}
+.fine {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.fine a {
+  color: var(--ink-2);
+}
+
+/* Interactive pieces */
+.latency {
+  display: grid;
+}
+/* Which machine the medians come from: a two-option segmented control. */
+.latency-sets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 22px;
+}
+.latency-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--stroke);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.latency-switch button {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+.latency-switch button:hover,
+.latency-switch button[aria-checked="true"] {
+  color: var(--ink);
+}
+.latency-switch button[aria-checked="true"] {
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--stroke-2);
+}
+.latency-machine {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.latency-key {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.6fr) 128px;
+  gap: 24px;
+  align-items: end;
+  padding: 0 18px 10px;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+}
+.latency-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.latency-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--ink-3);
+}
+.latency-legend i.is-own {
+  background: var(--accent);
+}
+.latency-legend i:not(:first-child) {
+  margin-left: 10px;
+}
+.latency-ticks {
+  position: relative;
+  height: 18px;
+  margin-right: 72px;
+}
+.latency-ticks span {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.latency-ticks span:first-child {
+  transform: none;
+}
+.latency-ticks em {
+  position: absolute;
+  right: -72px;
+  bottom: 0;
+  font-style: normal;
+}
+.latency-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.6fr) 128px;
+  gap: 24px;
+  align-items: center;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-top: 1px solid var(--stroke);
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  transition: background-color 160ms ease;
+}
+.latency-row:last-of-type {
+  border-bottom: 1px solid var(--stroke);
+}
+.latency-row:hover {
+  background: var(--surface);
+}
+.latency-op {
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.latency-bars {
+  display: grid;
+  gap: 6px;
+}
+.latency-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 12px;
+}
+.latency-track {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  overflow: clip;
+}
+.latency-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  background: var(--ink-3);
+}
+.latency-bar.is-own .latency-fill {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--glow);
+}
+.latency-value {
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  text-align: end;
+  white-space: nowrap;
+}
+.latency-value.is-done {
+  color: var(--ink);
+  font-weight: 600;
+}
+.latency-bar:not(.is-own) .latency-value.is-done {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+.latency-value small {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.latency-saved {
+  justify-self: end;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0.35;
+  transform: scale(0.94);
+  transition:
+    opacity 300ms ease,
+    transform 300ms var(--ease-fluent);
+}
+.latency-saved.is-done {
+  opacity: 1;
+  transform: none;
+}
+.latency-replay {
+  justify-self: start;
+  height: 34px;
+  margin-top: 14px;
+  padding: 0 14px;
+  border: 1px solid var(--stroke-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+.latency-replay:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.compare {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+.compare-lanes {
+  display: grid;
+  gap: 14px;
+}
+.compare-lane {
+  display: grid;
+  gap: 6px;
+}
+.compare-lane p {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+.compare-lane p span {
+  color: var(--ink-3);
+}
+.compare-chart {
+  --compare-line: var(--series-cpu);
+  position: relative;
+  height: clamp(96px, 9vw, 132px);
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.compare-lane:not(.is-own) .compare-chart {
+  --compare-line: var(--ink-3);
+}
+.compare-chart .curve {
+  position: absolute;
+  inset: 0;
+}
+/* The hover readout (replica/curve.css) in the site's colours. */
+.compare {
+  --a-flyout: var(--surface-solid);
+  --a-ink: var(--ink);
+  --a-ink-2: var(--ink-2);
+  --a-stroke-strong: var(--stroke-2);
+}
+.compare-rate {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+/* The swatches follow the text; the sample keeps to the foot of the card, level
+   with its neighbour's chart. */
+.accent {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+  padding-top: 8px;
+}
+.accent > .accent-sample {
+  align-self: end;
+}
+.accent-swatches {
+  display: flex;
+  gap: 10px;
+}
+.accent-swatches button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(0 0 0 / 0.16);
+  border-radius: 50%;
+  transition: transform 160ms var(--ease);
+}
+.accent-swatches button:hover {
+  transform: scale(1.12);
+}
+.accent-swatches button[aria-checked="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.argus-app.accent-sample {
+  display: grid;
+  gap: 10px;
+  height: auto;
+  padding: 14px;
+  border: 1px solid var(--a-stroke-strong);
+  border-radius: 8px;
+  background: var(--a-window);
+}
+.accent-row {
+  --cols: minmax(0, 1fr) 52px 80px;
+  height: 32px !important;
+}
+.accent-tabs {
+  display: flex;
+  gap: 18px;
+  padding: 0 8px 4px;
+}
+.accent-tab {
+  color: var(--a-ink-2);
+}
+.accent-tab.is-current {
+  position: relative;
+  padding-bottom: 6px;
+  color: var(--a-ink);
+  font-weight: 600;
+}
+.accent-tab.is-current::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 16px;
+  height: 3px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: var(--a-accent);
+}
+.accent-glyph {
+  border: 1.2px solid var(--a-glyph);
+  border-radius: 2px;
+  transform: scale(0.8);
+}
+.accent-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.accent-controls .a-switch {
+  display: inline-block;
+  margin: 0;
+}
+.argus-app.file-drop {
+  height: auto;
+  margin-top: 6px;
+}
+.file-drop .file-drop-dialog {
+  width: 100%;
+  padding: 18px 18px 14px;
+  box-shadow: none;
+  animation: none;
+}
+.file-drop.is-over .file-drop-dialog {
+  outline: 2px dashed var(--a-accent);
+  outline-offset: 4px;
+}
+.file-drop .a-lock-list li {
+  grid-template-columns: auto 1fr auto;
+}
+.file-drop .a-lock-list .a-badge {
+  display: none;
+}
+.file-hint {
+  position: absolute;
+  right: 26px;
+  top: 64px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  border: 1px solid var(--a-stroke-strong);
+  border-radius: 3px 10px 3px 3px;
+  background: var(--a-window);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+.file-hint::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--a-ink-3);
+  box-shadow:
+    0 5px 0 var(--a-ink-3),
+    0 -5px 0 var(--a-ink-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .file-hint {
+    animation: file-drop-in 3.2s var(--ease) infinite;
+  }
+}
+@keyframes file-drop-in {
+  0% {
+    opacity: 0;
+    transform: translate(40px, -40px) rotate(12deg);
+  }
+  25%,
+  55% {
+    opacity: 1;
+    transform: translate(-60px, 26px) rotate(-4deg);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate(-60px, 34px) scale(0.6);
+  }
+}
+
+/* AI access: sample conversations beside the limits and the setup. The
+   client's window is generic, not any product's. */
+.cell-ask {
+  grid-column: span 7;
+}
+.cell-guard {
+  grid-column: span 5;
+}
+/* The setup takes the row below: what to do on the left, what to copy on the right. */
+.cell-setup {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-areas:
+    "title code"
+    "text code"
+    "ways code"
+    "note code";
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto auto 1fr;
+  gap: 10px 32px;
+}
+.cell-setup > h3 {
+  grid-area: title;
+}
+.cell-setup > p:not(.note) {
+  grid-area: text;
+}
+.cell-setup .ai-ways {
+  grid-area: ways;
+  align-self: start;
+}
+.cell-setup .ai-code {
+  grid-area: code;
+  align-self: start;
+}
+.cell-setup > .note {
+  grid-area: note;
+  align-self: end;
+}
+.ask {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 6px;
+}
+.ask-window {
+  flex: 1;
+  border: 1px solid var(--stroke-2);
+  border-radius: 10px;
+  background: var(--surface-solid);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.ask-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--stroke);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ask-top svg {
+  color: var(--ink-2);
+}
+.ask-server {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0 10px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 99px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.ask-server::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--series-net);
+}
+/* The conversations share one cell: the tallest sets the height. */
+.ask-body {
+  display: grid;
+  padding: 12px 14px 14px;
+}
+.ask-chat {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ask-chat:not([data-current]) {
+  visibility: hidden;
+}
+.ask-msg,
+.ask-tool,
+.ask-result,
+.ask-figure {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 350ms ease,
+    transform 350ms var(--ease-fluent);
+}
+:is(.ask-msg, .ask-tool, .ask-result, .ask-figure).on {
+  opacity: 1;
+  transform: none;
+}
+.ask-msg.is-me {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 6px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.ask-msg.is-ai b {
+  font-weight: 600;
+}
+.ask-tool {
+  padding: 6px 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+}
+.ask-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+.ask-tool-head code {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.ask-tool-head svg {
+  flex: none;
+  color: var(--series-net);
+}
+.ask-tool-head .ask-args {
+  min-width: 0;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.ask-spin {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--accent);
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ask-spin {
+    animation: ask-turn 0.8s linear infinite;
+  }
+}
+@keyframes ask-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ask-result {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+.ask-figure {
+  padding: 10px 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+}
+.ask-curve {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+}
+.ask-band-label {
+  justify-self: start;
+  margin-left: 53.5%;
+  transform: translateX(-50%);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.ask-plot {
+  position: relative;
+  height: 88px;
+}
+.ask-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ask-band {
+  position: absolute;
+  top: -6px;
+  bottom: 0;
+  left: 50.8%;
+  width: 5.3%;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.ask-area {
+  fill: var(--series-cpu);
+  fill-opacity: 0.16;
+}
+.ask-line {
+  fill: none;
+  stroke: var(--series-cpu);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.ask-axis {
+  display: flex;
+  justify-content: space-between;
+}
+.ask-bar {
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr) 4.5em;
+  align-items: center;
+  gap: 10px;
+  height: 26px;
+}
+.ask-bar i {
+  height: 8px;
+  border-radius: 3px;
+  background: var(--series-mem);
+  transform-origin: left;
+}
+.ask-bar span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ask-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  height: 26px;
+  align-items: center;
+}
+.ask-row em {
+  color: var(--series-net);
+  font-style: normal;
+}
+.ask-row em.is-off {
+  color: var(--ink-3);
+}
+.ask-chips,
+.ai-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:is(.ask-chips, .ai-ways) button {
+  min-height: 34px;
+  padding: 5px 14px;
+  border: 1px solid var(--stroke);
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+:is(.ask-chips, .ai-ways) button:hover {
+  color: var(--ink);
+}
+:is(.ask-chips, .ai-ways) button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent-text);
+}
+.ai-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ai-facts li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 2px 12px;
+}
+.ai-facts svg {
+  margin-top: 2px;
+  color: var(--accent-text);
+}
+.ai-facts b {
+  font-weight: 600;
+}
+.ai-facts p {
+  grid-column: 2;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.cell-guard .note {
+  padding-top: 6px;
+}
+/* Its parts are placed by the cell's grid. */
+.ai-setup {
+  display: contents;
+}
+.ai-code {
+  position: relative;
+  padding: 12px 12px 48px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 0.8125rem;
+}
+/* The instruction and the configuration share one cell: the taller sets the height. */
+.ai-code-body {
+  display: grid;
+}
+.ai-code-body > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.ai-code-body > :not([data-current]) {
+  visibility: hidden;
+}
+.ai-code pre {
+  margin: 0;
+  font: 0.75rem / 1.55 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ai-copy {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--stroke-2);
+  border-radius: 6px;
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.ai-copy:hover {
+  border-color: var(--accent);
+}
+.cell-setup .demo-link {
+  display: inline;
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .cell-setup {
+    grid-template-areas: "title" "text" "ways" "code" "note";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+}
+@media (max-width: 640px) {
+  .ask-window {
+    font-size: 0.875rem;
+  }
+  .ask-msg.is-me {
+    max-width: 94%;
+  }
+}
+
+/* Below this width the demo's controls take two rows under the stage. */
+@media (max-width: 1100px) {
+  .stage {
+    margin-bottom: 108px;
+  }
+}
+@media (max-width: 960px) {
+  .feature-grid > *,
+  .oss-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+  .stat-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .stat-band li:nth-child(odd) {
+    border-left: 0;
+  }
+  .stat-band li:nth-child(n + 3) {
+    border-top: 1px solid var(--stroke);
+  }
+  .rich {
+    grid-template-columns: 1fr;
+  }
+  .drop {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .stage {
+    width: calc(100% - 16px);
+    border-radius: 10px;
+  }
+  .hero-replace-keys {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .release {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding-left: 28px;
+  }
+  .release::before {
+    left: 4.5px;
+  }
+  .release::after {
+    left: 1px;
+  }
+  .release-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-align: left;
+  }
+  .stat-band li {
+    padding: 20px 16px;
+  }
+  .tour-chip {
+    width: calc(100% - 24px);
+  }
+  .latency-key {
+    grid-template-columns: 1fr;
+    padding: 0 4px 8px;
+  }
+  .latency-ticks {
+    display: none;
+  }
+  .latency-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 14px 4px;
+  }
+  .latency-bars {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .latency-saved {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .keys kbd {
+    min-width: 54px;
+    height: 50px;
+    font-size: 1.125rem;
+  }
+  .diff-table thead {
+    display: none;
+  }
+  .diff-table,
+  .diff-table tbody,
+  .diff-table tr,
+  .diff-table th,
+  .diff-table td {
+    display: block;
+    width: auto !important;
+  }
+  .diff-table tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--stroke);
+  }
+  .diff-table th,
+  .diff-table td {
+    padding: 4px 0;
+    border: 0;
+  }
+  .yes {
+    padding-left: 22px !important;
+  }
+  .yes::before {
+    left: 2px;
+    top: 11px;
+  }
+  /* The cells stack: the last one says whose it is, in the page's language (Home.tsx). */
+  .no::before {
+    content: attr(data-label);
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "loadingProcesses": "正在讀取處理程序…",
+  "nav": {
+    "expand": "展開導覽",
+    "collapse": "收合導覽",
+    "resize": "調整導覽列寬度"
+  },
+  "page": {
+    "processes": "處理程序",
+    "performance": "效能",
+    "services": "服務",
+    "startup": "啟動",
+    "network": "連線",
+    "history": "歷程記錄",
+    "components": "元件",
+    "settings": "設定",
+    "about": "關於"
+  },
+  "pageTitle": "{page}（Ctrl+{key}）",
+  "elevation": {
+    "admin": "系統管理員",
+    "service": "特殊權限服務",
+    "standard": "標準權限"
+  },
+  "interval": {
+    "label": "重新整理頻率",
+    "option": "每 {seconds} 秒"
+  },
+  "background": {
+    "notice": {
+      "minimized": "最小化期間，重新整理間隔由 {from} 秒放寬至 {to} 秒，以降低背景負擔。",
+      "tray": "背景常駐期間，重新整理間隔由 {from} 秒放寬至 {to} 秒，以降低背景負擔。",
+      "adjust": "調整間隔",
+      "quiet": "不再提醒"
+    }
+  },
+  "pause": "暫停重新整理",
+  "resume": "繼續重新整理",
+  "window": {
+    "onTop": "置頂顯示",
+    "onTopOff": "取消置頂顯示"
+  },
+  "more": {
+    "label": "更多動作",
+    "runTask": "執行新工作…",
+    "fileLock": "查詢使用檔案的處理程序…",
+    "fileLockDetail": "可拖放檔案",
+    "rules": "處理程序規則…",
+    "exportCsv": "將目前頁面匯出為 CSV…",
+    "csvFile": "CSV 檔案",
+    "csvSaved": "已匯出 CSV 檔案。",
+    "csvFailed": "無法儲存 CSV 檔案。請檢查目的資料夾的寫入權限，以及檔案是否正被使用。",
+    "csvRows": "{count}列"
+  },
+  "details": {
+    "label": "詳細資料窗格",
+    "mode": {
+      "open": "一律顯示",
+      "auto": "選取處理程序時顯示",
+      "closed": "隱藏"
+    },
+    "current": "詳細資料窗格：{mode}",
+    "next": "按一下改為「{mode}」，按一下滑鼠右鍵可直接選擇"
+  },
+  "search": {
+    "processes": "搜尋名稱、PID、路徑或服務",
+    "short": "搜尋",
+    "clear": "清除搜尋"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "依應用程式"
+    },
+    "tree": {
+      "label": "處理程序樹"
+    },
+    "list": {
+      "label": "清單"
+    },
+    "treemap": {
+      "label": "分佈"
+    }
+  },
+  "status": {
+    "threads": "執行緒",
+    "handles": "控制代碼",
+    "cached": "快取",
+    "pagedPool": "分頁集區",
+    "uptime": "已執行",
+    "orderHeld": "排序已暫停",
+    "orderHeldHint": "游標位於處理程序清單上，列位置保持不變，讀數照常更新；移出清單後依目前排序重新排列。",
+    "paused": "已暫停重新整理",
+    "holdHint": "在處理程序頁和效能頁按住 Ctrl 可暫時暫停",
+    "interval": "每 {seconds} 秒重新整理",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\n按一下檢視本版本的更新內容，按一下滑鼠右鍵複製版本號"
+  },
+  "star": {
+    "title": "為 Argus 點亮 Star",
+    "body": "Argus 免費且開源。GitHub 上的 Star 能讓更多人發現它，也是持續開發的動力。",
+    "open": "前往 GitHub",
+    "quiet": "不再提醒",
+    "off": "已關閉 Star 提醒，可在設定中重新開啟。",
+    "settings": "開啟設定"
+  },
+  "portable": {
+    "title": "目前執行的是免安裝版",
+    "body": "免安裝版不支援應用程式內更新，沒有「開始」功能表捷徑與系統解除安裝入口。如啟用了特權服務、管理員執行或工作管理員取代，刪除程式檔案前須先在設定中清理系統元件；日常使用建議改用安裝版（現有設定與歷史資料將會保留）。",
+    "website": "前往官網下載",
+    "github": "前往 GitHub 下載"
+  },
+  "pickWindow": {
+    "label": "選取視窗定位處理程序",
+    "hint": "按住並拖曳至目標視窗，放開後定位所屬處理程序",
+    "dragNotice": "按住並將準星拖曳至目標視窗，放開後定位所屬處理程序。"
+  }
+}

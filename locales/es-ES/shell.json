@@ -1,0 +1,121 @@
+{
+  "loadingProcesses": "Leyendo procesos…",
+  "nav": {
+    "expand": "Ampliar navegación",
+    "collapse": "Contraer navegación",
+    "resize": "Cambiar el tamaño de la navegación"
+  },
+  "page": {
+    "processes": "Procesos",
+    "performance": "Rendimiento",
+    "services": "Servicios",
+    "startup": "Inicio",
+    "network": "Conexiones",
+    "history": "Historial",
+    "components": "Componentes",
+    "settings": "Configuración",
+    "about": "Acerca de"
+  },
+  "pageTitle": "{page} (Ctrl+{key})",
+  "elevation": {
+    "admin": "Administrador",
+    "service": "Servicio privilegiado",
+    "standard": "Usuario estándar"
+  },
+  "interval": {
+    "label": "Frecuencia de actualización",
+    "option": "Cada {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Mientras la ventana está minimizada, el intervalo de actualización pasa de {from} s a {to} s para reducir el consumo en segundo plano.",
+      "tray": "Mientras Argus permanece en la bandeja, el intervalo de actualización pasa de {from} s a {to} s para reducir el consumo en segundo plano.",
+      "adjust": "Ajustar",
+      "quiet": "No volver a avisar"
+    }
+  },
+  "pause": "Pausar actualizaciones",
+  "resume": "Reanudar actualizaciones",
+  "window": {
+    "onTop": "Siempre visible",
+    "onTopOff": "Desactivar siempre visible"
+  },
+  "more": {
+    "label": "Más acciones",
+    "runTask": "Ejecutar nueva tarea…",
+    "fileLock": "Buscar procesos usando un archivo…",
+    "fileLockDetail": "O soltar archivos",
+    "rules": "Reglas de procesos…",
+    "exportCsv": "Exportar la página actual como CSV…",
+    "csvFile": "Archivos CSV",
+    "csvSaved": "Archivo CSV exportado.",
+    "csvFailed": "No se pudo guardar el archivo CSV. Compruebe los permisos de escritura de la carpeta y si el archivo está en uso.",
+    "csvRows": {
+      "one": "{count} fila",
+      "many": "{count} filas",
+      "other": "{count} filas"
+    }
+  },
+  "details": {
+    "label": "Panel de detalles",
+    "mode": {
+      "open": "Mostrar siempre",
+      "auto": "Mostrar cuando se selecciona un proceso",
+      "closed": "Ocultar"
+    },
+    "current": "Panel de detalles: {mode}",
+    "next": "Haga clic para cambiar a «{mode}» o haga clic derecho para elegir directamente"
+  },
+  "search": {
+    "processes": "Buscar nombre, PID, ruta o servicio",
+    "short": "Buscar",
+    "clear": "Borrar búsqueda"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Aplicaciones"
+    },
+    "tree": {
+      "label": "Árbol"
+    },
+    "list": {
+      "label": "Lista"
+    },
+    "treemap": {
+      "label": "Distribución"
+    }
+  },
+  "status": {
+    "threads": "Subprocesos",
+    "handles": "Identificadores",
+    "cached": "En caché",
+    "pagedPool": "Bloque paginado",
+    "uptime": "Tiempo activo",
+    "orderHeld": "Ordenación en pausa",
+    "orderHeldHint": "El puntero está sobre la lista de procesos: las filas mantienen su posición y los valores se siguen actualizando. Se vuelven a ordenar cuando el puntero sale de la lista.",
+    "paused": "Actualizaciones pausadas",
+    "holdHint": "Mantenga pulsada Ctrl en las páginas Procesos y Rendimiento para pausar brevemente",
+    "interval": "Actualiza cada {seconds} s",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nHaga clic para ver las novedades de esta versión; haga clic derecho para copiar el número de versión"
+  },
+  "star": {
+    "title": "Dar una estrella a Argus en GitHub",
+    "body": "Argus es gratuito y de código abierto. Una estrella en GitHub ayuda a que más personas lo descubran e impulsa su desarrollo.",
+    "open": "Dar estrella en GitHub",
+    "quiet": "No volver a avisar",
+    "off": "El recordatorio de estrella se ha desactivado. Puede volver a activarse en Configuración.",
+    "settings": "Abrir Configuración"
+  },
+  "portable": {
+    "title": "Esta es la versión portátil",
+    "body": "La versión portátil no incluye actualizaciones integradas, acceso directo en Inicio ni entrada de desinstalación en Windows. Si activas el servicio privilegiado, el inicio como administrador o el reemplazo del Administrador de tareas, límpialos en Ajustes antes de eliminar el archivo; para uso diario se recomienda la versión instalada (se conservan ajustes e historial).",
+    "website": "Descargar desde el sitio web",
+    "github": "Descargar desde GitHub"
+  },
+  "pickWindow": {
+    "label": "Buscar proceso de una ventana",
+    "hint": "Mantener pulsado y arrastrar hasta una ventana; soltar para localizar su proceso",
+    "dragNotice": "Mantener pulsada la mira y arrastrarla hasta una ventana de destino; soltar para localizar su proceso."
+  }
+}

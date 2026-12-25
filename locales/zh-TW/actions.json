@@ -1,0 +1,195 @@
+{
+  "endAll": "全部結束",
+  "end": {
+    "title": "結束 {name}？",
+    "body": "PID {pid}。未儲存的資料將會遺失。",
+    "done": "已結束 {name}。",
+    "failed": "無法結束 {name}。{error}",
+    "error": {
+      "critical": "該處理程序是系統關鍵處理程序，結束它會導致系統當機，操作已封鎖。",
+      "criticalityUnknown": "未能確認該處理程序是否為系統關鍵處理程序，操作已封鎖。"
+    }
+  },
+  "endGroup": {
+    "body": "將結束 {name} 的全部 {count} 個處理程序，未儲存的資料將會遺失。",
+    "done": "已結束 {name} 的 {count} 個處理程序。",
+    "partial": "{error}（{count} 個未結束）"
+  },
+  "endTree": {
+    "title": "結束 {name} 的處理程序樹？",
+    "body": "將結束 PID {pid} 及其 {count} 個子處理程序，未儲存的資料將會遺失。",
+    "bodyAlone": "PID {pid} 沒有子處理程序，僅結束該處理程序。",
+    "done": "已結束 {count} 個處理程序。",
+    "partial": "已結束 {count} 個處理程序，{failed} 個沒有權限或已結束。",
+    "unchecked": "已結束 {count} 個處理程序；{failed} 個未結束，其中 {unchecked} 個無法檢查關鍵處理程序狀態。",
+    "failed": "無法結束 {name} 的處理程序樹。{error}"
+  },
+  "priority": {
+    "confirmTitle": "將 {name} 設為即時優先順序？",
+    "confirmBody": "即時優先順序的處理程序會優先於系統工作執行，佔滿處理器時滑鼠和鍵盤可能會失去回應。",
+    "confirm": "設為即時",
+    "failed": "無法變更 {name} 的優先順序。{error}",
+    "downgraded": "即時優先順序需要系統管理員權限，已改為「高」。",
+    "partial": "已變更 {count} 個處理程序的優先順序，{failed} 個沒有權限或已結束。",
+    "done": "{name} 的優先順序已設為「{priority}」。"
+  },
+  "ioPriority": {
+    "failed": "無法變更 {name} 的 I/O 優先順序。{error}",
+    "partial": "已變更 {count} 個處理程序的 I/O 優先順序，{failed} 個未能變更：{error}",
+    "done": "{name} 的 I/O 優先順序已設為「{priority}」。"
+  },
+  "memoryPriority": {
+    "failed": "無法變更 {name} 的記憶體優先順序。{error}",
+    "partial": "已變更 {count} 個處理程序的記憶體優先順序，{failed} 個未能變更：{error}",
+    "done": "{name} 的記憶體優先順序已設為「{priority}」。"
+  },
+  "efficiency": {
+    "on": {
+      "failed": "無法為 {name} 開啟效率模式。{error}",
+      "partial": "已為 {count} 個處理程序開啟效率模式，{failed} 個沒有權限或已結束。",
+      "done": "已為 {name} 開啟效率模式。"
+    },
+    "off": {
+      "failed": "無法為 {name} 關閉效率模式。{error}",
+      "partial": "已為 {count} 個處理程序關閉效率模式，{failed} 個沒有權限或已結束。",
+      "done": "已為 {name} 關閉效率模式。"
+    }
+  },
+  "suspend": {
+    "title": "暫停 {name}？",
+    "body": "PID {pid} 將停止執行直到繼續，其視窗將無回應，網路連線可能中斷。",
+    "bodyGroup": "將暫停 {name} 的全部 {count} 個處理程序直到繼續，其視窗將無回應，網路連線可能中斷。",
+    "confirm": "暫停",
+    "error": {
+      "refused": "此處理程序為系統處理程序、已由 Windows 凍結，或暫停後畫面或 Argus 會停止回應。",
+      "critical": "{name} 是系統關鍵處理程序，暫停該處理程序會使 Windows 停止回應，操作已封鎖。",
+      "stillSuspended": "{name} 可能仍處於暫停狀態：部分執行緒未能繼續，或無法讀取其狀態。請重試。"
+    },
+    "on": {
+      "failed": "無法暫停 {name}。{error}",
+      "partial": "已暫停 {count} 個處理程序，{failed} 個未能暫停：{error}",
+      "done": "已暫停 {name}。"
+    },
+    "off": {
+      "failed": "無法繼續 {name}。{error}",
+      "partial": "已繼續 {count} 個處理程序，{failed} 個未能繼續：{error}",
+      "done": "已繼續 {name}。"
+    }
+  },
+  "ruleScope": {
+    "title": "為所有同名處理程序新增規則？",
+    "body": "規則依執行檔名稱 {name} 比對，將作用於所有同名處理程序，不限於目前的宿主應用程式或安裝路徑。",
+    "confirm": "繼續設定規則"
+  },
+  "copied": "已複製{what}。",
+  "staleProcess": "處理程序執行個體資訊已失效，請重新整理後重試。",
+  "copyWhat": {
+    "path": "路徑",
+    "name": "名稱",
+    "windowTitle": "視窗標題",
+    "imageName": "映像名稱",
+    "commandLine": "命令列",
+    "details": "詳細資料",
+    "version": "版本號"
+  },
+  "dump": {
+    "writing": "正在為 {name} 建立記憶體傾印檔案…",
+    "done": "已建立 {name} 的記憶體傾印檔案",
+    "failed": "無法為 {name} 建立記憶體傾印檔案。{error}",
+    "error": {
+      "accessDenied": "沒有權限為 {name} 建立記憶體傾印檔案。請以系統管理員身分執行 Argus 後重試。",
+      "accessDeniedPrivileged": "{name} 受系統保護，無法建立記憶體傾印檔案。",
+      "refused": "無法為 {name} 建立記憶體傾印檔案。"
+    }
+  },
+  "debug": {
+    "title": "偵錯 {name}？",
+    "body": "{debugger} 將附加到 PID {pid}。偵錯期間該處理程序可能暫停執行；結束偵錯時處理程序可能隨之結束，未儲存的資料會遺失。",
+    "started": "已為 {name} 啟動 {debugger}。",
+    "failed": "無法偵錯 {name}。{error}",
+    "error": {
+      "accessDenied": "沒有權限偵錯 {name}。請以系統管理員身分執行 Argus 後重試。",
+      "accessDeniedPrivileged": "{name} 受系統保護，無法偵錯。",
+      "refused": "無法偵錯 {name}：該處理程序暫停時，畫面或 Argus 會停止回應。",
+      "critical": "{name} 是系統關鍵處理程序，結束偵錯時該處理程序若隨之結束會導致系統當機，操作已封鎖。",
+      "criticalityUnknown": "無法確認 {name} 是否為系統關鍵處理程序；已阻止偵錯。"
+    }
+  },
+  "selection": {
+    "end": {
+      "title": "結束所選的 {count} 個處理程序？",
+      "body": "包括 {names}。未儲存的資料將會遺失。",
+      "done": "已結束 {count} 個處理程序。"
+    },
+    "suspend": {
+      "title": "暫停所選的 {count} 個處理程序？",
+      "body": "包括 {names}。這些處理程序將停止執行直到繼續，視窗將無回應，網路連線可能中斷。",
+      "on": {
+        "failed": "無法暫停所選的處理程序。{error}",
+        "done": "已暫停 {count} 個處理程序。"
+      },
+      "off": {
+        "failed": "無法繼續所選的處理程序。{error}",
+        "done": "已繼續 {count} 個處理程序。"
+      }
+    },
+    "priority": {
+      "confirmTitle": "將所選的 {count} 個處理程序設為即時優先順序？",
+      "failed": "無法變更所選處理程序的優先順序。{error}",
+      "done": "已將 {count} 個處理程序的優先順序設為「{priority}」。"
+    },
+    "ioPriority": {
+      "failed": "無法變更所選處理程序的 I/O 優先順序。{error}",
+      "done": "已將 {count} 個處理程序的 I/O 優先順序設為「{priority}」。"
+    },
+    "memoryPriority": {
+      "failed": "無法變更所選處理程序的記憶體優先順序。{error}",
+      "done": "已將 {count} 個處理程序的記憶體優先順序設為「{priority}」。"
+    },
+    "efficiency": {
+      "on": {
+        "failed": "無法為所選的處理程序開啟效率模式。{error}",
+        "done": "已為 {count} 個處理程序開啟效率模式。"
+      },
+      "off": {
+        "failed": "無法為所選的處理程序關閉效率模式。{error}",
+        "done": "已為 {count} 個處理程序關閉效率模式。"
+      }
+    },
+    "cores": {
+      "failed": "無法變更所選處理程序使用的核心。{error}",
+      "done": "所選處理程序使用的核心已設為「{cores}」。",
+      "lifted": "所選處理程序已恢復使用全部核心。",
+      "undone": "已復原對所選處理程序所用核心的變更。",
+      "held": "部分所選處理程序還受到其他限制，實際可用的核心：{cores}。",
+      "confined": "已取消所選處理程序的同質性限制，但部分處理程序重新啟動前只能使用目前處理器群組的核心。"
+    }
+  },
+  "window": {
+    "failed": "無法操作 {name} 的視窗。{error}",
+    "error": {
+      "accessDenied": "沒有權限。請以系統管理員身分執行 Argus 後重試。",
+      "accessDeniedPrivileged": "即使以系統管理員權限執行，目標視窗仍拒絕了此操作。",
+      "windowRejected": "目標視窗拒絕了此操作。",
+      "notFound": "視窗已關閉或處理程序已經結束。",
+      "refused": "Argus 不允許操作此視窗。"
+    }
+  },
+  "error": {
+    "accessDenied": "沒有權限。請在設定中啟用特殊權限服務，或以系統管理員身分執行 Argus。",
+    "accessDeniedPrivileged": "即使以系統管理員權限執行，Windows 仍拒絕了此操作。該處理程序可能受到系統或安全性軟體保護。",
+    "serviceOutdated": "沒有權限。特殊權限服務版本不相容，請更新服務後重試。",
+    "refused": "Argus 不允許對此處理程序執行此操作。",
+    "notFound": "該處理程序已經結束。",
+    "notFoundNamed": "{name} 已經結束。"
+  },
+  "cores": {
+    "failed": "無法變更 {name} 使用的核心。{error}",
+    "partial": "已變更 {count} 個處理程序使用的核心，{failed} 個未能變更：{error}",
+    "done": "{name} 使用的核心已設為「{cores}」。",
+    "lifted": "{name} 已恢復使用全部核心。",
+    "undone": "已復原對 {name} 所用核心的變更。",
+    "held": "{name} 還受到其他限制，實際可用的核心：{cores}。",
+    "confined": "已取消 {name} 的同質性限制，但處理程序重新啟動前只能使用目前處理器群組的核心。"
+  }
+}

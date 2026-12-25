@@ -1,0 +1,270 @@
+{
+  "endAll": "Alle beenden",
+  "end": {
+    "title": "{name} beenden?",
+    "body": "PID {pid}. Nicht gespeicherte Daten gehen verloren.",
+    "done": "{name} wurde beendet.",
+    "failed": "{name} konnte nicht beendet werden. {error}",
+    "error": {
+      "critical": "Es handelt sich um einen kritischen Systemprozess. Das Beenden würde Windows zum Absturz bringen; die Aktion wurde blockiert.",
+      "criticalityUnknown": "Argus konnte nicht prüfen, ob es sich um einen kritischen Systemprozess handelt; die Aktion wurde blockiert."
+    }
+  },
+  "endGroup": {
+    "body": {
+      "one": "{count} Prozess von {name} wird beendet. Nicht gespeicherte Daten gehen verloren.",
+      "other": "Alle {count} Prozesse von {name} werden beendet. Nicht gespeicherte Daten gehen verloren."
+    },
+    "done": {
+      "one": "{count} Prozess von {name} wurde beendet.",
+      "other": "{count} Prozesse von {name} wurden beendet."
+    },
+    "partial": "{error} (nicht beendet: {count})"
+  },
+  "endTree": {
+    "title": "Prozessstruktur von {name} beenden?",
+    "body": {
+      "one": "Der Prozess mit PID {pid} und sein untergeordneter Prozess werden beendet. Nicht gespeicherte Daten gehen verloren.",
+      "other": "Der Prozess mit PID {pid} und seine {count} untergeordneten Prozesse werden beendet. Nicht gespeicherte Daten gehen verloren."
+    },
+    "bodyAlone": "Der Prozess mit PID {pid} hat keine untergeordneten Prozesse. Es wird nur dieser Prozess beendet.",
+    "done": {
+      "one": "{count} Prozess wurde beendet.",
+      "other": "{count} Prozesse wurden beendet."
+    },
+    "partial": {
+      "one": "Beendete Prozesse: {count}; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet).",
+      "other": "Beendete Prozesse: {count}; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet)."
+    },
+    "unchecked": "{count} Prozesse beendet; {failed} nicht beendet, davon {unchecked} mit ungeprüftem kritischem Status.",
+    "failed": "Die Prozessstruktur von {name} konnte nicht beendet werden. {error}"
+  },
+  "priority": {
+    "confirmTitle": "Priorität von {name} auf Echtzeit setzen?",
+    "confirmBody": "Echtzeitprozesse werden vor Systemaufgaben ausgeführt. Wenn sie die gesamte Prozessorzeit belegen, können Maus und Tastatur nicht mehr reagieren.",
+    "confirm": "Auf Echtzeit setzen",
+    "failed": "Die Priorität von {name} konnte nicht geändert werden. {error}",
+    "downgraded": "Für die Echtzeitpriorität sind Administratorrechte erforderlich, daher wurde stattdessen „Hoch“ eingestellt.",
+    "partial": {
+      "one": "Priorität bei {count} Prozess geändert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet).",
+      "other": "Priorität bei {count} Prozessen geändert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet)."
+    },
+    "done": "Die Priorität von {name} wurde auf {priority} gesetzt."
+  },
+  "ioPriority": {
+    "failed": "Die I/O-Priorität von {name} konnte nicht geändert werden. {error}",
+    "partial": {
+      "one": "I/O-Priorität von {count} Prozess geändert; nicht geändert: {failed}. {error}",
+      "other": "I/O-Priorität von {count} Prozessen geändert; nicht geändert: {failed}. {error}"
+    },
+    "done": "Die I/O-Priorität von {name} wurde auf „{priority}“ gesetzt."
+  },
+  "memoryPriority": {
+    "failed": "Die Speicherpriorität von {name} konnte nicht geändert werden. {error}",
+    "partial": {
+      "one": "Speicherpriorität von {count} Prozess geändert; nicht geändert: {failed}. {error}",
+      "other": "Speicherpriorität von {count} Prozessen geändert; nicht geändert: {failed}. {error}"
+    },
+    "done": "Die Speicherpriorität von {name} wurde auf „{priority}“ gesetzt."
+  },
+  "efficiency": {
+    "on": {
+      "failed": "Der Effizienzmodus konnte für {name} nicht aktiviert werden. {error}",
+      "partial": {
+        "one": "Effizienzmodus für {count} Prozess aktiviert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet).",
+        "other": "Effizienzmodus für {count} Prozesse aktiviert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet)."
+      },
+      "done": "Effizienzmodus für {name} aktiviert."
+    },
+    "off": {
+      "failed": "Der Effizienzmodus für {name} konnte nicht deaktiviert werden. {error}",
+      "partial": {
+        "one": "Effizienzmodus für {count} Prozess deaktiviert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet).",
+        "other": "Effizienzmodus für {count} Prozesse deaktiviert; fehlgeschlagen: {failed} (Zugriff verweigert oder bereits beendet)."
+      },
+      "done": "Effizienzmodus für {name} deaktiviert."
+    }
+  },
+  "suspend": {
+    "title": "{name} anhalten?",
+    "body": "PID {pid} wird bis zum Fortsetzen angehalten; Fenster reagieren nicht mehr und Netzwerkverbindungen können abbrechen.",
+    "bodyGroup": {
+      "one": "{count} Prozess von {name} wird bis zum Fortsetzen angehalten; Fenster reagieren nicht mehr und Netzwerkverbindungen können abbrechen.",
+      "other": "Alle {count} Prozesse von {name} werden bis zum Fortsetzen angehalten; Fenster reagieren nicht mehr und Netzwerkverbindungen können abbrechen."
+    },
+    "confirm": "Anhalten",
+    "error": {
+      "refused": "Es handelt sich um einen Systemprozess, Windows hat ihn eingefroren, oder beim Anhalten würden der Bildschirm oder Argus nicht mehr reagieren.",
+      "critical": "{name} ist ein kritischer Systemprozess. Das Anhalten würde Windows einfrieren; die Aktion wurde blockiert.",
+      "stillSuspended": "{name} ist möglicherweise noch angehalten: Einige Threads konnten nicht fortgesetzt oder ihr Zustand nicht gelesen werden. Versuchen Sie es erneut."
+    },
+    "on": {
+      "failed": "{name} konnte nicht angehalten werden. {error}",
+      "partial": {
+        "one": "{count} Prozess angehalten; nicht angehalten: {failed}. {error}",
+        "other": "{count} Prozesse angehalten; nicht angehalten: {failed}. {error}"
+      },
+      "done": "{name} angehalten."
+    },
+    "off": {
+      "failed": "{name} konnte nicht fortgesetzt werden. {error}",
+      "partial": {
+        "one": "{count} Prozess fortgesetzt; nicht fortgesetzt: {failed}. {error}",
+        "other": "{count} Prozesse fortgesetzt; nicht fortgesetzt: {failed}. {error}"
+      },
+      "done": "{name} fortgesetzt."
+    }
+  },
+  "ruleScope": {
+    "title": "Eine Regel für alle Prozesse mit diesem Namen hinzufügen?",
+    "body": "Regeln verwenden den Namen der ausführbaren Datei {name}. Die Regel gilt für alle Prozesse mit diesem Namen, unabhängig von Host und Installationspfad.",
+    "confirm": "Weiter zu den Regeleinstellungen"
+  },
+  "copied": "{what} wurde kopiert.",
+  "staleProcess": "Die Informationen zur Prozessinstanz sind veraltet. Aktualisieren Sie die Daten und versuchen Sie es erneut.",
+  "copyWhat": {
+    "path": "Pfad",
+    "name": "Name",
+    "windowTitle": "Fenstertitel",
+    "imageName": "Abbildname",
+    "commandLine": "Befehlszeile",
+    "details": "Details",
+    "version": "Versionsnummer"
+  },
+  "dump": {
+    "writing": "Speicherabbilddatei von {name} wird erstellt…",
+    "done": "Speicherabbilddatei von {name} erstellt",
+    "failed": "Die Speicherabbilddatei von {name} konnte nicht erstellt werden. {error}",
+    "error": {
+      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie Argus als Administrator aus, um die Speicherabbilddatei zu erstellen.",
+      "accessDeniedPrivileged": "{name} ist von Windows geschützt; die Speicherabbilddatei kann nicht erstellt werden.",
+      "refused": "Für {name} kann keine Speicherabbilddatei erstellt werden."
+    }
+  },
+  "debug": {
+    "title": "{name} debuggen?",
+    "body": "{debugger} wird an PID {pid} angehängt. Der Prozess kann beim Debuggen anhalten und mit dem Ende des Debuggens beendet werden; nicht gespeicherte Daten gehen verloren.",
+    "started": "{debugger} für {name} gestartet.",
+    "failed": "{name} konnte nicht gedebuggt werden. {error}",
+    "error": {
+      "accessDenied": "Der Zugriff auf {name} wurde verweigert. Führen Sie Argus als Administrator aus, um den Prozess zu debuggen.",
+      "accessDeniedPrivileged": "{name} ist von Windows geschützt und kann nicht gedebuggt werden.",
+      "refused": "{name} kann nicht gedebuggt werden: Solange der Prozess angehalten ist, reagiert der Bildschirm oder Argus nicht mehr.",
+      "critical": "{name} ist ein kritischer Systemprozess. Wird er mit dem Ende des Debuggens beendet, stürzt Windows ab; die Aktion wurde blockiert.",
+      "criticalityUnknown": "Es konnte nicht geprüft werden, ob {name} ein kritischer Systemprozess ist. Das Debuggen wurde blockiert."
+    }
+  },
+  "selection": {
+    "end": {
+      "title": {
+        "one": "{count} ausgewählten Prozess beenden?",
+        "other": "{count} ausgewählte Prozesse beenden?"
+      },
+      "body": "Umfasst {names}. Nicht gespeicherte Daten gehen verloren.",
+      "done": {
+        "one": "{count} Prozess wurde beendet.",
+        "other": "{count} Prozesse wurden beendet."
+      }
+    },
+    "suspend": {
+      "title": {
+        "one": "{count} ausgewählten Prozess anhalten?",
+        "other": "{count} ausgewählte Prozesse anhalten?"
+      },
+      "body": "Einschließlich {names}. Diese Prozesse werden bis zum Fortsetzen angehalten; Fenster reagieren nicht mehr und Netzwerkverbindungen können abbrechen.",
+      "on": {
+        "failed": "Die ausgewählten Prozesse konnten nicht angehalten werden. {error}",
+        "done": {
+          "one": "{count} Prozess angehalten.",
+          "other": "{count} Prozesse angehalten."
+        }
+      },
+      "off": {
+        "failed": "Die ausgewählten Prozesse konnten nicht fortgesetzt werden. {error}",
+        "done": {
+          "one": "{count} Prozess fortgesetzt.",
+          "other": "{count} Prozesse fortgesetzt."
+        }
+      }
+    },
+    "priority": {
+      "confirmTitle": {
+        "one": "Priorität von {count} ausgewählten Prozess auf Echtzeit setzen?",
+        "other": "Priorität von {count} ausgewählten Prozessen auf Echtzeit setzen?"
+      },
+      "failed": "Die Priorität der ausgewählten Prozesse konnte nicht geändert werden. {error}",
+      "done": {
+        "one": "Die Priorität von {count} Prozess wurde auf {priority} gesetzt.",
+        "other": "Die Priorität von {count} Prozessen wurde auf {priority} gesetzt."
+      }
+    },
+    "ioPriority": {
+      "failed": "Die I/O-Priorität der ausgewählten Prozesse konnte nicht geändert werden. {error}",
+      "done": {
+        "one": "Die I/O-Priorität von {count} Prozess wurde auf „{priority}“ gesetzt.",
+        "other": "Die I/O-Priorität von {count} Prozessen wurde auf „{priority}“ gesetzt."
+      }
+    },
+    "memoryPriority": {
+      "failed": "Die Speicherpriorität der ausgewählten Prozesse konnte nicht geändert werden. {error}",
+      "done": {
+        "one": "Die Speicherpriorität von {count} Prozess wurde auf „{priority}“ gesetzt.",
+        "other": "Die Speicherpriorität von {count} Prozessen wurde auf „{priority}“ gesetzt."
+      }
+    },
+    "efficiency": {
+      "on": {
+        "failed": "Der Effizienzmodus konnte für die ausgewählten Prozesse nicht aktiviert werden. {error}",
+        "done": {
+          "one": "Effizienzmodus für {count} Prozess aktiviert.",
+          "other": "Effizienzmodus für {count} Prozesse aktiviert."
+        }
+      },
+      "off": {
+        "failed": "Der Effizienzmodus für die ausgewählten Prozesse konnte nicht deaktiviert werden. {error}",
+        "done": {
+          "one": "Effizienzmodus für {count} Prozess deaktiviert.",
+          "other": "Effizienzmodus für {count} Prozesse deaktiviert."
+        }
+      }
+    },
+    "cores": {
+      "failed": "Die Kerne der ausgewählten Prozesse konnten nicht geändert werden. {error}",
+      "done": "Die ausgewählten Prozesse verwenden jetzt diese Kerne: {cores}.",
+      "lifted": "Die ausgewählten Prozesse können wieder alle Kerne nutzen.",
+      "undone": "Die Änderung der Kerne der ausgewählten Prozesse wurde rückgängig gemacht.",
+      "held": "Für einige der ausgewählten Prozesse gilt noch eine andere Beschränkung. Tatsächlich nutzbare Kerne: {cores}.",
+      "confined": "Die Zugehörigkeit der ausgewählten Prozesse wurde aufgehoben, einige können bis zu einem Neustart aber nur Kerne ihrer aktuellen Prozessorgruppe nutzen."
+    }
+  },
+  "window": {
+    "failed": "Das Fenster von {name} konnte nicht gesteuert werden. {error}",
+    "error": {
+      "accessDenied": "Zugriff verweigert. Führen Sie Argus als Administrator aus und versuchen Sie es erneut.",
+      "accessDeniedPrivileged": "Das Fenster hat den Vorgang auch mit Administratorrechten abgelehnt.",
+      "windowRejected": "Das Fenster hat den Vorgang abgelehnt.",
+      "notFound": "Das Fenster wurde geschlossen oder der Prozess wurde bereits beendet.",
+      "refused": "Argus lässt das Steuern dieses Fensters nicht zu."
+    }
+  },
+  "error": {
+    "accessDenied": "Zugriff verweigert. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus.",
+    "accessDeniedPrivileged": "Windows hat den Vorgang auch mit Administratorrechten abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Prozess.",
+    "serviceOutdated": "Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
+    "refused": "Argus lässt diesen Vorgang für diesen Prozess nicht zu.",
+    "notFound": "Der Prozess wurde bereits beendet.",
+    "notFoundNamed": "{name} wurde bereits beendet."
+  },
+  "cores": {
+    "failed": "Die Kerne von {name} konnten nicht geändert werden. {error}",
+    "partial": {
+      "one": "Kerne von {count} Prozess geändert; nicht geändert: {failed}. {error}",
+      "other": "Kerne von {count} Prozessen geändert; nicht geändert: {failed}. {error}"
+    },
+    "done": "{name} verwendet jetzt diese Kerne: {cores}.",
+    "lifted": "{name} kann wieder alle Kerne nutzen.",
+    "undone": "Die Änderung der Kerne von {name} wurde rückgängig gemacht.",
+    "held": "Für {name} gilt noch eine andere Beschränkung. Tatsächlich nutzbare Kerne: {cores}.",
+    "confined": "Die Zugehörigkeit von {name} wurde aufgehoben, bis zu einem Neustart sind aber nur Kerne der aktuellen Prozessorgruppe nutzbar."
+  }
+}

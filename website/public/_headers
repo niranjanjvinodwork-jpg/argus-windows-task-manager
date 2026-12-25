@@ -1,0 +1,45 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; form-action 'self'; base-uri 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Every page is a folder (the site forces a trailing slash), including the
+# not-found page at an unknown folder. Without no-transform, Cloudflare injects
+# its JavaScript detections into the HTML, which the CSP blocks; the Free plan
+# cannot turn them off. no-transform also keeps the edge from compressing the
+# HTML. A page's address also returns its Markdown copy (index.md) for
+# Accept: text/markdown, so caches keep the two apart.
+/
+  Cache-Control: public, max-age=300, no-transform
+  Vary: Accept
+/*/
+  Cache-Control: public, max-age=300, no-transform
+  Vary: Accept
+
+# The Markdown copies and the navigation data (*.txt) are not HTML: nothing is
+# injected into them, so the edge compresses them.
+/*index.md
+  Cache-Control: public, max-age=300
+  Content-Type: text/markdown; charset=utf-8
+  Vary: Accept
+/*.txt
+  Cache-Control: public, max-age=300
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/docs-search/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+# The Markdown copies of the documents serve tools; search results show the pages.
+/llms.mdx/*
+  Cache-Control: public, max-age=300
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex

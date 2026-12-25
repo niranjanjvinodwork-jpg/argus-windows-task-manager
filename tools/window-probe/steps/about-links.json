@@ -1,0 +1,30 @@
+{
+  "about": "检查关于页官网与 GitHub 卡片的悬停、独立按钮及社区分组的深浅主题、窄窗口和大字号布局。模拟快照下用 inspectLayout.lastCopy 核对 QQ 群号和 Discord、Telegram 完整链接，用 skippedRequest 核对各入口的打开命令。复制后的通知在窗口右下角停留约 2 秒，叠起来会盖住下面几行的复制按钮，因此每次复制后先等通知消失再单击下一个。项目页面地址由 commands.rs 的单元测试覆盖。",
+  "window": [1240, 900],
+  "steps": [
+    {"control": {"page": "about", "theme": "dark"}, "wait": 1200, "capture": "dark"},
+    {"control": {"hoverAnchor": "about-link-website"}, "wait": 500, "capture": "dark-hover-card"},
+    {"control": {"hoverAnchor": "about-link-website-guide"}, "wait": 600, "capture": "dark-hover-guide"},
+    {"control": {"clickAnchor": "about-link-website-guide"}, "wait": 300, "inspect": "layout", "label": "click-guide", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "guide"}},
+    {"control": {"clickAnchor": "about-link-repository-releases"}, "wait": 300, "inspect": "layout", "label": "click-releases", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "releases"}},
+    {"control": {"clickAnchor": "about-link-repository"}, "wait": 300, "inspect": "layout", "label": "click-card", "expect": {"skippedRequest.command": "open_repository"}},
+    {"control": {"theme": "light"}, "wait": 800, "capture": "light"},
+    {"control": {"hoverAnchor": "about-link-repository-issues"}, "wait": 600, "capture": "light-hover-issues"},
+    {"probe": "size 640 600", "wait": 800, "capture": "light-narrow"},
+    {"control": {"theme": "dark", "preference": {"uiScale": 150, "fontSize": 20}}, "probe": "size 1100 800", "wait": 900, "capture": "dark-large"},
+    {"control": {"wheel": {"x": 420, "y": 250, "lines": -12}}, "capture": "dark-large-community"},
+    {"probe": "size 640 480", "control": {"wheel": {"x": 270, "y": 190, "lines": 100}}, "capture": "minimum-large-header"},
+    {"control": {"wheel": {"x": 270, "y": 190, "lines": -28}}, "capture": "minimum-large-support"},
+    {"control": {"preference": {"uiScale": 100, "fontSize": 13}}, "probe": "size 1000 680"},
+    {"control": {"wheel": {"x": 420, "y": 250, "lines": 100}}, "capture": "default-community"},
+    {"note": "the last community row lies below the fold", "control": {"wheel": {"x": 420, "y": 250, "lines": -4}}},
+    {"control": {"clickAnchor": "community"}, "inspect": "layout", "label": "join-qq", "expect": {"skippedRequest.command": "open_community"}},
+    {"control": {"clickAnchor": "discord"}, "inspect": "layout", "label": "join-discord", "expect": {"skippedRequest.command": "open_project_page", "skippedRequest.args.page": "discord"}},
+    {"control": {"clickAnchor": "channel"}, "inspect": "layout", "label": "join-telegram", "expect": {"skippedRequest.command": "open_channel"}},
+    {"control": {"clickAnchor": "copy-community"}, "inspect": "layout", "label": "copy-qq", "expect": {"lastCopy": "453803497"}},
+    {"note": "a copy's notice stays about two seconds at the window's bottom right, where the notices stack over the next rows' copy buttons: let it go first", "wait": 2500, "inspect": "layout", "label": "qq-notice-gone", "expect": {"toasts": []}},
+    {"control": {"clickAnchor": "copy-discord"}, "inspect": "layout", "label": "copy-discord", "expect": {"lastCopy": "https://discord.gg/DUJzvrTNDq", "toasts": ["已复制 Discord 邀请链接。"]}},
+    {"wait": 2500, "inspect": "layout", "label": "discord-notice-gone", "expect": {"toasts": []}},
+    {"control": {"clickAnchor": "copy-channel"}, "inspect": "layout", "label": "copy-telegram", "expect": {"lastCopy": "https://t.me/argustask"}}
+  ]
+}

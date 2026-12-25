@@ -1,0 +1,584 @@
+{
+  "sections": {
+    "tray": "Infobereich",
+    "desktop": "Desktopanzeige",
+    "taskbar": "Taskleistenanzeige",
+    "thresholds": "Schwellenwerte",
+    "planned": "Weitere Komponenten"
+  },
+  "tray": {
+    "icon": {
+      "title": "Symbol im Infobereich",
+      "desc": "Alle Stile außer dem App-Symbol zeigen die aktuelle CPU-Auslastung. Verlauf, Anteil und Zahl wechseln die Farbe nach der CPU-Auslastung unter „Schwellenwerte“; die Farbe von Läufer zeigt die Speicherauslastung: ab 70 % bernsteinfarben, ab 90 % rot.",
+      "logo": "App-Symbol",
+      "load": "Verlauf",
+      "share": "Anteil",
+      "number": "Zahl",
+      "runner": "Läufer"
+    },
+    "card": {
+      "title": "Hoverkarte",
+      "desc": "Zeigt aktuelle Werte für CPU, Arbeitsspeicher, GPU und Netzwerk, solange der Mauszeiger auf dem Symbol ruht. Ausgeschaltet erscheint die QuickInfo des Systems."
+    },
+    "menu": {
+      "title": "Rechtsklick auf das Symbol",
+      "desc": "Das Schnellfenster zeigt aktuelle Werte, die aktivsten Prozesse und häufige Aktionen; das Menü nur die häufigen Aktionen.",
+      "panel": "Schnellfenster",
+      "menu": "Menü"
+    },
+    "moved": {
+      "title": "Infobereich und Komponenten",
+      "desc": "Symbol, Schnellfenster, Verhalten beim Schließen und das Intervall im Infobereich.",
+      "open": "Komponenten öffnen"
+    },
+    "show": {
+      "title": "Symbol im Infobereich anzeigen",
+      "desc": "Ausgeschaltet läuft Argus im Hintergrund weiter; Messung, Verlauf und Regeln bleiben aktiv.",
+      "exits": "Das Ausblenden des Symbols wirkt sich nicht auf Messung, Verlauf und Regeln aus. Das Schließen des Fensters beendet Argus, statt es im Hintergrund weiterlaufen zu lassen.",
+      "onlyRelaunch": "Globale Tastenkombination, Taskleistenanzeige und Desktopanzeige sind aus: Nach dem Schließen öffnet nur ein erneuter Start von Argus das Fenster."
+    },
+    "hide": {
+      "title": "Symbol im Infobereich ausblenden?",
+      "confirm": "Symbol ausblenden",
+      "body": "Nach dem Ausblenden lässt sich das Fenster nur durch erneutes Starten von Argus öffnen. Datenerfassung und Regeln laufen im Hintergrund weiter.",
+      "toast": "Tray-Symbol ausgeblendet. Es lässt sich unter „Komponenten“ jederzeit wieder einblenden."
+    },
+    "closeQuit": {
+      "title": "Argus beenden?",
+      "body": {
+        "both": "Die Taskleistenanzeige und die Desktopanzeige werden mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
+        "taskbar": "Die Taskleistenanzeige wird mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein.",
+        "desktop": "Die Desktopanzeige wird mit Argus geschlossen. „Weiterlaufen“ schaltet „Nach dem Schließen im Hintergrund weiterlaufen“ ein."
+      },
+      "keep": "Weiterlaufen",
+      "quit": "Trotzdem beenden",
+      "dontAsk": "Nicht mehr fragen"
+    }
+  },
+  "metrics": {
+    "title": "Angezeigte Werte",
+    "group": {
+      "cpu": "CPU",
+      "memory": "Speicher",
+      "gpu": "GPU",
+      "disk": "Laufwerk",
+      "network": "Netzwerk",
+      "board": "Motherboard",
+      "other": "Sonstiges"
+    },
+    "all": {
+      "disk": "Datenträger (smart)",
+      "diskDetail": "Summe, Aktivität/Temp. max.",
+      "network": "Alle Netzwerkadapter",
+      "networkDetail": "Datenrate summiert",
+      "board": "Alle Motherboard-Lüfter",
+      "boardDetail": "Höchste Drehzahl"
+    },
+    "gpuMemory": "{memory} dediziert",
+    "gpuMain": "{memory} · Standard-GPU",
+    "diskNumber": "Datenträger {index}",
+    "absent": "Nicht verbunden"
+  },
+  "metric": {
+    "cpu": {
+      "name": "CPU",
+      "short": "CPU",
+      "option": "Auslastung",
+      "tag": "Last"
+    },
+    "cpuTemperature": {
+      "name": "CPU-Temperatur",
+      "short": "CPU",
+      "option": "Temperatur",
+      "tag": "Temp."
+    },
+    "cpuClock": {
+      "name": "CPU-Takt",
+      "short": "CPU",
+      "option": "Takt",
+      "tag": "Takt"
+    },
+    "cpuPower": {
+      "name": "CPU-Leistung",
+      "short": "CPU",
+      "option": "Leistung",
+      "tag": "Leist."
+    },
+    "memory": {
+      "name": "Arbeitsspeicher",
+      "short": "RAM",
+      "option": "Prozent"
+    },
+    "memoryUsed": {
+      "name": "Speichernutzung",
+      "short": "RAM",
+      "option": "In Verwendung"
+    },
+    "gpu": {
+      "name": "GPU",
+      "short": "GPU",
+      "option": "Auslastung",
+      "tag": "Last"
+    },
+    "gpuTemperature": {
+      "name": "GPU-Temperatur",
+      "short": "GPU",
+      "option": "Temperatur",
+      "tag": "Temp."
+    },
+    "gpuMemory": {
+      "name": "GPU-Speicher",
+      "short": "VRAM",
+      "option": "Speicher",
+      "tag": "VRAM"
+    },
+    "gpuClock": {
+      "name": "GPU-Takt",
+      "short": "GPU",
+      "option": "Takt",
+      "tag": "Takt"
+    },
+    "gpuPower": {
+      "name": "GPU-Leistung",
+      "short": "GPU",
+      "option": "Leistung",
+      "tag": "Leist."
+    },
+    "gpuFan": {
+      "name": "GPU-Lüfter",
+      "short": "Lüfter",
+      "option": "Lüfter",
+      "tag": "Lüfter"
+    },
+    "disk": {
+      "name": "Datenträger",
+      "option": "Lesen/Schreiben"
+    },
+    "diskActive": {
+      "name": "Datenträgeraktivität",
+      "short": "Disk",
+      "option": "Aktive Zeit"
+    },
+    "diskTemperature": {
+      "name": "Datenträgertemperatur",
+      "short": "Disk",
+      "option": "Temperatur"
+    },
+    "network": {
+      "name": "Netzwerk",
+      "option": "Datenrate"
+    },
+    "battery": {
+      "name": "Akku",
+      "short": "Akku",
+      "option": "Ladezustand",
+      "tag": "Ladung"
+    },
+    "batteryPower": {
+      "name": "Akkuleistung",
+      "short": "Akku",
+      "option": "Akkuleistung",
+      "tag": "Leist."
+    },
+    "uptime": {
+      "name": "Betriebszeit",
+      "short": "Zeit",
+      "option": "Betriebszeit"
+    },
+    "read": "L",
+    "write": "S",
+    "onDevice": "{device} {metric}",
+    "gpuHotspot": {
+      "name": "GPU-Hotspot-Temperatur",
+      "short": "Hotspot",
+      "option": "Hotspot",
+      "tag": "Hotspot"
+    },
+    "gpuMemoryTemperature": {
+      "name": "VRAM-Temperatur",
+      "short": "VRAM",
+      "option": "VRAM-Temperatur",
+      "tag": "VRAM-Temp."
+    },
+    "memoryTemperature": {
+      "name": "Speichertemperatur",
+      "short": "RAM",
+      "option": "Temperatur"
+    },
+    "boardFan": {
+      "name": "Motherboard-Lüfter",
+      "numbered": "Lüfter {index}",
+      "short": "Lüfter",
+      "option": "Lüfter"
+    }
+  },
+  "desktop": {
+    "title": "Desktopanzeige",
+    "desc": "Zeigt die ausgewählten Werte in einem kleinen Fenster auf dem Desktop. Ein Doppelklick öffnet Argus, ein Rechtsklick das Menü.",
+    "color": {
+      "title": "Wertfarbe",
+      "desc": "Farbe der Werte im Normalzustand; bei Überschreitung gelten die Schwellenwerte.",
+      "default": "Einfarbig",
+      "custom": "Benutzerdefiniert",
+      "pick": "Farbe"
+    },
+    "layout": {
+      "title": "Darstellung",
+      "panel": "Bereich",
+      "strip": "Leiste"
+    },
+    "style": {
+      "title": "Stil",
+      "tiles": "Kacheln",
+      "matrix": "Matrix",
+      "list": "Liste",
+      "curves": "Kurven",
+      "gauges": "Anzeigen",
+      "classic": "Klassisch"
+    },
+    "grouping": {
+      "title": "Gruppierung",
+      "cards": "Karten",
+      "stripes": "Farbstreifen",
+      "rules": "Trennlinien"
+    },
+    "topmost": {
+      "title": "Immer im Vordergrund"
+    },
+    "locked": {
+      "title": "Position sperren"
+    },
+    "clickThrough": {
+      "title": "Klicks durchlassen",
+      "desc": "Klicks und Ziehen wirken auf das Fenster darunter. Einmal aktiviert, lässt sich die Option im Argus-Fenster wieder ausschalten."
+    },
+    "opacity": {
+      "title": "Deckkraft"
+    },
+    "menu": {
+      "open": "Argus öffnen",
+      "topmost": "Immer im Vordergrund",
+      "locked": "Position sperren",
+      "settings": "Desktopanzeige bearbeiten…",
+      "hide": "Desktopanzeige ausschalten",
+      "look": "Darstellung",
+      "tiles": "Bereich: Kacheln",
+      "matrix": "Bereich: Matrix",
+      "list": "Bereich: Liste",
+      "curves": "Bereich: Kurven",
+      "gauges": "Bereich: Anzeigen",
+      "strip": "Leiste"
+    },
+    "background": {
+      "title": "Deckkraft des Hintergrunds",
+      "fixed": "Argus läuft mit undurchsichtigen Fenstern; diese Einstellung bleibt ohne Wirkung."
+    },
+    "zoom": {
+      "title": "Zoom"
+    },
+    "width": {
+      "title": "Breite",
+      "brief": "Knapp",
+      "full": "Vollständig",
+      "double": "Zwei Spalten"
+    },
+    "graph": {
+      "title": "Grafik",
+      "desc": "Was die Kacheln neben ihren Werten zeigen. Eine Änderung gilt für alle Geräte; für einzelne lässt sich unter „Inhalt“ etwas anderes wählen.",
+      "curve": "Kurve",
+      "bar": "Balken",
+      "none": "Keine"
+    },
+    "devices": {
+      "swap": "Die beiden Werte tauschen"
+    },
+    "card": {
+      "title": "Messwertkarte beim Daraufzeigen",
+      "desc": "Ruht der Mauszeiger auf einer Gruppe von Werten, erscheint daneben eine Übersicht des Geräts mit den Apps mit der höchsten Auslastung. Nicht verfügbar, solange „Klicks durchlassen“ aktiviert ist."
+    }
+  },
+  "taskbar": {
+    "title": "Taskleistenanzeige",
+    "desc": "Zeigt die ausgewählten Werte in der Taskleiste. Ein Klick zeigt oder verbirgt das Fenster, ein Rechtsklick öffnet einen Bereich, in dem sich Stil und angezeigte Werte ändern lassen.",
+    "place": {
+      "title": "Position",
+      "desc": "„Linke Seite“ bezeichnet bei einer senkrechten Taskleiste deren oberes Ende. Sind die Schaltflächen der nativen Taskleiste von Windows 11 links ausgerichtet, erscheint die Anzeige weiterhin neben dem Infobereich.",
+      "tray": "Neben dem Infobereich",
+      "start": "Linke Seite"
+    },
+    "display": {
+      "title": "Bildschirm",
+      "desc": "Ist der gewählte Bildschirm nicht verbunden oder zeigt er keine Taskleiste, erscheint die Anzeige auf dem Hauptbildschirm.",
+      "primary": "Hauptbildschirm",
+      "item": "{name} ({width} × {height})",
+      "unnamed": "Bildschirm {index}",
+      "absent": "Nicht verbundener Bildschirm"
+    },
+    "style": {
+      "title": "Stil",
+      "labels": "Beschriftungen",
+      "graphs": "Zweizeilige Kurven",
+      "curves": "Kurven",
+      "capsules": "Kapseln",
+      "figures": "Große Zahlen"
+    },
+    "panel": {
+      "settings": "Taskleistenanzeige bearbeiten…",
+      "adjust": "Position anpassen",
+      "hide": "Taskleistenanzeige ausschalten"
+    },
+    "rows": {
+      "title": "Zeilen",
+      "two": "Zwei Zeilen",
+      "one": "Eine Zeile"
+    },
+    "color": {
+      "title": "Wertfarbe",
+      "desc": "Farbe der Werte im Normalzustand; bei Überschreitung gelten die Schwellenwerte.",
+      "ink": "Einfarbig",
+      "tone": "Farbig",
+      "custom": "Benutzerdefiniert",
+      "pick": "Farbe"
+    },
+    "labelColor": {
+      "title": "Beschriftungsfarbe",
+      "system": "Einfarbig",
+      "device": "Farbig",
+      "custom": "Benutzerdefiniert",
+      "pick": "Farbe"
+    },
+    "size": {
+      "title": "Textgröße",
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß"
+    },
+    "opacity": {
+      "title": "Deckkraft"
+    },
+    "format": {
+      "title": "Zahlenformat",
+      "standard": {
+        "title": "Standard",
+        "desc": "Wie in der Desktopanzeige"
+      },
+      "compact": {
+        "title": "Kompakt",
+        "desc": "Datenraten nur mit dem Anfangsbuchstaben der Einheit"
+      },
+      "steady": {
+        "title": "Geglättet",
+        "desc": "Mittelwert der letzten 3 Messwerte"
+      },
+      "custom": "Benutzerdefiniert",
+      "brief": {
+        "title": "Schreibweise der Datenraten",
+        "desc": "Die Kurzform lässt B und /s weg und behält nur den Anfangsbuchstaben der Einheit."
+      },
+      "megabytes": {
+        "title": "Kleinste Einheit der Datenraten",
+        "desc": "Mit {unit} erscheinen auch Datenraten unter 1 {unit} in {unit}.",
+        "auto": "Automatisch"
+      },
+      "decimals": {
+        "title": "Nachkommastellen",
+        "desc": "Nachkommastellen von Prozenten, Temperaturen und Datenraten; Automatisch entspricht der Desktopanzeige.",
+        "auto": "Automatisch",
+        "none": "0",
+        "one": "1"
+      },
+      "percent": {
+        "title": "Prozentzeichen",
+        "show": "Anzeigen",
+        "hide": "Ausblenden"
+      },
+      "average": {
+        "title": "Glättung",
+        "desc": "Zeigt den Mittelwert der letzten Messwerte; Erfassung, Schwellenwerte und Verlauf bleiben unverändert.",
+        "off": "Aus",
+        "two": "Mittel aus 2",
+        "three": "Mittel aus 3"
+      },
+      "summary": {
+        "brief": "Kurze Datenraten",
+        "megabytes": "Mindestens {unit}",
+        "whole": "Ganze Zahlen",
+        "tenths": "1 Nachkommastelle",
+        "bare": "Ohne %-Zeichen"
+      }
+    },
+    "cut": {
+      "title": {
+        "one": "Kein Platz auf der Taskleiste für {count} weiteren Wert",
+        "other": "Kein Platz auf der Taskleiste für {count} weitere Werte"
+      },
+      "hint": "Rechtsklick, um die Reihenfolge zu ändern oder Werte zu entfernen",
+      "note": {
+        "one": "Kein Platz auf der Taskleiste: {count} gestrichelt umrandeter Wert wird nicht angezeigt",
+        "other": "Kein Platz auf der Taskleiste: {count} gestrichelt umrandete Werte werden nicht angezeigt"
+      },
+      "tag": "Nicht angezeigt"
+    },
+    "detail": {
+      "stat": {
+        "temperature": "Temperatur",
+        "clock": "Takt",
+        "power": "Leistung",
+        "used": "In Verwendung",
+        "available": "Verfügbar",
+        "committed": "Zugesichert",
+        "memory": "Speicher",
+        "read": "Lesen",
+        "write": "Schreiben",
+        "connection": "Verbindung",
+        "kind": "Typ",
+        "link": "Geschwindigkeit"
+      },
+      "received": "Empfangen",
+      "sent": "Gesendet",
+      "busiestDisk": "Am aktivsten: {disk}",
+      "rest": {
+        "one": "{count} weiterer Prozess",
+        "other": "{count} weitere Prozesse"
+      },
+      "idle": "Kein Prozess nutzt es gerade",
+      "allDiskRates": "Die Datenraten je Anwendung werden über alle Datenträger summiert.",
+      "allNetworkRates": "Die Datenraten je Anwendung werden über alle Netzwerkadapter summiert.",
+      "networkUnavailable": "Für den Netzwerkverkehr pro Prozess sind keine Daten verfügbar.",
+      "more": "Weitere Aktionen",
+      "performance": "In Leistung öffnen",
+      "history": "Verlauf anzeigen"
+    },
+    "font": {
+      "title": "Schriftart",
+      "unsuitable": "Die Schriftart {name} kann die Werte nicht darstellen. Die Standardschriftart wird verwendet."
+    },
+    "fontWeight": {
+      "title": "Schriftstärke",
+      "standard": "Standard",
+      "bold": "Fett"
+    },
+    "offset": {
+      "title": "Abstand",
+      "trayDesc": "Abstand zum Infobereich (bei 100 % Skalierung), um Platz für andere Taskleisten-Widgets zu lassen.",
+      "startDesc": "Abstand zum linken Rand der Taskleiste (bei 100 % Skalierung), um Platz für andere Widgets zu lassen.",
+      "topDesc": "Abstand zum oberen Rand der Taskleiste (bei 100 % Skalierung), um Platz für andere Widgets zu lassen.",
+      "unit": "px",
+      "pixels": "Pixel",
+      "reset": "Zurücksetzen",
+      "roomLeft": "Noch {count} px nach links möglich (Markierung = weiteste Position für alle Werte).",
+      "roomRight": "Noch {count} px nach rechts möglich (Markierung = weiteste Position für alle Werte).",
+      "roomUp": "Noch {count} px nach oben möglich (Markierung = weiteste Position für alle Werte).",
+      "roomDown": "Noch {count} px nach unten möglich (Markierung = weiteste Position für alle Werte).",
+      "farthest": "An der weitesten Position, an der alle Werte angezeigt werden.",
+      "cut": {
+        "one": "Zu wenig Platz: {count} Wert ausgeblendet (+{count}).",
+        "other": "Zu wenig Platz: {count} Werte ausgeblendet (+{count})."
+      },
+      "unknown": "Sobald die Taskleistenanzeige erscheint, wird hier die weiteste Position markiert, an der alle Werte angezeigt werden."
+    },
+    "adjust": {
+      "title": "Position der Taskleistenanzeige anpassen",
+      "fromTray": "Vom Infobereich",
+      "fromStart": "Vom linken Rand",
+      "fromTop": "Vom oberen Rand",
+      "hint": "Ziehen Sie die Anzeige, um sie zu verschieben; sie rastet am Rand und an der entferntesten Stelle ein, an der alle Werte sichtbar sind. Ein Klick an eine andere Stelle schließt ebenfalls ab.",
+      "done": "Fertig"
+    },
+    "card": {
+      "title": "Messwertkarte beim Daraufzeigen",
+      "desc": "Ruht der Mauszeiger auf einem Wert, erscheint eine Übersicht des Geräts mit den Apps mit der höchsten Auslastung; auf „+N“ werden die nicht angezeigten Werte aufgelistet."
+    }
+  },
+  "planned": {
+    "state": "Geplant",
+    "lookout": {
+      "title": "Ausguck",
+      "desc": "Aktuelle Werte und Benachrichtigungen in einer Kapsel am oberen Bildschirmrand."
+    }
+  },
+  "panel": {
+    "label": "Argus-Schnellfenster",
+    "open": "Argus öffnen",
+    "busiest": "Höchste Auslastung",
+    "update": "Version {version} ist bereit",
+    "updateHint": "Neuerungen ansehen und installieren",
+    "install": "Aktualisieren",
+    "settings": "Einstellungen für den Infobereich",
+    "quit": "Argus beenden"
+  },
+  "card": {
+    "click": "Klicken: Fenster ein- oder ausblenden",
+    "rightPanel": "Rechtsklick: Schnellfenster öffnen",
+    "rightMenu": "Rechtsklick: Menü öffnen",
+    "update": "Version {version}"
+  },
+  "thresholds": {
+    "title": "Hoch und kritisch",
+    "desc": "Gilt für Desktop- und Taskleistenanzeige; das Infobereichssymbol folgt der Zeile CPU-Auslastung, ausgenommen Läufer. Ab „Hoch“ bernsteinfarben, ab „Kritisch“ rot; „Dauer“ legt fest, wie lange der Schwellenwert bis zum Farbwechsel überschritten sein muss.",
+    "reading": "Messwert",
+    "now": "Aktuell",
+    "high": "Hoch",
+    "critical": "Kritisch",
+    "hold": "Dauer",
+    "atOnce": "Sofort",
+    "seconds": "{seconds} s",
+    "reported": "Auto",
+    "reset": "Standardwerte wiederherstellen",
+    "resetAll": "Alle zurücksetzen",
+    "note": "Datenträgertemperatur nutzt standardmäßig die gemeldete Warntemperatur (sonst 70 °C); der Akkustand zählt nur im Akkubetrieb."
+  },
+  "editor": {
+    "edit": "Bearbeiten…",
+    "shows": "{style} · {names}",
+    "showsMore": {
+      "one": "{style} · {names} u. a. ({count} Element)",
+      "other": "{style} · {names} u. a. ({count} Elemente)"
+    },
+    "at": "{monitor} › {tab}",
+    "openAt": "Im Editor öffnen",
+    "tab": {
+      "content": "Inhalt",
+      "look": "Darstellung",
+      "window": "Fenster",
+      "place": "Position"
+    },
+    "show": "Anzeigen",
+    "nothing": "Keine Werte angezeigt",
+    "remove": "Entfernen",
+    "empty": "Es werden keine Geräte angezeigt. Fügen Sie unten eines hinzu.",
+    "add": "Gerät hinzufügen",
+    "back": "Zurück",
+    "device": {
+      "readings": "Werte",
+      "names": "Namen",
+      "graph": "Grafik",
+      "device": "Gerät",
+      "single": "Standard",
+      "double": "Doppelt"
+    },
+    "look": {
+      "size": "Größe",
+      "colors": "Farbe und Deckkraft",
+      "text": "Text"
+    },
+    "place": {
+      "end": "Seite",
+      "drag": "Auf der Taskleiste ziehen",
+      "adjust": "Position anpassen"
+    },
+    "stage": {
+      "zoomed": "Zoom {zoom} %",
+      "width": "Originalgröße · Breite {width}",
+      "actual": "Originalgröße",
+      "night": "Dunkler Hintergrund",
+      "day": "Heller Hintergrund",
+      "white": "Weißer Hintergrund",
+      "taskbar": "Taskleiste · {display}"
+    },
+    "title": {
+      "desktop": "Desktopanzeige bearbeiten",
+      "taskbar": "Taskleistenanzeige bearbeiten"
+    }
+  }
+}

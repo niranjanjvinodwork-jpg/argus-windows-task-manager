@@ -1,0 +1,73 @@
+{
+  "title": "Exécuter une nouvelle tâche",
+  "description": "Ouvrez une application, un dossier ou un document. Les arguments de démarrage sont pris en charge.",
+  "command": "Ouvrir",
+  "placeholder": "explorer.exe ou un chemin d’accès à une application",
+  "browse": "Parcourir…",
+  "administrator": "Exécuter en tant qu’administrateur",
+  "administratorHint": "Une autorisation Windows est requise avant le lancement.",
+  "run": "Exécuter",
+  "running": "Démarrage…",
+  "waiting": "En attente de la fin du démarrage ou de l’autorisation par Windows.",
+  "started": "Nouvelle tâche soumise.",
+  "code": "Code d’erreur : {code}",
+  "explorer": {
+    "title": "Redémarrer l’Explorateur Windows",
+    "restart": "Redémarrer",
+    "confirm": "Le bureau et la barre des tâches disparaîtront brièvement. Les fenêtres de l’Explorateur et les opérations sur les fichiers en cours peuvent être affectées.",
+    "restarting": "Redémarrage de l’explorateur Windows…",
+    "done": "L’Explorateur Windows a redémarré. Le bureau et la barre des tâches sont restaurés.",
+    "recover": "Exécuter l’Explorateur Windows",
+    "errorCode": "{error} ({code})",
+    "error": {
+      "stale": "L’Explorateur Windows a été fermé ou modifié. Actualisez la liste et réessayez.",
+      "unsupported": "Cette instance de l’Explorateur ne permet pas un redémarrage sécurisé. Elle n’a pas été fermée.",
+      "permission": "L’Explorateur du bureau actuel est inaccessible. Il n’a pas été fermé.",
+      "prepare": "L’environnement de redémarrage de l’Explorateur n’a pas pu être préparé. L’Explorateur n’a pas été fermé.",
+      "shutdown": "L’Explorateur Windows n’a pas fini de redémarrer. Réessayez sous peu.",
+      "restore": "L’Explorateur Windows n’a pas encore été restauré. Choisissez « Exécuter l’Explorateur Windows » pour le rouvrir.",
+      "busy": "L’Explorateur Windows redémarre déjà. Réessayez sous peu."
+    }
+  },
+  "error": {
+    "invalid": "Saisissez un nom d’application, un chemin ou une commande valide, jusqu’à 8 192 caractères.",
+    "emptyUser": "Saisissez un nom d’utilisateur cible valide (tel que DOMAINE\\Utilisateur ou un compte local).",
+    "cancelled": "L’autorisation Windows a été annulée. La tâche n’a pas été démarrée.",
+    "notFound": "L’application ou le chemin d’accès est introuvable. Vérifiez l’entrée ou choisissez Parcourir.",
+    "accessDenied": "Windows a refusé le lancement. Vérifiez les autorisations d’accès.",
+    "logonFailed": "Le nom d’utilisateur ou le mot de passe est incorrect, ou le compte ne peut pas ouvrir de session interactive.",
+    "identityUnavailable": "Impossible d’obtenir un jeton pour l’identité système sélectionnée. Vérifiez que le service Windows associé n’est pas désactivé.",
+    "standardUnavailable": "L’environnement de lancement avec autorisation standard n’a pas pu être préparé.",
+    "elevationRequired": "Cette application nécessite des autorisations d’administrateur. Sélectionnez Exécuter en tant qu’administrateur et réessayez.",
+    "noAssociation": "Aucune application n’est associée à cet élément.",
+    "busy": "Une autre demande de lancement est toujours en cours. Réessayez sous peu.",
+    "os": "Windows n’a pas pu démarrer cette tâche."
+  },
+  "identity": {
+    "label": "Exécuter en tant que",
+    "standard": "Utilisateur actuel (standard)",
+    "administrator": "Utilisateur actuel (administrateur)",
+    "otherUser": "Autre utilisateur…",
+    "system": "SYSTEM",
+    "trustedInstaller": "TrustedInstaller"
+  },
+  "allPrivileges": "Activer tous les privilèges",
+  "allPrivilegesHint": "Active tous les privilèges présents dans le jeton cible (débogage, sauvegarde, restauration, prise de possession, etc.).",
+  "otherUser": {
+    "user": "Nom d’utilisateur",
+    "userPlaceholder": "DOMAINE\\Utilisateur ou compte local",
+    "pickSession": "Choisir un compte connecté",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "Mot de passe du compte (laisser vide s’il n’y en a pas)",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "elevatedHint": "Démarre avec le jeton administrateur du compte cible ; demande d’abord l’autorisation de Windows en mode standard."
+  },
+  "danger": {
+    "hint": "Cette identité peut modifier les fichiers système protégés et le registre.",
+    "title": "Avertissement de privilèges élevés",
+    "intro": "La tâche s’exécutera avec l’identité et les privilèges choisis et pourra modifier les fichiers système protégés et le registre. Une erreur peut endommager Windows ou entraîner une perte de données ; vérifiez la commande et les arguments ci-dessous avant de continuer.",
+    "identityWithPrivileges": "{identity} · Tous les privilèges",
+    "confirm": "Exécuter malgré tout"
+  }
+}

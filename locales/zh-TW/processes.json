@@ -1,0 +1,675 @@
+{
+  "treemap": {
+    "unattributed": "未歸屬",
+    "idle": "閒置",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "記憶體",
+      "sideBySide": "左右",
+      "stacked": "上下"
+    },
+    "other": "其他",
+    "filtered": "未匹配"
+  },
+  "identityPending": "正在確認處理程序身分，請稍後重試。",
+  "countersPending": "正在讀取該處理程序的資源計數。",
+  "refreshPending": "正在更新處理程序資料，目前顯示最近一次成功讀取的數值。",
+  "diskUnavailable": {
+    "pending": "新處理程序通常在下次重新整理後顯示磁碟讀數。",
+    "enable": "在設定中啟用特殊權限服務，即可檢視處理程序的磁碟讀數。",
+    "update": "特殊權限服務版本不相容，請在設定中更新後檢視磁碟讀數。",
+    "start": "特殊權限服務已停止，請在設定中啟動後檢視磁碟讀數。",
+    "service": "未能讀取磁碟資料，請在設定中檢查特殊權限服務狀態。",
+    "unavailable": "暫無此處理程序的磁碟讀數。",
+    "requests": "特殊權限服務版本較舊，未提供磁碟讀寫次數。請在設定中更新後檢視。"
+  },
+  "serviceHost": "服務主機：{names}",
+  "webView": {
+    "host": "WebView2：{name}",
+    "role": {
+      "browser": "瀏覽器處理程序",
+      "renderer": "轉譯處理程序",
+      "gpu": "GPU 處理程序",
+      "network": "網路服務",
+      "storage": "儲存服務",
+      "audio": "音訊服務",
+      "utility": "公用程式處理程序",
+      "crashpad": "損毀處理程序"
+    }
+  },
+  "total": "{count} 個處理程序",
+  "totalHidden": "{total} ({count} 個隱藏)",
+  "filtered": "清單已依搜尋內容篩選",
+  "orderHeld": "排序已暫停，讀數照常更新。移開指標或關閉選單、對話方塊後恢復排序。",
+  "groupIn": "{user} · {group}",
+  "groupPlace": "{index} / {total}",
+  "column": {
+    "name": {
+      "label": "名稱",
+      "title": "應用程式名稱或檔案描述；次要文字顯示執行檔名。"
+    },
+    "pid": {
+      "label": "PID",
+      "title": "處理程序識別碼"
+    },
+    "cpu": {
+      "label": "CPU",
+      "title": "佔全部處理器能力的百分比"
+    },
+    "mem": {
+      "label": "記憶體",
+      "title": "專用工作集：處理程序獨占的實體記憶體"
+    },
+    "diskRead": {
+      "label": "磁碟讀取",
+      "title": "每秒磁碟讀取位元組數，不包含網路及其他裝置 I/O"
+    },
+    "diskWrite": {
+      "label": "磁碟寫入",
+      "title": "每秒磁碟寫入位元組數，不包含網路及其他裝置 I/O"
+    },
+    "io": {
+      "label": "I/O",
+      "title": "讀取、寫入及其他 I/O 合計，包含檔案、網路和裝置存取"
+    },
+    "gpu": {
+      "label": "GPU",
+      "title": "處理程序在最忙碌的 GPU 引擎上佔用的時間比例"
+    },
+    "net": {
+      "label": "網路",
+      "title": "每秒傳送和接收的位元組數，不含本機回送"
+    },
+    "threads": {
+      "label": "執行緒",
+      "title": "執行緒數"
+    },
+    "handles": {
+      "label": "控制代碼",
+      "title": "控制代碼數"
+    },
+    "imageName": {
+      "label": "映像名稱",
+      "title": "可執行檔的名稱。"
+    },
+    "ppid": {
+      "label": "父處理程序 PID",
+      "title": "建立時記錄的父處理程序識別碼。"
+    },
+    "path": {
+      "label": "映像路徑",
+      "title": "處理程序執行檔的完整路徑。"
+    },
+    "description": {
+      "label": "描述",
+      "title": "執行檔描述或已封裝應用程式名稱。"
+    },
+    "company": {
+      "label": "公司名稱",
+      "title": "執行檔版本資訊中的公司名稱。"
+    },
+    "version": {
+      "label": "檔案版本",
+      "title": "可執行檔版本資訊中的檔案版本。"
+    },
+    "architecture": {
+      "label": "架構",
+      "title": "處理程序執行的處理器架構。"
+    },
+    "elevated": {
+      "label": "已提高權限",
+      "title": "處理程序是否以系統管理員權限執行。"
+    },
+    "commandLine": {
+      "label": "命令列",
+      "title": "啟動處理程序時使用的完整命令列，包括引數。"
+    },
+    "sessionId": {
+      "label": "工作階段識別碼",
+      "title": "處理程序所屬的 Windows 工作階段編號。"
+    },
+    "createTime": {
+      "label": "啟動時間",
+      "title": "處理程序建立時間，以本機時間顯示。"
+    },
+    "suspended": {
+      "label": "已暫停",
+      "title": "處理程序的所有執行緒處於暫停等候狀態。"
+    },
+    "efficiency": {
+      "label": "效率模式",
+      "title": "處理程序的 EcoQoS 節能狀態。"
+    },
+    "power": {
+      "label": "電源使用量",
+      "title": "依 CPU、GPU 與磁碟活動估算的目前耗電程度。"
+    },
+    "powerTrend": {
+      "label": "電源使用量趨勢",
+      "title": "最近約兩分鐘的估算平均耗電程度。"
+    },
+    "cpuTime": {
+      "label": "CPU 時間",
+      "title": "累計使用者模式與核心模式 CPU 時間。"
+    },
+    "cpuUserTime": {
+      "label": "使用者 CPU 時間",
+      "title": "處理程序累計使用的使用者模式 CPU 時間。"
+    },
+    "cpuKernelTime": {
+      "label": "核心 CPU 時間",
+      "title": "處理程序累計使用的核心模式 CPU 時間。"
+    },
+    "basePriority": {
+      "label": "基本優先順序",
+      "title": "通常顯示優先順序類別，介於兩類之間的基本優先順序以數字顯示。"
+    },
+    "workingSet": {
+      "label": "工作集",
+      "title": "目前駐留的實體記憶體（含共用頁面）。"
+    },
+    "peakWorkingSet": {
+      "label": "工作集尖峰",
+      "title": "處理程序自啟動以來的工作集尖峰。"
+    },
+    "commit": {
+      "label": "認可大小",
+      "title": "處理程序專用的已認可記憶體。"
+    },
+    "virtualSize": {
+      "label": "虛擬位址空間",
+      "title": "單一處理程序保留與已認可的虛擬位址範圍；已認可記憶體見「認可大小」。"
+    },
+    "pageFaults": {
+      "label": "分頁錯誤次數",
+      "title": "累計分頁錯誤次數，包含軟性分頁錯誤與硬性分頁錯誤。"
+    },
+    "memoryPriority": {
+      "label": "記憶體優先順序",
+      "title": "記憶體不足時回收此處理程序記憶體分頁的先後，越低越先回收。"
+    },
+    "ioRead": {
+      "label": "I/O 讀取",
+      "title": "每秒 I/O 讀取位元組數，含檔案、網路和裝置存取。"
+    },
+    "ioWrite": {
+      "label": "I/O 寫入",
+      "title": "每秒 I/O 寫入位元組數，含檔案、網路和裝置存取。"
+    },
+    "ioOther": {
+      "label": "其他 I/O",
+      "title": "其他 I/O 操作每秒傳輸的位元組數。"
+    },
+    "ioReadTotal": {
+      "label": "累計 I/O 讀取",
+      "title": "處理程序生命週期內累計讀取的 I/O 位元組數。"
+    },
+    "ioWriteTotal": {
+      "label": "累計 I/O 寫入",
+      "title": "處理程序生命週期內累計寫入的 I/O 位元組數。"
+    },
+    "ioOtherTotal": {
+      "label": "累計其他 I/O",
+      "title": "處理程序生命週期內其他 I/O 累計傳輸的位元組數。"
+    },
+    "ioPriority": {
+      "label": "I/O 優先順序",
+      "title": "處理程序磁碟與其他 I/O 要求的優先順序提示。"
+    },
+    "netReceived": {
+      "label": "網路接收",
+      "title": "處理程序每秒接收的網路流量，不含本機回送。"
+    },
+    "netSent": {
+      "label": "網路傳送",
+      "title": "處理程序每秒傳送的網路流量，不含本機回送。"
+    },
+    "gpuEngine": {
+      "label": "GPU 引擎",
+      "title": "處理程序目前最忙碌的 GPU 引擎。"
+    },
+    "gpuDedicated": {
+      "label": "專用 GPU 記憶體",
+      "title": "處理程序目前的專用顯示記憶體駐留量。"
+    },
+    "gpuShared": {
+      "label": "共用 GPU 記憶體",
+      "title": "處理程序目前的共用 GPU 記憶體駐留量。"
+    },
+    "peakThreads": {
+      "label": "執行緒尖峰",
+      "title": "處理程序自啟動以來同時存在的最多執行緒數。"
+    },
+    "children": {
+      "label": "子處理程序",
+      "title": "由該處理程序啟動且仍在執行的子處理程序數。"
+    },
+    "runtime": {
+      "label": "已執行時間",
+      "title": "處理程序自啟動以來經過的時間。"
+    },
+    "cpuKernel": {
+      "label": "核心 CPU",
+      "title": "CPU 使用率中的核心模式部分。"
+    },
+    "cpuUser": {
+      "label": "使用者 CPU",
+      "title": "CPU 使用率中的使用者模式部分。"
+    },
+    "contextSwitchRate": {
+      "label": "每秒內容切換",
+      "title": "處理程序各執行緒每秒的內容切換次數。"
+    },
+    "contextSwitches": {
+      "label": "內容切換次數",
+      "title": "處理程序現有執行緒累計的內容切換次數。"
+    },
+    "sharedWs": {
+      "label": "共用工作集",
+      "title": "工作集中可與其他處理程序共用的部分。"
+    },
+    "peakCommit": {
+      "label": "認可大小尖峰",
+      "title": "處理程序自啟動以來專用已認可記憶體的尖峰。"
+    },
+    "peakVirtualSize": {
+      "label": "虛擬位址空間尖峰",
+      "title": "處理程序自啟動以來虛擬位址空間的尖峰。"
+    },
+    "pagedPool": {
+      "label": "分頁集區",
+      "title": "計入該處理程序的核心分頁集區記憶體。"
+    },
+    "nonPagedPool": {
+      "label": "非分頁集區",
+      "title": "計入該處理程序的核心非分頁集區記憶體（常駐實體記憶體）。"
+    },
+    "pageFaultRate": {
+      "label": "每秒分頁錯誤次數",
+      "title": "每秒分頁錯誤次數（含軟性與硬性）。"
+    },
+    "hardFaults": {
+      "label": "硬性分頁錯誤次數",
+      "title": "累計硬性分頁錯誤次數（需從磁碟讀入頁面）。"
+    },
+    "hardFaultRate": {
+      "label": "每秒硬性分頁錯誤次數",
+      "title": "每秒硬性分頁錯誤次數，持續偏高通常表示實體記憶體不足。"
+    },
+    "diskReadOps": {
+      "label": "每秒磁碟讀取次數",
+      "title": "每秒向磁碟發出的讀取要求數，不包含網路及其他裝置 I/O。"
+    },
+    "diskWriteOps": {
+      "label": "每秒磁碟寫入次數",
+      "title": "每秒向磁碟發出的寫入要求數，不包含網路及其他裝置 I/O。"
+    },
+    "diskReadTotal": {
+      "label": "累計磁碟讀取",
+      "title": "處理程序生命週期內累計從磁碟讀取的位元組數。"
+    },
+    "diskWriteTotal": {
+      "label": "累計磁碟寫入",
+      "title": "處理程序生命週期內累計寫入磁碟的位元組數。"
+    },
+    "diskReadOpsTotal": {
+      "label": "累計磁碟讀取次數",
+      "title": "處理程序生命週期內累計的磁碟讀取要求數。"
+    },
+    "diskWriteOpsTotal": {
+      "label": "累計磁碟寫入次數",
+      "title": "處理程序生命週期內累計的磁碟寫入要求數。"
+    },
+    "ioReadOps": {
+      "label": "每秒 I/O 讀取次數",
+      "title": "每秒 I/O 讀取操作數，含檔案、網路和裝置存取。"
+    },
+    "ioWriteOps": {
+      "label": "每秒 I/O 寫入次數",
+      "title": "每秒 I/O 寫入操作數，含檔案、網路和裝置存取。"
+    },
+    "ioOtherOps": {
+      "label": "每秒其他 I/O 次數",
+      "title": "每秒讀寫以外的 I/O 操作數，例如裝置控制要求。"
+    },
+    "ioReadOpsTotal": {
+      "label": "累計 I/O 讀取次數",
+      "title": "處理程序生命週期內累計的 I/O 讀取操作數。"
+    },
+    "ioWriteOpsTotal": {
+      "label": "累計 I/O 寫入次數",
+      "title": "處理程序生命週期內累計的 I/O 寫入操作數。"
+    },
+    "ioOtherOpsTotal": {
+      "label": "累計其他 I/O 次數",
+      "title": "處理程序生命週期內累計的其他 I/O 操作數。"
+    },
+    "type": {
+      "label": "類型",
+      "title": "系統工作管理員的分類：應用程式、背景處理程序或 Windows 處理程序。"
+    },
+    "signature": {
+      "label": "數位簽章",
+      "title": "程式檔案的簽署者；未簽署或簽章未通過驗證時標明。"
+    },
+    "netLoopback": {
+      "label": "本機回送",
+      "title": "處理程序與本機程式之間每秒傳送和接收的位元組數，不經過網路介面卡，也不計入網路欄。"
+    },
+    "cores": {
+      "label": "CPU 核心",
+      "title": "處理程序可使用的核心，受 CPU 集合或 CPU 同質性限制；沒有限制時為全部核心。"
+    }
+  },
+  "noMatch": "沒有與「{query}」相符的處理程序",
+  "efficiencyCount": "{count} 個處理程序處於效率模式",
+  "suspended": "已暫停",
+  "netRates": "傳送 {sent}，接收 {received}",
+  "netLoopbackRates": "本機回送：傳送 {sent}，接收 {received}",
+  "netLoopbackUnavailable": "特殊權限服務版本較舊，本機回送流量仍計入網路欄。請在設定中更新後單獨檢視。",
+  "section": {
+    "apps": "應用程式",
+    "background": "背景處理程序",
+    "windows": "Windows 處理程序"
+  },
+  "user": {
+    "system": "系統",
+    "disconnected": "已中斷連線",
+    "manage": "管理使用者帳戶",
+    "manageFailed": "無法開啟控制台的使用者帳戶頁面。",
+    "signOut": {
+      "action": "登出",
+      "title": "登出 {name}？",
+      "body": "該使用者執行的所有程式將被關閉，未儲存的資料可能遺失。",
+      "bodyCurrent": "目前帳戶執行的所有程式將被關閉，Argus 也隨之結束。未儲存的資料可能遺失。",
+      "needsAdmin": "需要系統管理員權限",
+      "done": "已登出 {name}",
+      "denied": "沒有權限登出 {name}，以系統管理員身分執行 Argus 後可重試。",
+      "gone": "{name} 已不在登入狀態。",
+      "failed": "無法登出 {name}：{error}"
+    }
+  },
+  "sectionSearching": "搜尋時顯示全部相符項目，清除搜尋後可收合",
+  "servicesSummary": "{names} 等 {count} 個服務",
+  "pidExited": "PID {pid} 已經結束。",
+  "priority": {
+    "realtime": "即時",
+    "high": "高",
+    "aboveNormal": "高於標準",
+    "normal": "標準",
+    "belowNormal": "低於標準",
+    "idle": "低"
+  },
+  "ioPriority": {
+    "veryLow": "非常低",
+    "low": "低",
+    "normal": "正常",
+    "high": "高",
+    "critical": "關鍵"
+  },
+  "memoryPriority": {
+    "veryLow": "非常低",
+    "low": "低",
+    "medium": "中",
+    "belowNormal": "低於正常",
+    "normal": "正常"
+  },
+  "power": {
+    "veryLow": "非常低",
+    "low": "低",
+    "moderate": "中",
+    "high": "高",
+    "veryHigh": "非常高"
+  },
+  "menu": {
+    "endAll": "結束全部 {count} 個處理程序",
+    "setPriority": "設定優先順序",
+    "priorityAndCores": "優先順序與核心",
+    "ioPriority": "I/O 優先順序",
+    "memoryPriority": "記憶體優先順序",
+    "cores": "CPU 核心",
+    "suspend": "暫停處理程序",
+    "resume": "繼續處理程序",
+    "advanced": "進階",
+    "addRule": "新增規則",
+    "debug": "偵錯",
+    "createDump": "建立記憶體傾印檔案",
+    "dumpCredentials": "存有登入認證",
+    "copyPid": "複製 PID",
+    "copyPidWhat": " PID",
+    "copyColumn": "複製「{column}」",
+    "columnWhat": "「{column}」",
+    "details": "詳細資料"
+  },
+  "tree": {
+    "expandAll": "全部展開",
+    "collapseAll": "全部收合"
+  },
+  "vitals": {
+    "open": "在「效能」中檢視{device}",
+    "diskActive": "活動 {value}%",
+    "netTitle": "接收 / 傳送",
+    "netRates": "收 {received} 發 {sent}"
+  },
+  "memoryScope": {
+    "vital": "整台電腦的已用實體記憶體為總量減去可用記憶體，包含使用中與已修改的記憶體。",
+    "header": "百分比為整台電腦的實體記憶體使用率。處理程序列顯示專用工作集，群組顯示成員合計。",
+    "section": "此分類的專用工作集合計。共用記憶體與系統記憶體另計。"
+  },
+  "columns": {
+    "choose": "選取資料欄",
+    "autoWidth": "自動調整寬度",
+    "fullWidth": "全寬",
+    "fitWidth": "自動調整此欄寬度",
+    "edgeHint": "拖曳調整寬度，按兩下自動調整",
+    "yes": "是",
+    "no": "否",
+    "reset": "重設為預設資料欄",
+    "apply": "確定",
+    "chooseMore": "選取資料欄…",
+    "sortAscending": "遞增排序",
+    "sortDescending": "遞減排序",
+    "hide": "隱藏「{name}」欄",
+    "description": "拖曳右側清單項目或欄標題即可調整欄位順序。",
+    "networkUnavailable": "已選取的網路欄將在擷取可用時顯示。",
+    "networkSlotsFull": "Windows 的事件追蹤工作階段名額已滿，暫時無法統計各處理程序的網路流量。Argus 會自動重試；其他程式遺留的工作階段也會佔用名額，重新啟動電腦即可釋放。",
+    "gpuUnavailable": "未偵測到 GPU，已選取的 GPU 欄暫不顯示。",
+    "category": {
+      "general": "基本資訊",
+      "cpu": "CPU",
+      "memory": "記憶體",
+      "io": "磁碟與 I/O",
+      "network": "網路",
+      "gpu": "GPU",
+      "all": "全部"
+    },
+    "order": "顯示順序",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "remove": "移除",
+    "search": "搜尋欄名或說明",
+    "selectAll": "全選",
+    "clear": "清除",
+    "noMatch": "沒有相符的資料欄",
+    "fixed": "固定",
+    "selectionSummary": "已選取 {count} 欄",
+    "virtualAliases": "虛擬記憶體 虛擬位元組 位址保留"
+  },
+  "visibility": {
+    "toggle": "隱藏系統處理程序",
+    "show": "顯示系統處理程序",
+    "processHint": "隱藏 Windows 系統元件與額外隱藏清單中的處理程序，保留一律顯示清單中的項目。僅影響清單顯示。",
+    "networkHint": "隱藏系統處理程序的連線，以及 PID 為 0 的無所屬處理程序記錄。僅影響清單顯示。",
+    "edit": "編輯隱藏規則",
+    "description": "處理程序頁與連線頁共用下列規則，隱藏開關分別儲存。",
+    "keep": "一律顯示",
+    "keepHint": "優先於系統處理程序和「額外隱藏」規則。",
+    "hide": "額外隱藏",
+    "hideHint": "僅在開啟「隱藏系統處理程序」時生效。",
+    "namesHint": "填入程式檔案名稱，以逗號或分號分隔，不區分大小寫，每份清單最多 128 個。",
+    "invalid": "請填入有效的程式檔案名稱，不含路徑或萬用字元，每份清單最多 128 個。",
+    "reset": "還原預設規則",
+    "empty": "目前篩選條件下沒有可顯示的項目。",
+    "clear": "顯示全部並清除篩選"
+  },
+  "basePriorityBetween": "Windows 設定的基本優先順序，介於{below}與{above}之間。",
+  "basePriorityCustom": "Windows 為此處理程序設定的基本優先順序。",
+  "leak": {
+    "kind": {
+      "handles": "控制代碼洩漏",
+      "children": "子處理程序累積",
+      "orphans": "殘留處理程序"
+    },
+    "mark": "{count} 項可能的資源洩漏",
+    "handlesExtreme": "持有 {handles} 個控制代碼，遠超一般處理程序",
+    "handlesExtremeGrowing": "持有 {handles} 個控制代碼，遠超一般處理程序；{span}內仍增加了 {growth} 個",
+    "handlesGrowing": "{span}內控制代碼數持續上升，增加了 {growth} 個，目前 {handles} 個",
+    "childrenGrowing": "{span}內新增 {growth} 個子處理程序且均未結束，目前共有 {children} 個子處理程序",
+    "orphansIdle": "{instances} 個 {name} 處理程序的父處理程序已結束，且至少 {span}未使用處理器",
+    "brief": {
+      "handles": "{handles} 個控制代碼",
+      "children": "{children} 個子處理程序",
+      "orphans": "{instances} 個殘留執行個體"
+    },
+    "title": {
+      "handles": "可能有控制代碼洩漏",
+      "children": "子處理程序不斷累積",
+      "orphans": "殘留處理程序"
+    },
+    "advice": {
+      "handles": "結束或重新啟動該處理程序即可釋放這些控制代碼；若反覆出現，可更新或解除安裝其所屬軟體。",
+      "children": "可展開該處理程序查看其子處理程序，確認不再需要後結束它們；若反覆出現，可更新或解除安裝其所屬軟體。",
+      "orphans": "通常是已關閉的終端機或工具遺留的處理程序，確認不再需要後可結束它們。"
+    },
+    "trend": {
+      "handles": "控制代碼數 · 近 {span}",
+      "children": "子處理程序數 · 近 {span}"
+    },
+    "ignore": "忽略此程式",
+    "ignored": "不再提示 {name} 的資源洩漏，可在設定中還原",
+    "undo": "復原",
+    "settings": "洩漏提示設定"
+  },
+  "selection": {
+    "end": "結束所選的 {count} 個處理程序",
+    "names": "{names} 等 {count} 項",
+    "count": "已選取 {count} 項",
+    "items": "所選項目（{count}）",
+    "only": "僅選取此項"
+  },
+  "window": {
+    "label": "視窗",
+    "bringToFront": "移至前景",
+    "restore": "還原",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "close": "關閉視窗",
+    "copyTitle": "複製標題"
+  },
+  "type": {
+    "apps": "應用程式",
+    "background": "背景處理程序",
+    "windows": "Windows 處理程序"
+  },
+  "appMark": {
+    "windows": "應用程式：有 {count} 個工作列視窗",
+    "suspended": "應用程式：已被 Windows 暫停"
+  },
+  "featured": {
+    "title": "關注的處理程序",
+    "description": "逐項新增需要關注的程式。處理程序的檔案名稱包含所填文字即視為關注，不區分大小寫，例如 argus 包括 argus.exe 與 argus-helper.exe。",
+    "entryHint": "程式檔案名稱或其中一部分，多項以 | 分隔，例如 argus|code.exe",
+    "addEntry": "新增",
+    "removeEntry": "移除「{name}」",
+    "emptyList": "尚無關注的處理程序",
+    "notRunning": "未執行",
+    "duplicate": "此項目已在清單中。",
+    "full": "最多可關注 100 項。",
+    "done": "完成",
+    "showOnly": "僅顯示關注的處理程序",
+    "showAll": "顯示所有處理程序",
+    "manage": "管理關注處理程序…",
+    "manageHint": "可在「更多動作」選單中管理關注的處理程序。",
+    "addProcess": "加入關注",
+    "removeProcess": "取消關注",
+    "none": "關注的處理程序均未執行。"
+  },
+  "subprocess": {
+    "more": "{title}（+{count}）",
+    "role": {
+      "extension": "擴充功能處理程序",
+      "media": "媒體服務",
+      "plugin": "外掛程式處理程序"
+    }
+  },
+  "marks": {
+    "hung": "沒有回應",
+    "hungFor": "視窗沒有回應，已持續約 {span}",
+    "hungMember": "{name} 的視窗沒有回應，已持續約 {span}",
+    "hungCount": "{count} 個處理程序的視窗沒有回應，最久已持續約 {span}",
+    "x86": "32 位元",
+    "x86Hint": "32 位元程式",
+    "x86Count": "{count} 個處理程序為 32 位元程式",
+    "elevated": "以系統管理員身分執行",
+    "elevatedCount": "{count} 個處理程序以系統管理員身分執行",
+    "invalid": "簽章無效",
+    "invalidHint": "數位簽章未通過驗證",
+    "invalidReason": "數位簽章未通過驗證：{reason}",
+    "invalidCount": "{count} 個處理程序的數位簽章未通過驗證",
+    "unsigned": "未簽署",
+    "unsignedHint": "程式檔案沒有數位簽章，無法確認發行者",
+    "unsignedCount": "{count} 個處理程序的程式檔案沒有數位簽章"
+  },
+  "cores": {
+    "all": "全部核心",
+    "performance": "僅效能核心",
+    "efficient": "僅效率核心",
+    "cache": "快取群組 {index}",
+    "group": "處理器群組 {index}",
+    "large": "大快取",
+    "current": "目前：{cores}",
+    "currentAffinity": "同質性：{cores}",
+    "choose": "選擇核心…",
+    "title": "選擇 CPU 核心",
+    "recommended": "建議",
+    "sets": {
+      "name": "CPU 集合",
+      "desc": "由 Windows 優先安排在所選核心上執行。不會改變程式查詢到的同質性，也不影響程式自行繫結的執行緒。"
+    },
+    "affinity": {
+      "name": "CPU 同質性",
+      "desc": "強制限制可用的核心。程式能查詢到此限制，之後啟動的子處理程序也會繼承。"
+    },
+    "invert": "反向選取",
+    "single": "每核心一個執行緒",
+    "numbers": "CPU 編號",
+    "none": "未選擇核心",
+    "chosen": "已選 {cores}",
+    "hint": "拖曳可連續選擇，按住 Alt 單選執行緒",
+    "hintCores": "拖曳可連續選擇",
+    "note": {
+      "all": "不限制核心，由 Windows 在全部核心上排程。",
+      "sets": "通常只在所選核心上執行，處理程序結束後失效。",
+      "affinity": "程式自行繫結的執行緒會改用所選核心，還原預設值後也不會恢復原有繫結。",
+      "group": "CPU 同質性只能在同一處理器群組內選擇。設定後，處理程序重新啟動前無法再使用其他處理器群組。",
+      "differ": "這些處理程序目前使用的核心各不相同，套用後將統一。",
+      "unread": "無法讀取目前使用的核心。"
+    },
+    "other": {
+      "affinity": "另有 CPU 同質性限制：{cores}。實際只使用兩者共有的核心。",
+      "affinityOnly": "另有 CPU 同質性限制：{cores}。與所選核心沒有重疊，CPU 集合不會生效。",
+      "sets": "另有 CPU 集合限制：{cores}。實際只使用兩者共有的核心。",
+      "setsIgnored": "另有 CPU 集合限制：{cores}。與所選核心沒有重疊，將以 CPU 同質性為準。",
+      "liftAffinity": "同時取消同質性限制",
+      "liftSets": "同時取消 CPU 集合限制"
+    },
+    "error": {
+      "unreadable": "請輸入編號或範圍，例如 0–7, 16。",
+      "beyond": "最大編號為 {most}。",
+      "groups": "CPU 同質性只能在同一處理器群組內選擇。",
+      "none": "至少選擇一個核心。"
+    },
+    "reset": "重設為預設值",
+    "apply": "套用"
+  }
+}

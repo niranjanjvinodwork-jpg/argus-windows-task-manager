@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "実行中",
+    "stopped": "停止",
+    "startPending": "開始中",
+    "stopPending": "停止中",
+    "paused": "一時停止",
+    "pausePending": "一時停止中",
+    "continuePending": "再開中"
+  },
+  "startType": {
+    "auto": "自動",
+    "autoDelayed": "自動（遅延開始）",
+    "manual": "手動",
+    "disabled": "無効",
+    "boot": "ブート",
+    "system": "システム",
+    "pending": "{type}（再起動後）"
+  },
+  "filter": {
+    "all": "すべて",
+    "running": "実行中",
+    "stopped": "停止"
+  },
+  "search": "名前、説明、または PID を検索します",
+  "control": {
+    "start": "サービスを開始",
+    "stop": "サービスを停止",
+    "restart": "サービスを再起動",
+    "openConsoleTitle": "Windows サービス コンソールを開きます"
+  },
+  "menu": {
+    "startType": "スタートアップの種類：{type}",
+    "copyName": "サービス名をコピー"
+  },
+  "delete": {
+    "title": "サービス {name} を削除しますか？",
+    "body": "サービス {service} とその設定を削除します。この操作は元に戻せません。サービスのプログラム ファイルは残ります。",
+    "running": "このサービスはまだ停止していません。停止後に Windows によって削除されます。",
+    "system": "このサービスのプログラムは Windows フォルダー内にあります。サービスを削除すると、システムの機能が使えなくなったり、Windows が起動できなくなったりする可能性があります。",
+    "done": "サービス {name} を削除しました。",
+    "pending": "サービス {name} を削除対象としてマークしました。サービスが停止し、他のプログラムが使用しなくなった後に Windows によって削除されます。",
+    "error": {
+      "accessDenied": "サービス {name} を削除する権限がありません。設定で特権サービスを有効にするか、Argus を管理者として実行してください。",
+      "notFound": "サービス {name} が見つかりません。",
+      "refused": "サービス {name} は削除できません。",
+      "serviceOutdated": "サービス {name} を削除する権限がありません。特権サービスのバージョンに互換性がありません。サービスを更新してから再試行してください。",
+      "generic": "サービス {name} を削除できませんでした: {error}",
+      "accessDeniedPrivileged": "Windows はサービス「{name}」の削除を拒否しました。このサービスは Windows またはセキュリティ ソフトによって保護されている可能性があります。"
+    }
+  },
+  "copied": {
+    "name": "サービス名"
+  },
+  "column": {
+    "display": "サービス",
+    "startType": "スタートアップの種類",
+    "description": "説明"
+  },
+  "loading": "サービスを読み込み中…",
+  "noMatch": "一致するサービスがありません",
+  "clearFilter": "フィルターを解除",
+  "summary": "{total} 件中 {running} 件が実行中",
+  "manageHint": "多くのサービスの管理には特権サービスまたは管理者権限が必要です。",
+  "packaged": {
+    "title": "レジストリでスタートアップの種類を変更しますか？",
+    "body": "Windows は、アプリ パッケージのサービス「{name}」のスタートアップの種類の変更を拒否しました。サービスのレジストリ キーに「{type}」を保存できます。\n\nWindows の再起動が必要な場合は、サービス一覧に表示されます。アプリの更新により、元の設定に戻ることがあります。",
+    "confirm": "レジストリに書き込む",
+    "done": "スタートアップの種類をレジストリに書き込みました。"
+  },
+  "error": {
+    "accessDenied": "サービス「{name}」を変更する権限がありません。設定で特権サービスを有効にするか、管理者として Argus を実行してください。",
+    "notFound": "サービス {name} が見つかりません。",
+    "refused": "Argus はサービス {name} を変更できません。",
+    "serviceOutdated": "サービス {name} を変更できませんでした: アクセスが拒否されました。特権サービスのバージョンに互換性がありません。サービスを更新してからもう一度お試しください。",
+    "accessDeniedPrivileged": "Windows はサービス「{name}」の変更を拒否しました。このサービスは Windows またはセキュリティ ソフトによって保護されている可能性があります。"
+  },
+  "failed": {
+    "start": "サービス {name} を開始できませんでした: {error}",
+    "stop": "サービス {name} を停止できませんでした: {error}",
+    "restart": "サービス {name} を再起動できませんでした: {error}",
+    "startType": "サービス {name} のスタートアップの種類を変更できませんでした: {error}"
+  },
+  "cause": {
+    "notFound": "サービスが見つかりません。",
+    "refused": "Argus はこのサービスに対するこの操作を許可していません。",
+    "accessDeniedPrivileged": "Windows がこの操作を拒否しました。このサービスは Windows またはセキュリティ ソフトによって保護されている可能性があります。"
+  }
+}

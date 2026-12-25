@@ -1,0 +1,569 @@
+{
+  "sections": {
+    "tray": "系統匣",
+    "desktop": "桌面監控",
+    "taskbar": "工作列監控",
+    "thresholds": "閾值",
+    "planned": "更多元件"
+  },
+  "tray": {
+    "icon": {
+      "title": "系統匣圖示",
+      "desc": "除應用程式圖示外，各樣式均即時反映 CPU 使用率。走勢、佔比與數字依「閾值」中的 CPU 使用率變色；奔跑的顏色表示記憶體使用率，70% 起琥珀色，90% 起紅色。",
+      "logo": "應用程式圖示",
+      "load": "走勢",
+      "share": "佔比",
+      "number": "數字",
+      "runner": "奔跑"
+    },
+    "card": {
+      "title": "暫留卡片",
+      "desc": "指標停留在系統匣圖示上時顯示 CPU、記憶體、GPU 與網路的即時讀數；關閉後顯示系統提示。"
+    },
+    "menu": {
+      "title": "以滑鼠右鍵按一下系統匣圖示",
+      "desc": "快速面板顯示即時讀數、使用率最高的處理程序與常用操作；功能表僅列出常用操作。",
+      "panel": "快速面板",
+      "menu": "功能表"
+    },
+    "moved": {
+      "title": "系統匣與元件",
+      "desc": "包括系統匣圖示、快速面板、關閉視窗時的行為與背景常駐時的重新整理間隔。",
+      "open": "開啟元件頁面"
+    },
+    "show": {
+      "title": "顯示系統匣圖示",
+      "desc": "關閉後 Argus 仍在背景執行，取樣、歷程記錄與規則不受影響。",
+      "exits": "隱藏圖示不影響取樣、歷程記錄與規則；關閉視窗即結束 Argus，不在背景執行。",
+      "onlyRelaunch": "全域快速鍵、工作列監控與桌面監控均未啟用，關閉視窗後僅能再次啟動 Argus 開啟視窗。"
+    },
+    "hide": {
+      "title": "隱藏系統匣圖示？",
+      "confirm": "隱藏圖示",
+      "body": "隱藏後需透過重新啟動 Argus 開啟視窗，背景取樣與規則照常執行。",
+      "toast": "已隱藏系統匣圖示，可隨時在元件頁重新顯示。"
+    },
+    "closeQuit": {
+      "title": "結束 Argus？",
+      "body": {
+        "both": "工作列監控與桌面監控將隨 Argus 一併關閉。選擇「繼續執行」會開啟「關閉視窗後繼續在背景執行」。",
+        "taskbar": "工作列監控將隨 Argus 一併關閉。選擇「繼續執行」會開啟「關閉視窗後繼續在背景執行」。",
+        "desktop": "桌面監控將隨 Argus 一併關閉。選擇「繼續執行」會開啟「關閉視窗後繼續在背景執行」。"
+      },
+      "keep": "繼續執行",
+      "quit": "仍要結束",
+      "dontAsk": "不再詢問"
+    }
+  },
+  "metrics": {
+    "title": "顯示的讀數",
+    "group": {
+      "cpu": "CPU",
+      "memory": "記憶體",
+      "gpu": "GPU",
+      "disk": "磁碟",
+      "network": "網路",
+      "board": "主機板",
+      "other": "其他"
+    },
+    "all": {
+      "disk": "磁碟智慧顯示",
+      "diskDetail": "合計速度、最高使用時間與溫度",
+      "network": "所有網路介面卡",
+      "networkDetail": "合計速率",
+      "board": "所有主機板風扇",
+      "boardDetail": "取最高轉速"
+    },
+    "gpuMemory": "專用記憶體 {memory}",
+    "gpuMain": "{memory} · 預設顯示卡",
+    "diskNumber": "磁碟 {index}",
+    "absent": "未連線"
+  },
+  "metric": {
+    "cpu": {
+      "name": "CPU",
+      "short": "CPU",
+      "option": "使用率",
+      "tag": "使用率"
+    },
+    "cpuTemperature": {
+      "name": "CPU 溫度",
+      "short": "CPU",
+      "option": "溫度",
+      "tag": "溫度"
+    },
+    "cpuClock": {
+      "name": "CPU 時脈",
+      "short": "CPU",
+      "option": "時脈",
+      "tag": "時脈"
+    },
+    "cpuPower": {
+      "name": "CPU 功耗",
+      "short": "CPU",
+      "option": "功耗",
+      "tag": "功耗"
+    },
+    "memory": {
+      "name": "記憶體",
+      "short": "記憶體",
+      "option": "佔比"
+    },
+    "memoryUsed": {
+      "name": "記憶體使用量",
+      "short": "記憶體",
+      "option": "使用量"
+    },
+    "gpu": {
+      "name": "GPU",
+      "short": "GPU",
+      "option": "使用率",
+      "tag": "使用率"
+    },
+    "gpuTemperature": {
+      "name": "GPU 溫度",
+      "short": "GPU",
+      "option": "溫度",
+      "tag": "溫度"
+    },
+    "gpuMemory": {
+      "name": "GPU 記憶體",
+      "short": "VRAM",
+      "option": "記憶體",
+      "tag": "VRAM"
+    },
+    "gpuClock": {
+      "name": "GPU 時脈",
+      "short": "GPU",
+      "option": "時脈",
+      "tag": "時脈"
+    },
+    "gpuPower": {
+      "name": "GPU 功耗",
+      "short": "GPU",
+      "option": "功耗",
+      "tag": "功耗"
+    },
+    "gpuFan": {
+      "name": "GPU 風扇",
+      "short": "風扇",
+      "option": "風扇",
+      "tag": "風扇"
+    },
+    "disk": {
+      "name": "磁碟",
+      "option": "讀寫速度"
+    },
+    "diskActive": {
+      "name": "磁碟使用時間",
+      "short": "磁碟",
+      "option": "使用時間"
+    },
+    "diskTemperature": {
+      "name": "磁碟溫度",
+      "short": "磁碟",
+      "option": "溫度"
+    },
+    "network": {
+      "name": "網路",
+      "option": "收發速率"
+    },
+    "battery": {
+      "name": "電池",
+      "short": "電池",
+      "option": "電量",
+      "tag": "電量"
+    },
+    "batteryPower": {
+      "name": "電池功率",
+      "short": "電池",
+      "option": "電池功率",
+      "tag": "功率"
+    },
+    "uptime": {
+      "name": "運作時間",
+      "short": "運作",
+      "option": "運作時間"
+    },
+    "read": "讀",
+    "write": "寫",
+    "onDevice": "{device} {metric}",
+    "gpuHotspot": {
+      "name": "GPU 熱點溫度",
+      "short": "熱點",
+      "option": "熱點溫度",
+      "tag": "熱點"
+    },
+    "gpuMemoryTemperature": {
+      "name": "GPU 記憶體溫度",
+      "short": "VRAM",
+      "option": "記憶體溫度",
+      "tag": "VRAM 溫度"
+    },
+    "memoryTemperature": {
+      "name": "記憶體溫度",
+      "short": "記憶體",
+      "option": "溫度"
+    },
+    "boardFan": {
+      "name": "主機板風扇",
+      "numbered": "風扇{index}",
+      "short": "風扇",
+      "option": "風扇"
+    }
+  },
+  "desktop": {
+    "title": "桌面監控",
+    "desc": "在桌面上以小視窗顯示所選讀數。按兩下開啟 Argus，按滑鼠右鍵開啟功能表。",
+    "color": {
+      "title": "數值顏色",
+      "desc": "正常狀態的數值顏色，超限時依閾值變色。",
+      "default": "單色",
+      "custom": "自訂",
+      "pick": "顏色"
+    },
+    "layout": {
+      "title": "顯示方式",
+      "panel": "面板",
+      "strip": "橫條"
+    },
+    "style": {
+      "title": "樣式",
+      "tiles": "磚格",
+      "matrix": "矩陣",
+      "list": "清單",
+      "curves": "曲線",
+      "gauges": "儀表",
+      "classic": "經典"
+    },
+    "grouping": {
+      "title": "分組",
+      "cards": "卡片",
+      "stripes": "色條",
+      "rules": "分隔線"
+    },
+    "topmost": {
+      "title": "置頂顯示"
+    },
+    "locked": {
+      "title": "鎖定位置"
+    },
+    "clickThrough": {
+      "title": "滑鼠穿透",
+      "desc": "按一下和拖曳會作用於下方的視窗。開啟後需在 Argus 主視窗中關閉。"
+    },
+    "opacity": {
+      "title": "不透明度"
+    },
+    "menu": {
+      "open": "開啟 Argus",
+      "topmost": "置頂顯示",
+      "locked": "鎖定位置",
+      "settings": "編輯桌面監控…",
+      "hide": "關閉桌面監控",
+      "look": "顯示方式",
+      "tiles": "磚格面板",
+      "matrix": "矩陣面板",
+      "list": "清單面板",
+      "curves": "曲線面板",
+      "gauges": "儀表面板",
+      "strip": "橫條"
+    },
+    "background": {
+      "title": "背景不透明度",
+      "fixed": "Argus 目前以不透明視窗方式執行，此設定不生效。"
+    },
+    "zoom": {
+      "title": "縮放"
+    },
+    "width": {
+      "title": "寬度",
+      "brief": "精簡",
+      "full": "完整",
+      "double": "雙欄"
+    },
+    "graph": {
+      "title": "圖形",
+      "desc": "磚格中隨數值顯示的圖形。變更後作用於所有裝置，單一裝置可在「內容」中另行選擇。",
+      "curve": "曲線",
+      "bar": "長條",
+      "none": "無"
+    },
+    "devices": {
+      "swap": "交換兩項讀數的位置"
+    },
+    "card": {
+      "title": "暫留時顯示讀數卡片",
+      "desc": "指標停留在一組讀數上時，在旁邊顯示該裝置的概況與使用率最高的應用程式。開啟「滑鼠穿透」後不顯示。"
+    }
+  },
+  "taskbar": {
+    "title": "工作列監控",
+    "desc": "在工作列上顯示所選讀數。按一下顯示或隱藏視窗，按滑鼠右鍵開啟面板，可調整樣式與顯示的讀數。",
+    "place": {
+      "title": "位置",
+      "desc": "「工作列左側」在垂直工作列上為頂端；Windows 11 原生工作列的按鈕靠左排列時，仍顯示在系統匣旁。",
+      "tray": "系統匣旁",
+      "start": "工作列左側"
+    },
+    "display": {
+      "title": "顯示器",
+      "desc": "所選顯示器未連接或未顯示工作列時，顯示在主顯示器上。",
+      "primary": "主顯示器",
+      "item": "{name}（{width} × {height}）",
+      "unnamed": "顯示器 {index}",
+      "absent": "未連接的顯示器"
+    },
+    "style": {
+      "title": "樣式",
+      "labels": "標籤",
+      "graphs": "雙排曲線",
+      "curves": "曲線",
+      "capsules": "膠囊",
+      "figures": "大數字"
+    },
+    "panel": {
+      "settings": "編輯工作列監控…",
+      "adjust": "調整位置",
+      "hide": "關閉工作列監控"
+    },
+    "rows": {
+      "title": "列數",
+      "two": "兩列",
+      "one": "一列"
+    },
+    "color": {
+      "title": "數值顏色",
+      "desc": "正常狀態的數值顏色，超限時依閾值變色。",
+      "ink": "單色",
+      "tone": "彩色",
+      "custom": "自訂",
+      "pick": "顏色"
+    },
+    "labelColor": {
+      "title": "標籤顏色",
+      "system": "單色",
+      "device": "彩色",
+      "custom": "自訂",
+      "pick": "顏色"
+    },
+    "size": {
+      "title": "字型大小",
+      "small": "小",
+      "medium": "中",
+      "large": "大"
+    },
+    "opacity": {
+      "title": "不透明度"
+    },
+    "format": {
+      "title": "數值格式",
+      "standard": {
+        "title": "標準",
+        "desc": "與桌面監控相同"
+      },
+      "compact": {
+        "title": "緊湊",
+        "desc": "速率僅寫單位的首字母"
+      },
+      "steady": {
+        "title": "平穩",
+        "desc": "顯示最近 3 次取樣的平均值"
+      },
+      "custom": "自訂",
+      "brief": {
+        "title": "速率寫法",
+        "desc": "簡潔寫法省去 B 與 /s，僅寫單位的首字母。"
+      },
+      "megabytes": {
+        "title": "速率的最小單位",
+        "desc": "選擇 {unit} 後，低於 1 {unit} 的速率也以 {unit} 顯示。",
+        "auto": "自動"
+      },
+      "decimals": {
+        "title": "小數位數",
+        "desc": "百分比、溫度與速率保留的小數位數；自動時與桌面監控相同。",
+        "auto": "自動",
+        "none": "0 位",
+        "one": "1 位"
+      },
+      "percent": {
+        "title": "百分比符號",
+        "show": "顯示",
+        "hide": "隱藏"
+      },
+      "average": {
+        "title": "數值平滑",
+        "desc": "依最近幾次取樣的平均值顯示；取樣、閾值判定與歷史記錄不受影響。",
+        "off": "關",
+        "two": "2 次平均",
+        "three": "3 次平均"
+      },
+      "summary": {
+        "brief": "簡潔寫法",
+        "megabytes": "至少 {unit}",
+        "whole": "取整數",
+        "tenths": "1 位小數",
+        "bare": "不顯示 %"
+      }
+    },
+    "cut": {
+      "title": "工作列空間不足，另有 {count} 項未顯示",
+      "hint": "按滑鼠右鍵可調整順序或減少讀數",
+      "note": "工作列空間不足，虛線框中的 {count} 項未顯示",
+      "tag": "未顯示"
+    },
+    "detail": {
+      "stat": {
+        "temperature": "溫度",
+        "clock": "時脈",
+        "power": "功耗",
+        "used": "使用量",
+        "available": "可用",
+        "committed": "已認可",
+        "memory": "記憶體",
+        "read": "讀取",
+        "write": "寫入",
+        "connection": "連線",
+        "kind": "類型",
+        "link": "連結速度"
+      },
+      "received": "接收",
+      "sent": "傳送",
+      "busiestDisk": "最繁忙：{disk}",
+      "rest": "其餘 {count} 個處理程序",
+      "idle": "暫無處理程序使用",
+      "allDiskRates": "應用程式速率為所有磁碟的合計值。",
+      "allNetworkRates": "應用程式速率為所有網路介面卡的合計值。",
+      "networkUnavailable": "暫無各處理程序的網路流量資料。",
+      "more": "更多動作",
+      "performance": "在效能頁面開啟",
+      "history": "檢視歷程記錄"
+    },
+    "font": {
+      "title": "字型",
+      "unsuitable": "字型「{name}」無法顯示讀數，目前使用預設字型。"
+    },
+    "fontWeight": {
+      "title": "字重",
+      "standard": "標準",
+      "bold": "粗體"
+    },
+    "offset": {
+      "title": "偏移",
+      "trayDesc": "距系統匣的留白（按 100% 縮放計算），可為其他工作列元件讓位。",
+      "startDesc": "距工作列左緣的留白（按 100% 縮放計算），可為其他工作列元件讓位。",
+      "topDesc": "距工作列頂端的留白（按 100% 縮放計算），可為其他工作列元件讓位。",
+      "unit": "px",
+      "pixels": "像素",
+      "reset": "還原預設",
+      "roomLeft": "可再左移 {count} px（刻度為全部顯示的最遠位置）。",
+      "roomRight": "可再右移 {count} px（刻度為全部顯示的最遠位置）。",
+      "roomUp": "可再上移 {count} px（刻度為全部顯示的最遠位置）。",
+      "roomDown": "可再下移 {count} px（刻度為全部顯示的最遠位置）。",
+      "farthest": "已在讀數全部顯示的最遠位置。",
+      "cut": "空間不足，{count} 項未顯示（工作列標示為 +{count}）。",
+      "unknown": "工作列監控顯示後，此處會標示讀數全部顯示的最遠位置。"
+    },
+    "adjust": {
+      "title": "調整工作列監控的位置",
+      "fromTray": "距系統匣",
+      "fromStart": "距工作列左緣",
+      "fromTop": "距工作列頂端",
+      "hint": "拖曳監控調整位置，在邊緣與讀數全部顯示的最遠處吸附；按一下其他位置也會完成。",
+      "done": "完成"
+    },
+    "card": {
+      "title": "暫留時顯示讀數卡片",
+      "desc": "指標停留在讀數上時，顯示該裝置的概況與使用率最高的應用程式；停留在「+N」上時，列出未顯示的讀數。"
+    }
+  },
+  "planned": {
+    "state": "規劃中",
+    "lookout": {
+      "title": "瞭望台",
+      "desc": "在螢幕頂端以膠囊形式顯示即時讀數與通知。"
+    }
+  },
+  "panel": {
+    "label": "Argus 快速面板",
+    "open": "開啟 Argus",
+    "busiest": "使用率最高",
+    "update": "新版本 {version} 已就緒",
+    "updateHint": "檢視更新說明並安裝",
+    "install": "更新",
+    "settings": "系統匣設定",
+    "quit": "結束 Argus"
+  },
+  "card": {
+    "click": "按一下：顯示或隱藏視窗",
+    "rightPanel": "按滑鼠右鍵：開啟快速面板",
+    "rightMenu": "按滑鼠右鍵：開啟功能表",
+    "update": "新版本 {version}"
+  },
+  "thresholds": {
+    "title": "偏高與嚴重",
+    "desc": "桌面監控與工作列監控共用；系統匣圖示依 CPU 使用率一列變色（奔跑除外）。達到「偏高」變琥珀色，「嚴重」變紅色；「持續」表示超限多久後變色。",
+    "reading": "讀數",
+    "now": "目前",
+    "high": "偏高",
+    "critical": "嚴重",
+    "hold": "持續",
+    "atOnce": "立即",
+    "seconds": "{seconds} 秒",
+    "reported": "自動",
+    "reset": "還原預設值",
+    "resetAll": "全部還原預設值",
+    "note": "磁碟溫度預設取硬體警告溫度（未回報時 70 °C）；電量僅在使用電池時判斷。"
+  },
+  "editor": {
+    "edit": "編輯…",
+    "shows": "{style} · {names}",
+    "showsMore": "{style} · {names}等 {count} 項",
+    "at": "{monitor} › {tab}",
+    "openAt": "在編輯視窗中開啟",
+    "tab": {
+      "content": "內容",
+      "look": "外觀",
+      "window": "視窗",
+      "place": "位置"
+    },
+    "show": "顯示",
+    "nothing": "未顯示讀數",
+    "remove": "移除",
+    "empty": "未顯示任何裝置，可從下方新增。",
+    "add": "新增裝置",
+    "back": "返回",
+    "device": {
+      "readings": "讀數",
+      "names": "名稱",
+      "graph": "圖形",
+      "device": "裝置",
+      "single": "標準",
+      "double": "雙倍"
+    },
+    "look": {
+      "size": "尺寸",
+      "colors": "顏色與不透明度",
+      "text": "文字"
+    },
+    "place": {
+      "end": "停靠位置",
+      "drag": "在工作列上拖曳",
+      "adjust": "調整位置"
+    },
+    "stage": {
+      "zoomed": "縮放 {zoom}%",
+      "width": "實際大小 · 寬 {width}",
+      "actual": "實際大小",
+      "night": "深色背景",
+      "day": "淺色背景",
+      "white": "白色背景",
+      "taskbar": "工作列 · {display}"
+    },
+    "title": {
+      "desktop": "編輯桌面監控",
+      "taskbar": "編輯工作列監控"
+    }
+  }
+}

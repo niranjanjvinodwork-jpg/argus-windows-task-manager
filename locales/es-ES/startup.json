@@ -1,0 +1,81 @@
+{
+  "location": {
+    "hkcuRun": "Registro (usuario actual)",
+    "hklmRun": "Registro (todos los usuarios)",
+    "hklmRun32": "Registro (todos los usuarios, 32 bits)",
+    "userFolder": "Carpeta de inicio (usuario actual)",
+    "commonFolder": "Carpeta de inicio (todos los usuarios)",
+    "package": "Paquete de aplicación (usuario actual)",
+    "userTask": "Tarea programada (usuario actual)",
+    "commonTask": "Tarea programada (todos los usuarios)",
+    "systemTask": "Tarea programada (SYSTEM)",
+    "otherTask": "Tarea programada (otro usuario)"
+  },
+  "menu": {
+    "copyCommand": "Copiar comando"
+  },
+  "delete": {
+    "title": "¿Eliminar la aplicación de inicio {name}?",
+    "registry": "Se quitará «{entry}» de {location}. Esta acción no se puede deshacer; el programa se conserva.",
+    "file": "«{entry}» de {location} se moverá a la Papelera de reciclaje; el programa se conserva.",
+    "program": "«{entry}» de {location} se moverá a la Papelera de reciclaje. Este archivo es el programa o script que se ejecuta al iniciar.",
+    "task": "Se quitará la tarea programada «{entry}» del Programador de tareas. Esta acción no se puede deshacer; el programa se conserva.",
+    "done": "Se eliminó la aplicación de inicio {name}.",
+    "error": {
+      "accessDenied": "Acceso denegado: no se pudo eliminar la aplicación de inicio {name}. Los elementos para todos los usuarios requieren ejecutar Argus como administrador; los demás pueden estar protegidos por permisos de archivo o del registro.",
+      "taskAccessDenied": "Acceso denegado: no se pudo eliminar la tarea programada {name}. Ejecute Argus como administrador e inténtelo de nuevo.",
+      "taskAccessDeniedElevated": "Acceso denegado: no se pudo eliminar la tarea programada {name}, ni siquiera con Argus ejecutándose como administrador.",
+      "notFound": "No se encontró el elemento de inicio {name}.",
+      "refused": "No se puede eliminar la aplicación de inicio {name}. Las tareas de inicio de los paquetes de aplicación solo se pueden desactivar.",
+      "generic": "No se pudo eliminar la aplicación de inicio {name}: {error}"
+    },
+    "disableOnly": "Solo se puede desactivar"
+  },
+  "copied": {
+    "command": "comando"
+  },
+  "search": "Buscar nombre, editor o comando",
+  "column": {
+    "publisher": "Editor",
+    "location": "Ubicación",
+    "trigger": "Desencadenador"
+  },
+  "missing": {
+    "label": "Falta el archivo",
+    "title": "El programa al que apunta este comando ya no existe; este elemento se puede desactivar"
+  },
+  "toggle": {
+    "enable": "Habilitar {name}",
+    "disable": "Desactivar {name}",
+    "error": {
+      "accessDenied": "Acceso denegado: no se pudo cambiar el elemento de inicio {name}. Los elementos y tareas programadas de todos los usuarios, otras cuentas o SYSTEM requieren ejecutar Argus como administrador.",
+      "taskAccessDenied": "Acceso denegado: no se pudo cambiar la tarea programada {name}. Ejecute Argus como administrador e inténtelo de nuevo.",
+      "taskAccessDeniedElevated": "Acceso denegado: no se pudo cambiar la tarea programada {name}, ni siquiera con Argus ejecutándose como administrador.",
+      "notFound": "No se encontró el elemento de inicio {name}.",
+      "refused": "No se puede cambiar el elemento de inicio {name}."
+    }
+  },
+  "blocked": {
+    "unavailable": "No se pudo leer el estado de esta tarea de inicio. No se realizaron cambios."
+  },
+  "stateUnavailable": "No disponible",
+  "loading": "Leyendo aplicaciones de inicio…",
+  "noMatch": "No hay aplicaciones coincidentes",
+  "summary": "Habilitados: {enabled} de {total}",
+  "note": "Los elementos deshabilitados pueden volver a habilitarse. Cambiar los elementos de inicio de todos los usuarios requiere permisos de administrador.",
+  "locationFilter": {
+    "all": "Todos",
+    "registry": "Registro",
+    "folder": "Carpeta de inicio",
+    "package": "Paquete de aplicación",
+    "task": "Tarea programada"
+  },
+  "trigger": {
+    "boot": "Arranque",
+    "logon": "Inicio de sesión",
+    "time": "Programado",
+    "daily": "Diario",
+    "weekly": "Semanal",
+    "monthly": "Mensual"
+  }
+}

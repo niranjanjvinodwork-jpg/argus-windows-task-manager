@@ -1,0 +1,675 @@
+{
+  "treemap": {
+    "unattributed": "미귀속(커널 / 캐시 / 공유)",
+    "idle": "유휴",
+    "mode": {
+      "cpu": "CPU",
+      "memory": "메모리",
+      "sideBySide": "나란히",
+      "stacked": "위아래"
+    },
+    "other": "기타",
+    "filtered": "일치하지 않음"
+  },
+  "visibility": {
+    "toggle": "시스템 프로세스 숨기기",
+    "show": "시스템 프로세스 표시",
+    "processHint": "Windows 구성 요소와 추가 숨김 목록의 프로세스를 숨깁니다. 항상 표시 목록의 프로세스는 계속 표시됩니다. 목록 표시만 바뀝니다.",
+    "networkHint": "시스템 프로세스의 연결과 연결을 소유한 프로세스가 없는 항목(PID 0)을 숨깁니다. 목록 표시만 바뀝니다.",
+    "edit": "숨김 규칙 편집",
+    "description": "프로세스와 연결 페이지는 이 규칙을 공유합니다. 숨기기 설정은 페이지별로 적용됩니다.",
+    "keep": "항상 표시",
+    "keepHint": "시스템 프로세스 필터와 추가 숨김 목록보다 우선합니다.",
+    "hide": "추가 숨김",
+    "hideHint": "‘시스템 프로세스 숨기기’가 켜져 있을 때만 적용됩니다.",
+    "namesHint": "실행 파일 이름을 쉼표나 세미콜론으로 구분해 입력하세요. 목록당 최대 128개까지 입력할 수 있으며 대소문자를 구분하지 않습니다.",
+    "invalid": "경로나 와일드카드를 제외한 올바른 실행 파일 이름을 입력하세요. 목록당 최대 128개까지 입력할 수 있습니다.",
+    "reset": "기본 규칙 복원",
+    "empty": "현재 필터에 해당하는 항목이 없습니다.",
+    "clear": "필터를 지우고 모두 표시"
+  },
+  "identityPending": "프로세스를 식별하고 있습니다. 잠시 후 다시 시도하세요.",
+  "countersPending": "이 프로세스의 리소스 사용량을 수집하고 있습니다.",
+  "refreshPending": "프로세스 데이터를 새로 고치고 있습니다. 마지막으로 수집한 값을 표시합니다.",
+  "diskUnavailable": {
+    "pending": "새 프로세스의 디스크 사용량은 일반적으로 다음 새로 고침 후에 표시됩니다.",
+    "enable": "프로세스별 디스크 사용량을 보려면 설정에서 특권 서비스를 켜세요.",
+    "update": "특권 서비스 버전이 호환되지 않습니다. 디스크 사용량을 보려면 설정에서 서비스를 업데이트하세요.",
+    "start": "특권 서비스가 중지되었습니다. 디스크 사용량을 보려면 설정에서 서비스를 시작하세요.",
+    "service": "디스크 데이터를 읽지 못했습니다. 설정에서 특권 서비스 상태를 확인하세요.",
+    "unavailable": "이 프로세스의 디스크 사용량을 확인할 수 없습니다.",
+    "requests": "특권 서비스가 이전 버전이어서 디스크 읽기 및 쓰기 횟수를 제공하지 않습니다. 설정에서 서비스를 업데이트한 후 확인하세요."
+  },
+  "serviceHost": "서비스 호스트: {names}",
+  "webView": {
+    "host": "WebView2: {name}",
+    "role": {
+      "browser": "브라우저 프로세스",
+      "renderer": "렌더러 프로세스",
+      "gpu": "GPU 프로세스",
+      "network": "네트워크 서비스",
+      "storage": "저장소 서비스",
+      "audio": "오디오 서비스",
+      "utility": "보조 프로세스",
+      "crashpad": "비정상 종료 처리 프로세스"
+    }
+  },
+  "total": "프로세스 {count}개",
+  "totalHidden": "{total} ({count}개 숨김)",
+  "filtered": "검색 결과만 표시 중",
+  "orderHeld": "정렬이 일시 중단되었지만 측정값은 계속 갱신됩니다. 포인터를 목록 밖으로 옮기거나 메뉴 또는 대화 상자를 닫으면 정렬을 다시 시작합니다.",
+  "groupIn": "{user} · {group}",
+  "groupPlace": "{index} / {total}",
+  "column": {
+    "name": {
+      "label": "이름",
+      "title": "앱 이름 또는 파일 설명입니다. 보조 텍스트에는 실행 파일 이름이 표시됩니다."
+    },
+    "pid": {
+      "label": "PID",
+      "title": "프로세스 ID"
+    },
+    "cpu": {
+      "label": "CPU",
+      "title": "전체 프로세서 처리 용량 대비 사용률"
+    },
+    "mem": {
+      "label": "메모리",
+      "title": "개인 작업 집합: 이 프로세스만 사용하는 물리 메모리"
+    },
+    "diskRead": {
+      "label": "디스크 읽기",
+      "title": "디스크에서 읽은 초당 바이트 수입니다. 네트워크 및 기타 장치 I/O는 제외합니다."
+    },
+    "diskWrite": {
+      "label": "디스크 쓰기",
+      "title": "디스크에 쓴 초당 바이트 수입니다. 네트워크 및 기타 장치 I/O는 제외합니다."
+    },
+    "io": {
+      "label": "I/O",
+      "title": "파일, 네트워크, 장치의 읽기, 쓰기 및 기타 I/O 합계"
+    },
+    "gpu": {
+      "label": "GPU",
+      "title": "이 프로세스가 가장 많이 사용하는 GPU 엔진의 점유 시간 비율"
+    },
+    "net": {
+      "label": "네트워크",
+      "title": "초당 송수신 바이트 수(루프백 제외)"
+    },
+    "threads": {
+      "label": "스레드",
+      "title": "스레드 수"
+    },
+    "handles": {
+      "label": "핸들",
+      "title": "핸들 수"
+    },
+    "imageName": {
+      "label": "이미지 이름",
+      "title": "실행 파일 이름"
+    },
+    "ppid": {
+      "label": "부모 프로세스 ID",
+      "title": "프로세스를 만들 때 기록한 부모 프로세스 ID"
+    },
+    "path": {
+      "label": "이미지 경로",
+      "title": "프로세스 실행 파일의 전체 경로"
+    },
+    "description": {
+      "label": "설명",
+      "title": "실행 파일 설명 또는 패키지로 배포된 앱의 이름"
+    },
+    "company": {
+      "label": "회사 이름",
+      "title": "실행 파일의 버전 정보에 기록된 회사 이름"
+    },
+    "version": {
+      "label": "파일 버전",
+      "title": "실행 파일의 버전 정보에 기록된 파일 버전"
+    },
+    "architecture": {
+      "label": "아키텍처",
+      "title": "프로세스가 실행되는 프로세서 아키텍처"
+    },
+    "elevated": {
+      "label": "권한 상승",
+      "title": "프로세스가 관리자 권한으로 실행 중인지 표시합니다."
+    },
+    "commandLine": {
+      "label": "명령줄",
+      "title": "프로세스를 시작할 때 사용한 전체 명령줄입니다. 인수도 포함합니다."
+    },
+    "sessionId": {
+      "label": "세션 ID",
+      "title": "프로세스가 속한 Windows 세션의 ID"
+    },
+    "createTime": {
+      "label": "시작 시간",
+      "title": "프로세스가 생성된 현지 시간"
+    },
+    "suspended": {
+      "label": "일시 중단",
+      "title": "프로세스의 모든 스레드가 일시 중단 상태로 대기 중인지 표시합니다."
+    },
+    "efficiency": {
+      "label": "효율성 모드",
+      "title": "프로세스의 EcoQoS 절전 상태"
+    },
+    "power": {
+      "label": "전력 사용량",
+      "title": "CPU, GPU, 디스크 활동을 바탕으로 추정한 현재 전력 사용량입니다."
+    },
+    "powerTrend": {
+      "label": "전력 사용량 추세",
+      "title": "최근 약 2분간의 추정 평균 전력 사용량입니다."
+    },
+    "cpuTime": {
+      "label": "CPU 시간",
+      "title": "사용자 모드와 커널 모드의 누적 CPU 시간입니다."
+    },
+    "cpuUserTime": {
+      "label": "사용자 CPU 시간",
+      "title": "사용자 모드에서 사용한 누적 CPU 시간"
+    },
+    "cpuKernelTime": {
+      "label": "커널 CPU 시간",
+      "title": "커널 모드에서 사용한 누적 CPU 시간"
+    },
+    "basePriority": {
+      "label": "기본 우선 순위",
+      "title": "일반적으로 우선 순위 클래스를 표시합니다. 두 클래스 사이의 기본 우선 순위는 숫자로 표시합니다."
+    },
+    "workingSet": {
+      "label": "작업 집합",
+      "title": "공유 페이지를 포함해 현재 물리 메모리에 상주하는 양입니다."
+    },
+    "peakWorkingSet": {
+      "label": "최대 작업 집합",
+      "title": "프로세스 시작 이후 최대 작업 집합입니다."
+    },
+    "commit": {
+      "label": "커밋 크기",
+      "title": "프로세스가 단독으로 사용하는 커밋된 메모리의 크기"
+    },
+    "virtualSize": {
+      "label": "가상 주소 공간",
+      "title": "개별 프로세스가 예약하거나 커밋한 가상 주소 범위입니다. 커밋된 개인 메모리는 ‘커밋 크기’에서 확인할 수 있습니다."
+    },
+    "pageFaults": {
+      "label": "페이지 폴트",
+      "title": "소프트 폴트와 하드 폴트를 포함한 누적 페이지 폴트 횟수"
+    },
+    "memoryPriority": {
+      "label": "메모리 우선 순위",
+      "title": "메모리가 부족하면 Windows에서 우선 순위가 낮은 프로세스의 메모리 페이지부터 회수합니다."
+    },
+    "ioRead": {
+      "label": "I/O 읽기",
+      "title": "파일, 네트워크, 장치 I/O에서 읽은 초당 바이트 수"
+    },
+    "ioWrite": {
+      "label": "I/O 쓰기",
+      "title": "파일, 네트워크, 장치 I/O에서 쓴 초당 바이트 수"
+    },
+    "ioOther": {
+      "label": "기타 I/O",
+      "title": "기타 I/O 작업에서 전송한 초당 바이트 수"
+    },
+    "ioReadTotal": {
+      "label": "누적 I/O 읽기",
+      "title": "프로세스를 시작한 뒤 I/O에서 읽은 총 바이트 수"
+    },
+    "ioWriteTotal": {
+      "label": "누적 I/O 쓰기",
+      "title": "프로세스를 시작한 뒤 I/O에서 쓴 총 바이트 수"
+    },
+    "ioOtherTotal": {
+      "label": "누적 기타 I/O",
+      "title": "프로세스를 시작한 뒤 기타 I/O에서 전송한 총 바이트 수"
+    },
+    "ioPriority": {
+      "label": "I/O 우선 순위",
+      "title": "이 프로세스의 디스크 및 기타 I/O 요청을 처리할 때 참고하는 우선 순위"
+    },
+    "netReceived": {
+      "label": "네트워크 수신",
+      "title": "이 프로세스가 초당 수신한 네트워크 트래픽(루프백 제외)"
+    },
+    "netSent": {
+      "label": "네트워크 송신",
+      "title": "이 프로세스가 초당 송신한 네트워크 트래픽(루프백 제외)"
+    },
+    "gpuEngine": {
+      "label": "GPU 엔진",
+      "title": "이 프로세스가 현재 가장 많이 사용하는 GPU 엔진"
+    },
+    "gpuDedicated": {
+      "label": "전용 GPU 메모리",
+      "title": "프로세스의 현재 전용 GPU 메모리 상주량입니다."
+    },
+    "gpuShared": {
+      "label": "공유 GPU 메모리",
+      "title": "프로세스의 현재 공유 GPU 메모리 상주량입니다."
+    },
+    "peakThreads": {
+      "label": "최대 스레드",
+      "title": "프로세스 시작 이후 동시에 존재했던 최대 스레드 수입니다."
+    },
+    "children": {
+      "label": "자식 프로세스",
+      "title": "이 프로세스가 시작해 현재 실행 중인 자식 프로세스 수입니다."
+    },
+    "runtime": {
+      "label": "실행 시간",
+      "title": "프로세스가 시작된 후 경과한 시간입니다."
+    },
+    "cpuKernel": {
+      "label": "커널 CPU",
+      "title": "CPU 사용률 중 커널 모드 부분입니다."
+    },
+    "cpuUser": {
+      "label": "사용자 CPU",
+      "title": "CPU 사용률 중 사용자 모드 부분입니다."
+    },
+    "contextSwitchRate": {
+      "label": "초당 컨텍스트 전환",
+      "title": "프로세스 스레드의 초당 컨텍스트 전환 횟수입니다."
+    },
+    "contextSwitches": {
+      "label": "컨텍스트 전환",
+      "title": "프로세스 현재 스레드의 누적 컨텍스트 전환 횟수입니다."
+    },
+    "sharedWs": {
+      "label": "공유 작업 집합",
+      "title": "작업 집합 중 다른 프로세스와 공유할 수 있는 부분입니다."
+    },
+    "peakCommit": {
+      "label": "최대 커밋 크기",
+      "title": "프로세스 시작 이후 개인 커밋 메모리의 최댓값입니다."
+    },
+    "peakVirtualSize": {
+      "label": "최대 가상 주소 공간",
+      "title": "프로세스 시작 이후 예약·커밋된 가상 주소 공간의 최댓값입니다."
+    },
+    "pagedPool": {
+      "label": "페이지 풀",
+      "title": "프로세스에 할당된 커널 페이지 풀 메모리입니다."
+    },
+    "nonPagedPool": {
+      "label": "비페이지 풀",
+      "title": "프로세스에 할당된 커널 비페이지 풀 메모리입니다(항상 물리 메모리에 상주)."
+    },
+    "pageFaultRate": {
+      "label": "초당 페이지 폴트",
+      "title": "초당 페이지 폴트 횟수입니다(소프트·하드 포함)."
+    },
+    "hardFaults": {
+      "label": "하드 폴트",
+      "title": "디스크에서 페이지를 읽어 처리한 누적 하드 폴트 횟수입니다."
+    },
+    "hardFaultRate": {
+      "label": "초당 하드 폴트",
+      "title": "초당 하드 폴트 횟수입니다. 계속 높으면 물리 메모리 부족을 의미합니다."
+    },
+    "diskReadOps": {
+      "label": "초당 디스크 읽기 횟수",
+      "title": "디스크에 보낸 초당 읽기 요청 수입니다. 네트워크 및 기타 장치 I/O는 제외합니다."
+    },
+    "diskWriteOps": {
+      "label": "초당 디스크 쓰기 횟수",
+      "title": "디스크에 보낸 초당 쓰기 요청 수입니다. 네트워크 및 기타 장치 I/O는 제외합니다."
+    },
+    "diskReadTotal": {
+      "label": "누적 디스크 읽기",
+      "title": "프로세스를 시작한 뒤 디스크에서 읽은 총 바이트 수입니다."
+    },
+    "diskWriteTotal": {
+      "label": "누적 디스크 쓰기",
+      "title": "프로세스를 시작한 뒤 디스크에 쓴 총 바이트 수입니다."
+    },
+    "diskReadOpsTotal": {
+      "label": "누적 디스크 읽기 횟수",
+      "title": "프로세스를 시작한 뒤 디스크에 보낸 총 읽기 요청 수입니다."
+    },
+    "diskWriteOpsTotal": {
+      "label": "누적 디스크 쓰기 횟수",
+      "title": "프로세스를 시작한 뒤 디스크에 보낸 총 쓰기 요청 수입니다."
+    },
+    "ioReadOps": {
+      "label": "초당 I/O 읽기 횟수",
+      "title": "파일, 네트워크, 장치 접근을 포함한 초당 I/O 읽기 작업 수입니다."
+    },
+    "ioWriteOps": {
+      "label": "초당 I/O 쓰기 횟수",
+      "title": "파일, 네트워크, 장치 접근을 포함한 초당 I/O 쓰기 작업 수입니다."
+    },
+    "ioOtherOps": {
+      "label": "초당 기타 I/O 횟수",
+      "title": "장치 제어 요청 등 읽기와 쓰기 외의 초당 I/O 작업 수입니다."
+    },
+    "ioReadOpsTotal": {
+      "label": "누적 I/O 읽기 횟수",
+      "title": "프로세스를 시작한 뒤 수행한 총 I/O 읽기 작업 수입니다."
+    },
+    "ioWriteOpsTotal": {
+      "label": "누적 I/O 쓰기 횟수",
+      "title": "프로세스를 시작한 뒤 수행한 총 I/O 쓰기 작업 수입니다."
+    },
+    "ioOtherOpsTotal": {
+      "label": "누적 기타 I/O 횟수",
+      "title": "프로세스를 시작한 뒤 수행한 총 기타 I/O 작업 수입니다."
+    },
+    "type": {
+      "label": "유형",
+      "title": "작업 관리자의 분류(앱, 백그라운드 프로세스, Windows 프로세스)입니다."
+    },
+    "signature": {
+      "label": "디지털 서명",
+      "title": "프로그램 파일의 서명자입니다. 서명이 없거나 확인에 실패하면 이를 표시합니다."
+    },
+    "netLoopback": {
+      "label": "루프백",
+      "title": "이 PC의 다른 프로그램과 초당 주고받은 바이트 수. 네트워크 어댑터를 거치지 않으며 네트워크 열에는 포함되지 않습니다."
+    },
+    "cores": {
+      "label": "CPU 코어",
+      "title": "프로세스가 사용할 수 있는 코어로, CPU 집합이나 CPU 선호도로 제한됩니다. 제한이 없으면 모든 코어를 사용합니다."
+    }
+  },
+  "noMatch": "‘{query}’ 검색 결과에 해당하는 프로세스가 없습니다",
+  "efficiencyCount": "효율성 모드인 프로세스 {count}개",
+  "suspended": "일시 중단됨",
+  "netRates": "송신 {sent}, 수신 {received}",
+  "netLoopbackRates": "루프백: 송신 {sent}, 수신 {received}",
+  "netLoopbackUnavailable": "특권 서비스가 이전 버전이어서 루프백 트래픽이 네트워크 열에 포함됩니다. 따로 보려면 설정에서 서비스를 업데이트하세요.",
+  "section": {
+    "apps": "앱",
+    "background": "백그라운드 프로세스",
+    "windows": "Windows 프로세스"
+  },
+  "user": {
+    "system": "시스템",
+    "disconnected": "연결 끊김",
+    "manage": "사용자 계정 관리",
+    "manageFailed": "제어판의 사용자 계정을 열지 못했습니다.",
+    "signOut": {
+      "action": "로그아웃",
+      "title": "‘{name}’ 계정에서 로그아웃하시겠습니까?",
+      "body": "이 계정에서 실행 중인 프로그램이 모두 닫힙니다. 저장하지 않은 데이터가 손실될 수 있습니다.",
+      "bodyCurrent": "현재 계정에서 실행 중인 모든 프로그램이 Argus와 함께 닫힙니다. 저장하지 않은 데이터가 손실될 수 있습니다.",
+      "needsAdmin": "관리자 권한 필요",
+      "done": "‘{name}’ 계정에서 로그아웃했습니다",
+      "denied": "액세스가 거부되어 ‘{name}’ 계정에서 로그아웃하지 못했습니다. Argus를 관리자 권한으로 실행한 후 다시 시도하세요.",
+      "gone": "‘{name}’ 계정은 더 이상 로그인 상태가 아닙니다.",
+      "failed": "‘{name}’ 계정에서 로그아웃하지 못했습니다: {error}"
+    }
+  },
+  "sectionSearching": "검색 중에는 일치하는 항목을 모두 표시합니다. 그룹을 접으려면 검색어를 지우세요.",
+  "servicesSummary": "{names} 등 서비스 {count}개",
+  "pidExited": "PID {pid} 프로세스는 이미 종료되었습니다.",
+  "priority": {
+    "realtime": "실시간",
+    "high": "높음",
+    "aboveNormal": "보통 이상",
+    "normal": "보통",
+    "belowNormal": "보통 이하",
+    "idle": "낮음"
+  },
+  "ioPriority": {
+    "veryLow": "매우 낮음",
+    "low": "낮음",
+    "normal": "보통",
+    "high": "높음",
+    "critical": "긴급"
+  },
+  "memoryPriority": {
+    "veryLow": "매우 낮음",
+    "low": "낮음",
+    "medium": "중간",
+    "belowNormal": "보통 이하",
+    "normal": "보통"
+  },
+  "power": {
+    "veryLow": "매우 낮음",
+    "low": "낮음",
+    "moderate": "보통",
+    "high": "높음",
+    "veryHigh": "매우 높음"
+  },
+  "menu": {
+    "endAll": "프로세스 {count}개 모두 끝내기",
+    "setPriority": "우선 순위 설정",
+    "priorityAndCores": "우선 순위 및 코어",
+    "ioPriority": "I/O 우선 순위",
+    "memoryPriority": "메모리 우선 순위",
+    "cores": "CPU 코어",
+    "suspend": "프로세스 일시 중단",
+    "resume": "프로세스 실행 재개",
+    "advanced": "고급",
+    "addRule": "규칙 추가",
+    "debug": "디버그",
+    "createDump": "메모리 덤프 파일 만들기",
+    "dumpCredentials": "로그인 자격 증명 포함",
+    "copyPid": "PID 복사",
+    "copyPidWhat": "PID",
+    "copyColumn": "‘{column}’ 복사",
+    "columnWhat": "‘{column}’",
+    "details": "세부 정보"
+  },
+  "tree": {
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기"
+  },
+  "vitals": {
+    "open": "성능에서 ‘{device}’ 보기",
+    "diskActive": "활성 시간 {value}%",
+    "netTitle": "수신 및 송신 속도",
+    "netRates": "수신 {received} 송신 {sent}"
+  },
+  "memoryScope": {
+    "vital": "시스템 전체의 물리 메모리에서 사용 가능한 메모리를 뺀 값입니다. 사용 중인 메모리와 수정된 메모리를 포함합니다.",
+    "header": "백분율은 시스템 전체의 물리 메모리 사용률입니다. 프로세스에는 개인 작업 집합을, 그룹에는 소속 프로세스의 합계를 표시합니다.",
+    "section": "이 범주에 속한 프로세스의 개인 작업 집합 합계입니다. 공유 메모리와 시스템 메모리는 별도로 계산합니다."
+  },
+  "columns": {
+    "choose": "열 선택",
+    "autoWidth": "너비 자동 조정",
+    "fullWidth": "전체 너비",
+    "fitWidth": "이 열 너비 자동 맞춤",
+    "edgeHint": "끌어서 너비 조정, 두 번 클릭하여 자동 맞춤",
+    "yes": "예",
+    "no": "아니요",
+    "reset": "기본 열 복원",
+    "apply": "확인",
+    "chooseMore": "열 선택…",
+    "sortAscending": "오름차순 정렬",
+    "sortDescending": "내림차순 정렬",
+    "hide": "‘{name}’ 열 숨기기",
+    "description": "오른쪽 목록의 항목이나 열 머리글을 끌어 열 순서를 바꿀 수 있습니다.",
+    "networkUnavailable": "네트워크 트래픽 데이터가 수집되면 선택한 네트워크 열이 표시됩니다.",
+    "networkSlotsFull": "Windows의 이벤트 추적 세션 슬롯이 모두 사용 중이어서 지금은 프로세스별 네트워크 트래픽을 측정할 수 없습니다. Argus가 자동으로 다시 시도합니다. 다른 프로그램이 남긴 세션도 슬롯을 차지하며, 컴퓨터를 다시 시작하면 해제됩니다.",
+    "gpuUnavailable": "감지된 GPU가 없어 선택한 GPU 열을 표시하지 않습니다.",
+    "category": {
+      "general": "기본 정보",
+      "cpu": "CPU",
+      "memory": "메모리",
+      "io": "디스크 및 I/O",
+      "network": "네트워크",
+      "gpu": "GPU",
+      "all": "전체"
+    },
+    "order": "열 순서",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "remove": "제거",
+    "search": "열 이름 또는 설명 검색",
+    "selectAll": "모두 선택",
+    "clear": "모두 지우기",
+    "noMatch": "일치하는 열이 없습니다",
+    "fixed": "고정",
+    "selectionSummary": "열 {count}개 선택됨",
+    "virtualAliases": "가상 메모리 가상 바이트 주소 예약"
+  },
+  "basePriorityBetween": "Windows에서 설정한 기본 우선 순위입니다. ‘{below}’보다 높고 ‘{above}’보다 낮습니다.",
+  "basePriorityCustom": "Windows에서 이 프로세스에 설정한 기본 우선 순위입니다.",
+  "leak": {
+    "kind": {
+      "handles": "핸들 누수",
+      "children": "자식 프로세스 누적",
+      "orphans": "남은 프로세스"
+    },
+    "mark": "리소스 누수 의심 {count}건",
+    "handlesExtreme": "보유한 핸들이 {handles}개로 일반적인 프로세스보다 훨씬 많습니다",
+    "handlesExtremeGrowing": "보유한 핸들이 {handles}개로 일반적인 프로세스보다 훨씬 많으며, 최근 {span} 동안 {growth}개 더 늘었습니다",
+    "handlesGrowing": "최근 {span} 동안 핸들이 계속 늘었습니다. {growth}개 늘어 현재 {handles}개입니다",
+    "childrenGrowing": "최근 {span} 동안 새로 시작된 자식 프로세스 {growth}개가 모두 남아 있습니다. 현재 자식 프로세스 {children}개가 실행 중입니다",
+    "orphansIdle": "부모 프로세스가 종료된 뒤에도 ‘{name}’ 프로세스 {instances}개가 남아 있으며, 적어도 {span} 동안 CPU를 사용하지 않았습니다",
+    "brief": {
+      "handles": "핸들 {handles}개",
+      "children": "자식 프로세스 {children}개",
+      "orphans": "남은 프로세스 {instances}개"
+    },
+    "title": {
+      "handles": "핸들 누수 의심",
+      "children": "자식 프로세스가 계속 쌓이고 있습니다",
+      "orphans": "남은 프로세스"
+    },
+    "advice": {
+      "handles": "프로세스를 종료하거나 재시작하면 이 핸들이 해제됩니다. 반복해서 발생하면 해당 소프트웨어를 업데이트하거나 제거하세요.",
+      "children": "프로세스를 펼쳐 자식 프로세스를 확인하고 더 이상 필요하지 않은 프로세스는 종료하세요. 반복해서 발생하면 해당 소프트웨어를 업데이트하거나 제거하세요.",
+      "orphans": "대개 닫힌 터미널이나 도구가 남긴 프로세스입니다. 더 이상 필요하지 않은지 확인한 후 종료하세요."
+    },
+    "trend": {
+      "handles": "핸들 수 · 최근 {span}",
+      "children": "자식 프로세스 수 · 최근 {span}"
+    },
+    "ignore": "이 프로그램 무시",
+    "ignored": "‘{name}’ 프로그램의 리소스 누수는 더 이상 알리지 않습니다. 설정에서 다시 켤 수 있습니다.",
+    "undo": "실행 취소",
+    "settings": "누수 알림 설정"
+  },
+  "selection": {
+    "end": "선택한 프로세스 {count}개 끝내기",
+    "names": "{names} 등 {count}개 항목",
+    "count": "{count}개 항목 선택됨",
+    "items": "선택한 항목({count})",
+    "only": "이 항목만 선택"
+  },
+  "window": {
+    "label": "창",
+    "bringToFront": "맨 앞으로 가져오기",
+    "restore": "이전 크기로",
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "close": "창 닫기",
+    "copyTitle": "제목 복사"
+  },
+  "type": {
+    "apps": "앱",
+    "background": "백그라운드 프로세스",
+    "windows": "Windows 프로세스"
+  },
+  "appMark": {
+    "windows": "앱: 작업 표시줄 창 {count}개",
+    "suspended": "앱: Windows에서 일시 중단함"
+  },
+  "featured": {
+    "title": "관심 프로세스",
+    "description": "주시할 프로그램을 하나씩 추가합니다. 파일 이름에 항목이 포함된 프로세스가 대상이며 대소문자는 구분하지 않습니다. 예: argus는 argus.exe와 argus-helper.exe를 포함합니다.",
+    "entryHint": "파일 이름 또는 그 일부. 여러 개는 |로 구분(예: argus|code.exe)",
+    "addEntry": "추가",
+    "removeEntry": "'{name}' 제거",
+    "emptyList": "관심 프로세스가 아직 없습니다",
+    "notRunning": "실행 안 함",
+    "duplicate": "이미 목록에 있는 항목입니다.",
+    "full": "최대 100개 항목까지 추가할 수 있습니다.",
+    "done": "완료",
+    "showOnly": "관심 프로세스만 표시",
+    "showAll": "모든 프로세스 표시",
+    "manage": "관심 프로세스…",
+    "manageHint": "관심 프로세스는 [추가 작업] 메뉴에서 관리할 수 있습니다.",
+    "addProcess": "관심에 추가",
+    "removeProcess": "관심에서 제거",
+    "none": "실행 중인 관심 프로세스가 없습니다."
+  },
+  "subprocess": {
+    "more": "{title} (+{count})",
+    "role": {
+      "extension": "확장 프로그램 프로세스",
+      "media": "미디어 서비스",
+      "plugin": "플러그인 프로세스"
+    }
+  },
+  "marks": {
+    "hung": "응답 없음",
+    "hungFor": "창이 약 {span} 동안 응답하지 않음",
+    "hungMember": "{name}의 창이 약 {span} 동안 응답하지 않음",
+    "hungCount": "창이 응답하지 않는 프로세스 {count}개(최장 약 {span})",
+    "x86": "32비트",
+    "x86Hint": "32비트 프로그램",
+    "x86Count": "32비트 프로그램인 프로세스 {count}개",
+    "elevated": "관리자 권한으로 실행 중",
+    "elevatedCount": "관리자 권한으로 실행 중인 프로세스 {count}개",
+    "invalid": "서명 무효",
+    "invalidHint": "디지털 서명 확인에 실패했습니다",
+    "invalidReason": "디지털 서명 확인 실패: {reason}",
+    "invalidCount": "디지털 서명 확인에 실패한 프로세스 {count}개",
+    "unsigned": "서명 없음",
+    "unsignedHint": "프로그램 파일에 디지털 서명이 없어 게시자를 확인할 수 없습니다",
+    "unsignedCount": "프로그램 파일에 디지털 서명이 없는 프로세스 {count}개"
+  },
+  "cores": {
+    "all": "모든 코어",
+    "performance": "P 코어만",
+    "efficient": "E 코어만",
+    "cache": "캐시 그룹 {index}",
+    "group": "프로세서 그룹 {index}",
+    "large": "대용량 캐시",
+    "current": "현재: {cores}",
+    "currentAffinity": "선호도: {cores}",
+    "choose": "코어 선택…",
+    "title": "CPU 코어 선택",
+    "recommended": "권장",
+    "sets": {
+      "name": "CPU 집합",
+      "desc": "Windows가 선택한 코어를 우선 사용합니다. 프로그램이 확인하는 선호도는 바뀌지 않으며, 프로그램이 직접 지정한 스레드에도 영향을 주지 않습니다."
+    },
+    "affinity": {
+      "name": "CPU 선호도",
+      "desc": "사용할 수 있는 코어를 엄격히 제한합니다. 프로그램이 이 제한을 확인할 수 있으며, 이후 시작하는 자식 프로세스에도 상속됩니다."
+    },
+    "invert": "선택 반전",
+    "single": "코어당 스레드 1개",
+    "numbers": "CPU 번호",
+    "none": "선택한 코어 없음",
+    "chosen": "선택: {cores}",
+    "hint": "끌어서 연속 선택, Alt를 누른 채 스레드 하나만 선택",
+    "hintCores": "끌어서 연속 선택",
+    "note": {
+      "all": "제한 없음: Windows가 모든 코어에 예약합니다.",
+      "sets": "보통 선택한 코어에서만 실행됩니다. 프로세스가 끝나면 해제됩니다.",
+      "affinity": "프로그램이 직접 지정한 스레드도 선택한 코어로 옮겨지며, 기본값으로 복원해도 원래 지정은 돌아오지 않습니다.",
+      "group": "CPU 선호도는 한 프로세서 그룹 안에서만 선택할 수 있습니다. 설정하면 프로세스를 다시 시작할 때까지 다른 그룹을 사용할 수 없습니다.",
+      "differ": "이 프로세스들은 현재 서로 다른 코어를 사용하며, 적용하면 같아집니다.",
+      "unread": "현재 사용하는 코어를 읽을 수 없습니다."
+    },
+    "other": {
+      "affinity": "CPU 선호도도 설정되어 있습니다: {cores}. 둘 다에 포함된 코어만 사용합니다.",
+      "affinityOnly": "CPU 선호도도 설정되어 있습니다: {cores}. 선택한 코어와 겹치지 않아 CPU 집합은 적용되지 않습니다.",
+      "sets": "CPU 집합도 설정되어 있습니다: {cores}. 둘 다에 포함된 코어만 사용합니다.",
+      "setsIgnored": "CPU 집합도 설정되어 있습니다: {cores}. 선택한 코어와 겹치지 않아 CPU 선호도가 우선합니다.",
+      "liftAffinity": "선호도 제한도 해제",
+      "liftSets": "CPU 집합 제한도 해제"
+    },
+    "error": {
+      "unreadable": "번호나 범위를 입력하세요(예: 0–7, 16).",
+      "beyond": "가장 큰 번호는 {most}입니다.",
+      "groups": "CPU 선호도는 한 프로세서 그룹 안에서만 선택할 수 있습니다.",
+      "none": "코어를 하나 이상 선택하세요."
+    },
+    "reset": "기본값 복원",
+    "apply": "적용"
+  }
+}

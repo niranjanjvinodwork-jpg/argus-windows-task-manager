@@ -1,0 +1,295 @@
+{
+  "endAll": "Tout terminer",
+  "end": {
+    "title": "Terminer {name} ?",
+    "body": "PID {pid}. Les données non enregistrées seront perdues.",
+    "done": "{name} a été terminé.",
+    "failed": "Impossible de terminer {name}. {error}",
+    "error": {
+      "critical": "Il s’agit d’un processus système critique. Son arrêt ferait planter Windows ; l’opération a été bloquée.",
+      "criticalityUnknown": "Argus n’a pas pu vérifier s’il s’agit d’un processus système critique ; l’opération a été bloquée."
+    }
+  },
+  "endGroup": {
+    "body": {
+      "one": "{count} processus de {name} sera terminé. Les données non enregistrées seront perdues.",
+      "many": "Les {count} processus de {name} seront terminés. Les données non enregistrées seront perdues.",
+      "other": "Les {count} processus de {name} seront terminés. Les données non enregistrées seront perdues."
+    },
+    "done": {
+      "one": "{count} processus de {name} a été terminé.",
+      "many": "{count} processus de {name} ont été terminés.",
+      "other": "{count} processus de {name} ont été terminés."
+    },
+    "partial": "{error} (non terminés : {count})"
+  },
+  "endTree": {
+    "title": "Terminer l’arborescence des processus de {name} ?",
+    "body": {
+      "one": "Le processus PID {pid} et ses processus enfants ({count}) seront terminés. Les données non enregistrées seront perdues.",
+      "many": "Le processus PID {pid} et ses {count} processus enfants seront terminés. Les données non enregistrées seront perdues.",
+      "other": "Le processus PID {pid} et ses {count} processus enfants seront terminés. Les données non enregistrées seront perdues."
+    },
+    "bodyAlone": "Le processus PID {pid} n’a aucun processus enfant. Seul ce processus sera terminé.",
+    "done": {
+      "one": "{count} processus a été terminé.",
+      "many": "{count} processus ont été terminés.",
+      "other": "{count} processus ont été terminés."
+    },
+    "partial": {
+      "one": "Processus terminés : {count} ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+      "many": "Processus terminés : {count} ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+      "other": "Processus terminés : {count} ; échecs : {failed} (accès refusé ou processus déjà terminés)."
+    },
+    "unchecked": "Processus arrêtés : {count} ; non arrêtés : {failed}, dont {unchecked} avec un état critique non vérifié.",
+    "failed": "Impossible de terminer l’arborescence des processus de {name}. {error}"
+  },
+  "priority": {
+    "confirmTitle": "Définir la priorité de {name} sur Temps réel ?",
+    "confirmBody": "Les processus en temps réel passent avant les tâches système. S’ils occupent tout le temps processeur, la souris et le clavier peuvent cesser de répondre.",
+    "confirm": "Définir sur Temps réel",
+    "failed": "Impossible de modifier la priorité de {name}. {error}",
+    "downgraded": "La priorité « Temps réel » nécessite des droits d’administrateur. La priorité a été définie sur « Haute ».",
+    "partial": {
+      "one": "Priorité modifiée pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+      "many": "Priorité modifiée pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+      "other": "Priorité modifiée pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés)."
+    },
+    "done": "La priorité de {name} a été définie sur {priority}."
+  },
+  "ioPriority": {
+    "failed": "Impossible de modifier la priorité d’I/O de {name}. {error}",
+    "partial": {
+      "one": "Priorité d’I/O modifiée pour {count} processus ; non modifiés : {failed}. {error}",
+      "many": "Priorité d’I/O modifiée pour {count} processus ; non modifiés : {failed}. {error}",
+      "other": "Priorité d’I/O modifiée pour {count} processus ; non modifiés : {failed}. {error}"
+    },
+    "done": "La priorité d’I/O de {name} est désormais « {priority} »."
+  },
+  "memoryPriority": {
+    "failed": "Impossible de modifier la priorité mémoire de {name}. {error}",
+    "partial": {
+      "one": "Priorité mémoire modifiée pour {count} processus ; non modifiés : {failed}. {error}",
+      "many": "Priorité mémoire modifiée pour {count} processus ; non modifiés : {failed}. {error}",
+      "other": "Priorité mémoire modifiée pour {count} processus ; non modifiés : {failed}. {error}"
+    },
+    "done": "La priorité mémoire de {name} est désormais « {priority} »."
+  },
+  "efficiency": {
+    "on": {
+      "failed": "Impossible d’activer le mode d’efficacité pour {name}. {error}",
+      "partial": {
+        "one": "Mode d’efficacité activé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+        "many": "Mode d’efficacité activé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+        "other": "Mode d’efficacité activé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés)."
+      },
+      "done": "Mode d’efficacité activé pour {name}."
+    },
+    "off": {
+      "failed": "Impossible de désactiver le mode d’efficacité pour {name}. {error}",
+      "partial": {
+        "one": "Mode d’efficacité désactivé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+        "many": "Mode d’efficacité désactivé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés).",
+        "other": "Mode d’efficacité désactivé pour {count} processus ; échecs : {failed} (accès refusé ou processus déjà terminés)."
+      },
+      "done": "Mode d’efficacité désactivé pour {name}."
+    }
+  },
+  "suspend": {
+    "title": "Suspendre {name} ?",
+    "body": "Le PID {pid} cessera de s’exécuter jusqu’à sa reprise ; ses fenêtres ne répondront plus et ses connexions réseau peuvent être coupées.",
+    "bodyGroup": {
+      "one": "{count} processus de {name} sera suspendu jusqu’à sa reprise ; ses fenêtres ne répondront plus et ses connexions réseau peuvent être coupées.",
+      "many": "Les {count} processus de {name} seront suspendus jusqu’à leur reprise ; leurs fenêtres ne répondront plus et leurs connexions réseau peuvent être coupées.",
+      "other": "Les {count} processus de {name} seront suspendus jusqu’à leur reprise ; leurs fenêtres ne répondront plus et leurs connexions réseau peuvent être coupées."
+    },
+    "confirm": "Suspendre",
+    "error": {
+      "refused": "Il s’agit d’un processus système, d’un processus gelé par Windows, ou d’un processus dont la suspension empêcherait l’écran ou Argus de répondre.",
+      "critical": "{name} est un processus système critique. Le suspendre bloquerait Windows ; l’opération a été bloquée.",
+      "stillSuspended": "{name} est peut-être encore suspendu : certains threads n’ont pas pu être repris ou leur état n’a pas pu être lu. Réessayez."
+    },
+    "on": {
+      "failed": "Impossible de suspendre {name}. {error}",
+      "partial": {
+        "one": "{count} processus suspendu ; non suspendus : {failed}. {error}",
+        "many": "{count} processus suspendus ; non suspendus : {failed}. {error}",
+        "other": "{count} processus suspendus ; non suspendus : {failed}. {error}"
+      },
+      "done": "{name} suspendu."
+    },
+    "off": {
+      "failed": "Impossible de reprendre {name}. {error}",
+      "partial": {
+        "one": "{count} processus repris ; non repris : {failed}. {error}",
+        "many": "{count} processus repris ; non repris : {failed}. {error}",
+        "other": "{count} processus repris ; non repris : {failed}. {error}"
+      },
+      "done": "{name} repris."
+    }
+  },
+  "ruleScope": {
+    "title": "Ajouter une règle pour tous les processus portant ce nom ?",
+    "body": "Les règles utilisent le nom de l’exécutable {name}. Elles s’appliquent à tous les processus portant ce nom, quels que soient l’hôte et le chemin d’installation.",
+    "confirm": "Continuer vers les paramètres des règles"
+  },
+  "copied": "Élément copié : {what}.",
+  "staleProcess": "Les informations sur cette instance de processus sont obsolètes. Actualisez et réessayez.",
+  "copyWhat": {
+    "path": "chemin",
+    "name": "nom",
+    "windowTitle": "titre de la fenêtre",
+    "imageName": "nom de l’image",
+    "commandLine": "ligne de commande",
+    "details": "détails",
+    "version": "numéro de version"
+  },
+  "dump": {
+    "writing": "Création du fichier de vidage mémoire de {name}…",
+    "done": "Fichier de vidage mémoire de {name} créé",
+    "failed": "Impossible de créer le fichier de vidage mémoire de {name}. {error}",
+    "error": {
+      "accessDenied": "L’accès à {name} a été refusé. Exécutez Argus en tant qu’administrateur pour créer son fichier de vidage mémoire.",
+      "accessDeniedPrivileged": "{name} est protégé par Windows ; son fichier de vidage mémoire ne peut pas être créé.",
+      "refused": "Impossible de créer un fichier de vidage mémoire de {name}."
+    }
+  },
+  "debug": {
+    "title": "Déboguer {name} ?",
+    "body": "{debugger} va s’attacher au PID {pid}. Le processus peut s’interrompre pendant le débogage et se fermer à la fin du débogage ; les données non enregistrées seront perdues.",
+    "started": "{debugger} lancé pour {name}.",
+    "failed": "Impossible de déboguer {name}. {error}",
+    "error": {
+      "accessDenied": "L’accès à {name} a été refusé. Exécutez Argus en tant qu’administrateur pour le déboguer.",
+      "accessDeniedPrivileged": "{name} est protégé par Windows et ne peut pas être débogué.",
+      "refused": "{name} ne peut pas être débogué : tant qu’il est en pause, l’écran ou Argus ne répond plus.",
+      "critical": "{name} est un processus système critique. S’il se ferme à la fin du débogage, Windows plante ; l’opération a été bloquée.",
+      "criticalityUnknown": "Impossible de vérifier si {name} est un processus système critique. Le débogage a été bloqué."
+    }
+  },
+  "selection": {
+    "end": {
+      "title": {
+        "one": "Terminer {count} processus sélectionné ?",
+        "many": "Terminer les {count} processus sélectionnés ?",
+        "other": "Terminer les {count} processus sélectionnés ?"
+      },
+      "body": "Comprend {names}. Les données non enregistrées seront perdues.",
+      "done": {
+        "one": "{count} processus a été terminé.",
+        "many": "{count} processus ont été terminés.",
+        "other": "{count} processus ont été terminés."
+      }
+    },
+    "suspend": {
+      "title": {
+        "one": "Suspendre {count} processus sélectionné ?",
+        "many": "Suspendre les {count} processus sélectionnés ?",
+        "other": "Suspendre les {count} processus sélectionnés ?"
+      },
+      "body": "Y compris {names}. Ces processus seront suspendus jusqu’à leur reprise ; leurs fenêtres ne répondront plus et leurs connexions réseau peuvent être coupées.",
+      "on": {
+        "failed": "Impossible de suspendre les processus sélectionnés. {error}",
+        "done": {
+          "one": "{count} processus suspendu.",
+          "many": "{count} processus suspendus.",
+          "other": "{count} processus suspendus."
+        }
+      },
+      "off": {
+        "failed": "Impossible de reprendre les processus sélectionnés. {error}",
+        "done": {
+          "one": "{count} processus repris.",
+          "many": "{count} processus repris.",
+          "other": "{count} processus repris."
+        }
+      }
+    },
+    "priority": {
+      "confirmTitle": {
+        "one": "Définir la priorité de {count} processus sélectionné sur Temps réel ?",
+        "many": "Définir la priorité des {count} processus sélectionnés sur Temps réel ?",
+        "other": "Définir la priorité des {count} processus sélectionnés sur Temps réel ?"
+      },
+      "failed": "Impossible de modifier la priorité des processus sélectionnés. {error}",
+      "done": {
+        "one": "La priorité de {count} processus a été définie sur {priority}.",
+        "many": "La priorité de {count} processus a été définie sur {priority}.",
+        "other": "La priorité de {count} processus a été définie sur {priority}."
+      }
+    },
+    "ioPriority": {
+      "failed": "Impossible de modifier la priorité d’I/O des processus sélectionnés. {error}",
+      "done": {
+        "one": "La priorité d’I/O de {count} processus est désormais « {priority} ».",
+        "many": "La priorité d’I/O de {count} processus est désormais « {priority} ».",
+        "other": "La priorité d’I/O de {count} processus est désormais « {priority} »."
+      }
+    },
+    "memoryPriority": {
+      "failed": "Impossible de modifier la priorité mémoire des processus sélectionnés. {error}",
+      "done": {
+        "one": "La priorité mémoire de {count} processus est désormais « {priority} ».",
+        "many": "La priorité mémoire de {count} processus est désormais « {priority} ».",
+        "other": "La priorité mémoire de {count} processus est désormais « {priority} »."
+      }
+    },
+    "efficiency": {
+      "on": {
+        "failed": "Impossible d’activer le mode d’efficacité pour les processus sélectionnés. {error}",
+        "done": {
+          "one": "Mode d’efficacité activé pour {count} processus.",
+          "many": "Mode d’efficacité activé pour {count} processus.",
+          "other": "Mode d’efficacité activé pour {count} processus."
+        }
+      },
+      "off": {
+        "failed": "Impossible de désactiver le mode d’efficacité pour les processus sélectionnés. {error}",
+        "done": {
+          "one": "Mode d’efficacité désactivé pour {count} processus.",
+          "many": "Mode d’efficacité désactivé pour {count} processus.",
+          "other": "Mode d’efficacité désactivé pour {count} processus."
+        }
+      }
+    },
+    "cores": {
+      "failed": "Impossible de modifier les cœurs utilisés par les processus sélectionnés. {error}",
+      "done": "Les processus sélectionnés utilisent désormais ces cœurs : {cores}.",
+      "lifted": "Les processus sélectionnés peuvent de nouveau utiliser tous les cœurs.",
+      "undone": "La modification des cœurs des processus sélectionnés a été annulée.",
+      "held": "Une autre limite s’applique à certains des processus sélectionnés. Cœurs réellement utilisables : {cores}.",
+      "confined": "L’affinité des processus sélectionnés a été supprimée, mais certains ne peuvent utiliser que les cœurs de leur groupe de processeurs actuel jusqu’à leur redémarrage."
+    }
+  },
+  "window": {
+    "failed": "Impossible de contrôler la fenêtre de {name}. {error}",
+    "error": {
+      "accessDenied": "Accès refusé. Exécutez Argus en tant qu’administrateur et réessayez.",
+      "accessDeniedPrivileged": "La fenêtre a refusé l’opération, même avec les droits d’administrateur.",
+      "windowRejected": "La fenêtre a refusé l’opération.",
+      "notFound": "La fenêtre a été fermée ou le processus est déjà terminé.",
+      "refused": "Argus n’autorise pas le contrôle de cette fenêtre."
+    }
+  },
+  "error": {
+    "accessDenied": "Accès refusé. Activez le service privilégié dans les paramètres ou exécutez Argus en tant qu’administrateur.",
+    "accessDeniedPrivileged": "Windows a refusé l’opération, même avec les droits d’administrateur. Ce processus est peut-être protégé par Windows ou par un logiciel de sécurité.",
+    "serviceOutdated": "Accès refusé. La version du service privilégié est incompatible ; mettez le service à jour et réessayez.",
+    "refused": "Argus n’autorise pas cette opération sur ce processus.",
+    "notFound": "Le processus est déjà terminé.",
+    "notFoundNamed": "{name} est déjà terminé."
+  },
+  "cores": {
+    "failed": "Impossible de modifier les cœurs utilisés par {name}. {error}",
+    "partial": {
+      "one": "Cœurs modifiés pour {count} processus ; non modifiés : {failed}. {error}",
+      "many": "Cœurs modifiés pour {count} processus ; non modifiés : {failed}. {error}",
+      "other": "Cœurs modifiés pour {count} processus ; non modifiés : {failed}. {error}"
+    },
+    "done": "{name} utilise désormais ces cœurs : {cores}.",
+    "lifted": "{name} peut de nouveau utiliser tous les cœurs.",
+    "undone": "La modification des cœurs de {name} a été annulée.",
+    "held": "Une autre limite s’applique à {name}. Cœurs réellement utilisables : {cores}.",
+    "confined": "L’affinité de {name} a été supprimée, mais seuls les cœurs de son groupe de processeurs actuel sont utilisables jusqu’à son redémarrage."
+  }
+}

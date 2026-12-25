@@ -1,0 +1,50 @@
+{
+  "about": "用 expectSame 核对进程树折叠、展开和搜索时的名称列宽度，覆盖浏览器标签页和单进程 WebView2 标题变化。用 inspectLayout 核对启动器下的浏览器名称。",
+  "window": [1600, 1000],
+  "steps": [
+    { "note": "A tree whose deepest branch has the longest names: the automatic widths measure it folded or not." },
+    { "control": { "page": "processes", "view": "tree", "details": false, "motion": "off", "pointerOutside": true,
+        "preference": { "processSort": { "key": "pid", "desc": false } },
+        "sample": { "set": { "/system/processCount": 6, "/processes": [
+          { "pid": 100, "ppid": 0, "createTime": 1, "name": "alpha.exe", "description": "Alpha", "path": "C:/Examples/alpha.exe", "cpu": 4, "privateWs": 104857600, "appWindow": true },
+          { "pid": 110, "ppid": 100, "createTime": 2, "name": "worker.exe", "description": "Worker", "path": "C:/Examples/worker.exe", "cpu": 2, "privateWs": 52428800 },
+          { "pid": 111, "ppid": 110, "createTime": 3, "name": "nested-helper.exe", "description": "Nested helper, longer", "path": "C:/Examples/Deeply/Nested/Folders/nested-helper.exe", "cpu": 1, "privateWs": 26214400 },
+          { "pid": 112, "ppid": 111, "createTime": 4, "name": "innermost-helper.exe", "description": "Innermost helper, longest of all", "path": "C:/Examples/Deeply/Nested/Folders/innermost-helper.exe", "cpu": 1, "privateWs": 26214400 },
+          { "pid": 200, "ppid": 0, "createTime": 1, "name": "beta.exe", "description": "Beta", "path": "C:/Examples/beta.exe", "cpu": 3, "privateWs": 83886080, "appWindow": true },
+          { "pid": 210, "ppid": 200, "createTime": 2, "name": "task.exe", "description": "Task", "path": "C:/Examples/task.exe", "cpu": 1, "privateWs": 26214400 }
+        ] } } },
+      "wait": 1500, "inspect": "layout", "label": "folded",
+      "expect": { "processTree.visibleRows": 2, "processTree.visibleChildren": 0 } },
+    { "inspect": "columns", "label": "folded-widths", "capture": "folded" },
+
+    { "note": "Every branch open: the widths stay." },
+    { "control": { "headerMenu": "name" } },
+    { "control": { "keys": ["enter"] }, "inspect": "layout", "label": "expanded",
+      "expect": { "processTree.visibleRows": 6 } },
+    { "inspect": "columns", "label": "expanded-widths", "capture": "expanded", "expectSame": { "state.visible.0.width": "folded-widths" } },
+
+    { "note": "A search that leaves only the short names: the widths stay." },
+    { "control": { "query": "beta" }, "wait": 800, "inspect": "layout", "label": "search",
+      "expect": { "processTree.visibleRows": 1, "processTree.searching": true } },
+    { "inspect": "columns", "label": "search-widths", "capture": "search", "expectSame": { "state.visible.0.width": "folded-widths" } },
+    { "control": { "query": "" }, "wait": 800, "inspect": "columns", "label": "cleared-widths", "expectSame": { "state.visible.0.width": "folded-widths" } },
+
+    { "control": { "preference": { "processColumns": { "selected": ["name","pid","cpu"], "autoWidth": true, "fullWidth": false } },
+        "sample": { "set": { "/system/processCount": 3, "/windows": [], "/processes": [
+          { "pid": 310, "createTime": 1, "name": "launcher.exe", "description": "Launcher" },
+          { "pid": 311, "ppid": 310, "createTime": 2, "name": "msedge.exe", "description": "Contoso Browser", "subprocess": { "role": "browser", "workUnits": [{"kind":1000,"title":"Browser"}] } },
+          { "pid": 312, "ppid": 311, "createTime": 3, "name": "msedge.exe", "description": "Contoso Browser", "subprocess": { "role": "renderer", "workUnits": [{"kind":1005,"title":"Tab: Contoso documentation and reference material for developers working on very long titles in automatic columns"}] } }
+        ] } } }, "inspect": "columns", "label": "browser-folded" },
+    { "control": { "headerMenu": "name" } },
+    { "control": { "keys": ["enter"] }, "inspect": "layout", "label": "browser-open",
+      "expect": { "processTree.visibleRows": 3, "processTree.titles.1": "Contoso Browser" } },
+    { "inspect": "columns", "label": "browser-expanded", "capture": "browser-expanded", "expectSame": { "state.visible.0.width": "browser-folded" } },
+
+    { "control": { "view": "apps", "sample": { "set": { "/system/processCount": 1, "/processes": [
+          { "pid": 410, "createTime": 1, "name": "msedgewebview2.exe", "webView": { "browserPid":410, "hostName":"Contoso", "role":"renderer" },
+            "subprocess": { "role":"renderer", "workUnits":[{"kind":1005,"title":"Page"}] } }
+        ] } } }, "inspect": "columns", "label": "web-short" },
+    { "control": { "sample": { "set": { "/processes/0/subprocess/workUnits/0/title": "Tab: Contoso documentation and reference material for developers working on very long titles in automatic columns" } } },
+      "inspect": "columns", "label": "web-long", "capture": "web-long", "expectSame": { "state.visible.0.width": "web-short" } }
+  ]
+}

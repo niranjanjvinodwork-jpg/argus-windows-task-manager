@@ -1,0 +1,60 @@
+{
+  "title": "¿Qué utiliza el archivo?",
+  "intro": "Suelte un archivo o carpeta en la ventana para comprobarlo.",
+  "dropZone": "Suelte archivos o carpetas en la ventana, o",
+  "pickFile": "Seleccionar archivo",
+  "pickFolder": "Seleccionar carpeta",
+  "recheck": "Volver a comprobar",
+  "checking": "Comprobando…",
+  "error": {
+    "notFound": "No se pudo encontrar el archivo o la carpeta.",
+    "failed": "Error al comprobar: {error}"
+  },
+  "none": "No se encontraron procesos que usen esta ruta.",
+  "found": {
+    "one": "Se ha encontrado {count} proceso que utiliza estos archivos o carpetas.",
+    "many": "Se han encontrado {count} procesos que utilizan estos archivos o carpetas.",
+    "other": "Se han encontrado {count} procesos que utilizan estos archivos o carpetas."
+  },
+  "kind": {
+    "service": "Servicio",
+    "explorer": "Explorador de archivos",
+    "console": "Consola",
+    "critical": "Crítico del sistema"
+  },
+  "service": "Servicio {name}",
+  "handleCount": {
+    "one": "{count} identificador",
+    "many": "{count} identificadores",
+    "other": "{count} identificadores"
+  },
+  "showProcess": "Mostrar en Procesos",
+  "end": "Finalizar tarea",
+  "checked": {
+    "one": "Se comprobó {count} archivo. {handles}",
+    "many": "Se comprobaron {count} archivos. {handles}",
+    "other": "Se comprobaron {count} archivos. {handles}"
+  },
+  "handles": {
+    "service": {
+      "one": "El servicio privilegiado comprobó {count} identificador.",
+      "many": "El servicio privilegiado comprobó {count} identificadores.",
+      "other": "El servicio privilegiado comprobó {count} identificadores."
+    },
+    "local": {
+      "one": "Se comprobó {count} identificador localmente.",
+      "many": "Se comprobaron {count} identificadores localmente.",
+      "other": "Se comprobaron {count} identificadores localmente."
+    },
+    "unfinished": "La consulta de identificadores no ha finalizado."
+  },
+  "incomplete": "Los resultados están incompletos. Procesos inaccesibles: {denied}; identificadores ilegibles: {skipped}; consultas con tiempo de espera agotado: {timeouts}. {limit}",
+  "limitReached": "Se alcanzó el límite de consultas.",
+  "serviceHint": "Habilite el servicio privilegiado en Configuración para verificar más procesos del sistema.",
+  "unchecked": {
+    "one": "No se pudo comprobar {count} archivo más.",
+    "many": "No se pudieron comprobar {count} archivos más.",
+    "other": "No se pudieron comprobar {count} archivos más."
+  },
+  "truncated": "La carpeta tiene demasiados archivos; solo se comprobaron los primeros {count}."
+}

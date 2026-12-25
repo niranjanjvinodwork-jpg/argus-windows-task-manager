@@ -1,0 +1,89 @@
+{
+  "state": {
+    "running": "Wird ausgeführt",
+    "stopped": "Beendet",
+    "startPending": "Wird gestartet",
+    "stopPending": "Wird beendet",
+    "paused": "Angehalten",
+    "pausePending": "Wird angehalten",
+    "continuePending": "Wird fortgesetzt"
+  },
+  "startType": {
+    "auto": "Automatisch",
+    "autoDelayed": "Automatisch (verzögerter Start)",
+    "manual": "Manuell",
+    "disabled": "Deaktiviert",
+    "boot": "Start",
+    "system": "System",
+    "pending": "{type} nach Neustart"
+  },
+  "filter": {
+    "all": "Alle",
+    "running": "Wird ausgeführt",
+    "stopped": "Beendet"
+  },
+  "search": "Nach Dienstname, Beschreibung oder PID suchen",
+  "control": {
+    "start": "Dienst starten",
+    "stop": "Dienst beenden",
+    "restart": "Dienst neu starten",
+    "openConsoleTitle": "Windows-Diensteverwaltung öffnen"
+  },
+  "menu": {
+    "startType": "Starttyp: {type}",
+    "copyName": "Dienstnamen kopieren"
+  },
+  "delete": {
+    "title": "Dienst {name} löschen?",
+    "body": "Der Dienst {service} und seine Einstellungen werden entfernt. Dies kann nicht rückgängig gemacht werden; die Programmdateien des Dienstes bleiben erhalten.",
+    "running": "Der Dienst ist noch nicht beendet; Windows entfernt ihn, sobald er beendet ist.",
+    "system": "Das Dienstprogramm liegt im Windows-Ordner. Wird der Dienst gelöscht, können Systemfunktionen ausfallen oder Windows kann möglicherweise nicht mehr starten.",
+    "done": "Dienst {name} wurde gelöscht.",
+    "pending": "Dienst {name} ist zum Löschen markiert. Windows entfernt ihn, sobald er beendet ist und kein anderes Programm ihn mehr verwendet.",
+    "error": {
+      "accessDenied": "Zugriff verweigert: Dienst {name} konnte nicht gelöscht werden. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus.",
+      "notFound": "Dienst {name} wurde nicht gefunden.",
+      "refused": "Dienst {name} kann nicht gelöscht werden.",
+      "serviceOutdated": "Zugriff verweigert: Dienst {name} konnte nicht gelöscht werden. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
+      "generic": "Dienst {name} konnte nicht gelöscht werden: {error}",
+      "accessDeniedPrivileged": "Windows hat das Löschen des Dienstes „{name}“ abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Dienst."
+    }
+  },
+  "copied": {
+    "name": "Dienstname"
+  },
+  "column": {
+    "display": "Dienst",
+    "startType": "Starttyp",
+    "description": "Beschreibung"
+  },
+  "loading": "Dienste werden gelesen…",
+  "noMatch": "Keine passenden Dienste",
+  "clearFilter": "Filter zurücksetzen",
+  "summary": "{running} von {total} Diensten werden ausgeführt",
+  "manageHint": "Zum Verwalten der meisten Dienste sind der privilegierte Dienst oder Administratorrechte erforderlich.",
+  "packaged": {
+    "title": "Starttyp in der Registrierung ändern?",
+    "body": "Windows hat die Änderung des Starttyps für den Paketdienst „{name}“ abgelehnt. Argus kann „{type}“ im Registrierungsschlüssel des Dienstes speichern.\n\nDie Dienstliste zeigt an, wenn ein Windows-Neustart erforderlich ist. Ein App-Update kann den vorherigen Starttyp wiederherstellen.",
+    "confirm": "In Registrierung schreiben",
+    "done": "Starttyp in die Registrierung geschrieben."
+  },
+  "error": {
+    "accessDenied": "Keine Berechtigung zum Ändern des Dienstes „{name}“. Aktivieren Sie den privilegierten Dienst in den Einstellungen oder führen Sie Argus als Administrator aus.",
+    "notFound": "Dienst {name} wurde nicht gefunden.",
+    "refused": "Argus kann den Dienst {name} nicht ändern.",
+    "serviceOutdated": "Dienst {name} konnte nicht geändert werden: Zugriff verweigert. Die Version des privilegierten Dienstes ist nicht kompatibel; aktualisieren Sie den Dienst und versuchen Sie es erneut.",
+    "accessDeniedPrivileged": "Windows hat die Änderung am Dienst „{name}“ abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Dienst."
+  },
+  "failed": {
+    "start": "Dienst {name} konnte nicht gestartet werden: {error}",
+    "stop": "Dienst {name} konnte nicht beendet werden: {error}",
+    "restart": "Dienst {name} konnte nicht neu gestartet werden: {error}",
+    "startType": "Der Starttyp des Dienstes {name} konnte nicht geändert werden: {error}"
+  },
+  "cause": {
+    "notFound": "Der Dienst wurde nicht gefunden.",
+    "refused": "Argus lässt diesen Vorgang für den Dienst nicht zu.",
+    "accessDeniedPrivileged": "Windows hat den Vorgang abgelehnt. Möglicherweise schützt Windows oder eine Sicherheitssoftware diesen Dienst."
+  }
+}

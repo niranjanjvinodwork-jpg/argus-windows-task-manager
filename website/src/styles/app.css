@@ -1,0 +1,12 @@
+/* The site's own styles sit above Tailwind's reset and below Fumadocs'
+   components and utilities, so site rules never restyle the docs.
+   Marketing pages load site-route.css via SiteFrame; documentation loads
+   docs-route.css via the docs layout; search dialog loads its own minimal CSS on demand.
+   Tailwind's `properties` layer (the --tw-* defaults for browsers without
+   @property: Safari before 16.4, Firefox before 128) must come first, as in
+   Tailwind's own output: named later, by the route styles, it would outrank
+   the utilities and reset their variables. */
+@layer properties, theme, base, site, search-dialog, components, utilities;
+
+@import "./tokens.css" layer(site);
+@import "./shared.css";

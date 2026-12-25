@@ -1,0 +1,60 @@
+{
+  "title": "Processus utilisant le fichier",
+  "intro": "Déposez un fichier ou un dossier sur la fenêtre pour le vérifier.",
+  "dropZone": "Déposez des fichiers ou des dossiers sur la fenêtre, ou",
+  "pickFile": "Choisir un fichier",
+  "pickFolder": "Choisir un dossier",
+  "recheck": "Vérifier à nouveau",
+  "checking": "Vérification…",
+  "error": {
+    "notFound": "Impossible de trouver le fichier ou le dossier.",
+    "failed": "Échec de la vérification : {error}"
+  },
+  "none": "Aucun processus n’utilise ce chemin.",
+  "found": {
+    "one": "{count} processus utilise ces fichiers ou dossiers.",
+    "many": "{count} processus utilisent ces fichiers ou dossiers.",
+    "other": "{count} processus utilisent ces fichiers ou dossiers."
+  },
+  "kind": {
+    "service": "Service",
+    "explorer": "Explorateur de fichiers",
+    "console": "Console",
+    "critical": "Système critique"
+  },
+  "service": "Service {name}",
+  "handleCount": {
+    "one": "{count} handle",
+    "many": "{count} handles",
+    "other": "{count} handles"
+  },
+  "showProcess": "Afficher dans les processus",
+  "end": "Fin de tâche",
+  "checked": {
+    "one": "{count} fichier vérifié. {handles}",
+    "many": "{count} fichiers vérifiés. {handles}",
+    "other": "{count} fichiers vérifiés. {handles}"
+  },
+  "handles": {
+    "service": {
+      "one": "Le service privilégié a vérifié {count} handle.",
+      "many": "Le service privilégié a vérifié {count} handles.",
+      "other": "Le service privilégié a vérifié {count} handles."
+    },
+    "local": {
+      "one": "{count} handle vérifié localement.",
+      "many": "{count} handles vérifiés localement.",
+      "other": "{count} handles vérifiés localement."
+    },
+    "unfinished": "La requête de handle n’a pas abouti."
+  },
+  "incomplete": "Les résultats sont incomplets. Processus inaccessibles : {denied} ; handles illisibles : {skipped} ; requêtes expirées : {timeouts}. {limit}",
+  "limitReached": "La limite de requêtes a été atteinte.",
+  "serviceHint": "Activez le service privilégié dans Paramètres pour vérifier davantage de processus système.",
+  "unchecked": {
+    "one": "{count} autre fichier n’a pas pu être vérifié.",
+    "many": "{count} autres fichiers n’ont pas pu être vérifiés.",
+    "other": "{count} autres fichiers n’ont pas pu être vérifiés."
+  },
+  "truncated": "Le dossier contient trop de fichiers ; seuls les premiers {count} ont été vérifiés."
+}

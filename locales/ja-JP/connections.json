@@ -1,0 +1,64 @@
+{
+  "filter": {
+    "all": {
+      "label": "すべて"
+    },
+    "listen": {
+      "label": "待ち受け中"
+    },
+    "established": {
+      "label": "確立済み"
+    }
+  },
+  "protocolFilter": {
+    "tcp": "TCP",
+    "tcp6": "TCPv6",
+    "udp": "UDP",
+    "udp6": "UDPv6"
+  },
+  "state": {
+    "listen": "待ち受け中",
+    "established": "確立済み",
+    "synSent": "接続中",
+    "synReceived": "接続を受け入れ中",
+    "finWait1": "切断中",
+    "finWait2": "切断中",
+    "closeWait": "切断待ち",
+    "closing": "切断中",
+    "lastAck": "切断中",
+    "timeWait": "タイムアウト待ち",
+    "closed": "切断済み"
+  },
+  "menu": {
+    "end": "{name} を終了",
+    "close": "この接続を閉じる",
+    "copyLocal": "ローカルアドレスをコピー",
+    "copyRemote": "リモートアドレスをコピー"
+  },
+  "copied": {
+    "local": "ローカルアドレス",
+    "remote": "リモートアドレス"
+  },
+  "search": "ポート、アドレス、プロセス（例：8080）",
+  "column": {
+    "process": "プロセス",
+    "protocol": "プロトコル",
+    "localAddress": "ローカル アドレス",
+    "localPort": "ローカル ポート",
+    "remoteAddress": "リモート アドレス",
+    "remotePort": "リモート ポート"
+  },
+  "exited": "終了済み",
+  "unowned": "所有プロセスなし",
+  "loading": "接続を読み取り中…",
+  "noMatch": "一致する接続がありません",
+  "noMatchPort": "一致する接続がありません：ポート {port} を使用しているプログラムはありません",
+  "clearFilter": "フィルターを解除",
+  "note": "接続をダブルクリックすると対応するプロセスに移動します。",
+  "close": {
+    "failed": "接続 {local} → {remote} を閉じられませんでした。{error}",
+    "error": {
+      "accessDeniedPrivileged": "管理者権限で実行しても、Windows はこの操作を拒否しました。"
+    }
+  }
+}

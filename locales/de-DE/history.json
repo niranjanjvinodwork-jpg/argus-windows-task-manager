@@ -1,0 +1,415 @@
+{
+  "metric": {
+    "peak": "Höchstens {value}"
+  },
+  "copied": {
+    "name": "Name",
+    "namePid": "Name und PID"
+  },
+  "noRecordAt": "Keine Aufzeichnung für diesen Zeitpunkt",
+  "earliest": "Frühester Datensatz",
+  "note": "Aufzeichnung in der Regel alle 5 Sekunden, bei langsamerer Erfassung im Hintergrund entsprechend seltener. Für die letzten 10 Minuten ist jeder Messwert verfügbar.",
+  "off": "Die Verlaufsaufzeichnung ist ausgeschaltet. <link>Einstellungen öffnen</link>",
+  "watch": {
+    "title": "Prozessbeobachtung",
+    "empty": "Im Kontextmenü oder in den Details eines Prozesses „Prozess beobachten“ wählen, um Speicher, CPU, GPU, Datenträger und Netzwerk des Programms fortlaufend aufzuzeichnen, auch unterhalb der Spitzenliste.",
+    "openProcesses": "Zu den Prozessen",
+    "start": "Prozess beobachten",
+    "stop": "Aufzeichnung stoppen",
+    "delete": "Aufzeichnung löschen",
+    "note": "Aufzeichnungen bleiben bis zu 7 Tage erhalten; nach einem Neustart von Argus muss die Beobachtung neu gestartet werden.",
+    "metric": {
+      "memory": "Privater Arbeitssatz",
+      "commit": "Privat zugesicherter Speicher"
+    },
+    "state": {
+      "recording": "Aufzeichnung läuft",
+      "gap": "Keine gültige Messung",
+      "exited": "Diese Instanz wurde beendet",
+      "stopped": "Aufzeichnung gestoppt",
+      "interrupted": "Unterbrochen; nicht fortgesetzt",
+      "limit": "Aufzeichnungsgrenze erreicht"
+    },
+    "error": {
+      "unavailable": "Der Sampler antwortete nicht rechtzeitig. Ergebnis unbekannt; vor einem erneuten Versuch den Status prüfen.",
+      "identity": "Die ausgewählte Instanz konnte nicht bestätigt werden. Aktualisieren und erneut versuchen.",
+      "access": "Die aktuellen Rechte reichen zum Lesen dieser Instanz nicht aus.",
+      "existing": "Eine Beobachtung existiert bereits. Vor einer neuen die bisherige stoppen und löschen.",
+      "missing": "Keine Beobachtung vorhanden.",
+      "storage": "Die Aufzeichnung konnte nicht gelesen oder geschrieben werden. Sie wurde gestoppt.",
+      "invalid": "Die Aufzeichnung ist beschädigt oder das Format wird nicht unterstützt. Sie kann gelöscht werden."
+    },
+    "runSummary": "{shown}/{total} Starts angezeigt; {points} gespeicherte Punkte in diesem Start",
+    "damaged": "Einige Einträge sind beschädigt. Die betroffenen Zeiträume bleiben leer.",
+    "earlierRuns": "Frühere Starts",
+    "latestRuns": "Neueste Starts",
+    "waiting": "Warten auf einen weiteren Start",
+    "liveCount": "{count} aktiv",
+    "unconfirmed": "Identität von {count} gleichnamigen Instanzen nicht bestätigt; erneuter Versuch einmal pro Minute.",
+    "column": {
+      "pid": "PID",
+      "started": "Gestartet",
+      "last": "Letzte Aufzeichnung",
+      "duration": "Dauer",
+      "points": "Datensätze",
+      "state": "Status"
+    }
+  },
+  "instanceUnavailable": "Die aufgezeichnete Instanz von {name} (PID {pid}) wurde beendet oder ihre Identität kann nicht bestätigt werden.",
+  "range": {
+    "5m": "5 Minuten",
+    "1h": "1 Stunde",
+    "3h": "3 Stunden",
+    "6h": "6 Stunden",
+    "1d": "1 Tag",
+    "3d": "3 Tage",
+    "7d": "7 Tage",
+    "30d": "30 Tage",
+    "all": "Alles",
+    "custom": "Benutzerdefiniert",
+    "customMenu": "Benutzerdefiniert…"
+  },
+  "now": "Jetzt",
+  "withOffset": "{time} ({offset})",
+  "live": {
+    "on": "Live",
+    "onTitle": "Automatisches Folgen der neuesten Werte pausieren",
+    "off": "Zu den neuesten",
+    "offTitle": "Neuesten Werten wieder folgen (Rechtsklick im Diagramm oder Ende)"
+  },
+  "toast": {
+    "latest": "Zurück bei den neuesten Werten",
+    "paused": "Aktualisierung angehalten"
+  },
+  "menu": {
+    "band": "Bereich vom niedrigsten zum höchsten Wert anzeigen",
+    "settings": "Verlaufseinstellungen…",
+    "needsService": "Benötigt den privilegierten Dienst",
+    "notRecorded": "Nicht aufgezeichnet",
+    "curve": "Kurve im Diagramm anzeigen",
+    "curveOff": "Kurve aus dem Diagramm entfernen",
+    "copy": "Name und PID kopieren",
+    "none": "Keiner",
+    "showTitle": "In der aktuellen Spur anzeigen",
+    "addTitle": "Spur hinzufügen",
+    "overlayTitle": "Zweiten Wert überlagern (rechte Achse)",
+    "byService": "Vom privilegierten Dienst bereitgestellt"
+  },
+  "group": {
+    "cpu": "Prozessor",
+    "memory": "Arbeitsspeicher",
+    "disk": "Speicher",
+    "network": "Netzwerk",
+    "gpu": "Grafik",
+    "battery": "Akku",
+    "system": "System"
+  },
+  "reading": {
+    "long": {
+      "cpu": "CPU-Auslastung",
+      "memUsed": "Belegter Arbeitsspeicher",
+      "disk": "Datenträger lesen und schreiben",
+      "network": "Netzwerk senden und empfangen",
+      "gpu": "GPU-Auslastung",
+      "battery": "Akkustand",
+      "cpuKernel": "CPU-Kernelzeit",
+      "cpuClock": "CPU-Geschwindigkeit",
+      "cpuPower": "CPU-Paketleistung",
+      "cpuTemp": "CPU-Temperatur",
+      "cpuVoltage": "CPU-Kernspannung",
+      "commitUsed": "Zugesicherter Speicher",
+      "memCached": "Speicher im Cache",
+      "memCompressed": "Komprimierter Speicher",
+      "pagedPool": "Ausgelagerter Pool",
+      "nonpagedPool": "Nicht ausgelagerter Pool",
+      "memoryTemp": "Speichertemperatur",
+      "batteryRate": "Lade- und Entladeleistung des Akkus",
+      "batteryVoltage": "Akkuspannung",
+      "batteryTemp": "Akkutemperatur",
+      "processes": "Prozesse",
+      "threads": "Threads",
+      "handles": "Handles"
+    },
+    "short": {
+      "cpuKernel": "Kernelzeit",
+      "cpuClock": "CPU-Takt",
+      "cpuPower": "CPU-Leistung",
+      "cpuTemp": "CPU-Temp.",
+      "cpuVoltage": "CPU-Spannung",
+      "commitUsed": "Zugesichert",
+      "memCached": "Im Cache",
+      "memCompressed": "Komprimiert",
+      "pagedPool": "Ausgel. Pool",
+      "nonpagedPool": "Nicht ausgel. Pool",
+      "memoryTemp": "Speichertemp.",
+      "batteryRate": "Akkuleistung",
+      "batteryVoltage": "Akkuspannung",
+      "batteryTemp": "Akkutemp."
+    }
+  },
+  "device": {
+    "fan": "Lüfter {name}",
+    "diskOf": "{name} lesen und schreiben",
+    "nicOf": "{name} senden und empfangen",
+    "diskActive": "{name} aktive Zeit",
+    "diskResponse": "{name} mittlere Antwortzeit",
+    "deviceTemp": "{name} Temperatur",
+    "gpuUtil": "{name} Auslastung",
+    "gpuDedicated": "{name} dedizierter GPU-Speicher",
+    "gpuShared": "{name} gemeinsamer GPU-Speicher",
+    "gpuPower": "{name} Leistung",
+    "gpuClock": "{name} Geschwindigkeit",
+    "gpuHotspot": "{name} Hotspot-Temperatur",
+    "gpuMemoryTemp": "{name} VRAM-Temperatur",
+    "gpuFan": "{name} Lüfter"
+  },
+  "part": {
+    "read": "Lesen",
+    "write": "Schreiben",
+    "receive": "Empfangen",
+    "send": "Senden"
+  },
+  "gap": {
+    "sleep": "Energiesparmodus",
+    "shutdown": "Heruntergefahren oder neu gestartet",
+    "notRunning": "Argus lief nicht",
+    "off": "Aufzeichnung aus",
+    "unknown": "Keine Aufzeichnungen",
+    "tip": "Keine Aufzeichnungen: {reason}",
+    "missing": "Keine gültige Messung"
+  },
+  "duration": {
+    "seconds": {
+      "one": "{count} Sekunde",
+      "other": "{count} Sekunden"
+    },
+    "minutes": {
+      "one": "{count} Minute",
+      "other": "{count} Minuten"
+    },
+    "hoursMinutes": "{hours} h {minutes} min",
+    "daysHours": "{days} T. {hours} h"
+  },
+  "drop": {
+    "overlay": "Auf dieser Spur überlagern (rechte Achse)",
+    "lane": "Neue Spur",
+    "move": "Hierher verschieben"
+  },
+  "lane": {
+    "add": "Spur",
+    "addTitle": "Spur hinzufügen",
+    "grip": "Ziehen, um die Reihenfolge zu ändern",
+    "remove": "Diese Spur entfernen"
+  },
+  "overlay": {
+    "add": "Überlagern",
+    "addTitle": "Einen zweiten Wert auf der rechten Achse überlagern",
+    "shared": "Teilt die linke Achse",
+    "right": "Rechte Achse",
+    "remove": "Überlagerung entfernen",
+    "change": "Überlagerten Wert ändern"
+  },
+  "unrecorded": {
+    "title": "Keine Aufzeichnungen für {name}",
+    "hint": "Das benötigte Gerät oder der Leistungsindikator ist möglicherweise nicht verfügbar.",
+    "serviceTitle": "{name} benötigt den privilegierten Dienst",
+    "serviceHint": "Die Aufzeichnung beginnt mit der nächsten Messung nach Aktivierung des Dienstes. Frühere Zeiträume bleiben leer.",
+    "install": "Privilegierten Dienst installieren…",
+    "sensorsState": "Kernelsensoren: {state}",
+    "sensorsOff": "Kernelsensoren sind ausgeschaltet"
+  },
+  "tip": {
+    "second": "Sekundenwert",
+    "every": "Wert alle {seconds} s",
+    "frame": "5-Sekunden-Aufzeichnung",
+    "average": "Mittelwert",
+    "allGpus": "Nutzung aller GPUs (nicht je GPU erfasst)",
+    "gpuMemoryPeaks": "Alle GPU-Adapter · Summe der VRAM-Spitzen je Prozess",
+    "hint": "Klicken zum Fixieren · Rechtsklick zu den neuesten · Esc zum Löschen",
+    "otherPrograms": {
+      "one": "{count} weiteres Programm",
+      "other": "{count} weitere Programme"
+    }
+  },
+  "tab": {
+    "add": "In einer neuen Spur anzeigen",
+    "title": "Klicken zeigt den Wert in der aktuellen Spur; ins Diagramm ziehen überlagert ihn oder fügt eine Spur hinzu",
+    "more": "Weitere Werte"
+  },
+  "table": {
+    "latest": "Prozesse um {time} (neueste)",
+    "moment": "Prozesse um {time}",
+    "range": "Prozesse {range}",
+    "pid": "PID {pid}",
+    "lastSeen": "Als Argus es zuletzt laufen sah: {mark}",
+    "loading": "Wird gelesen…",
+    "modeMoment": "Zeitpunkt",
+    "modeRange": "Bereich",
+    "columns": "Spalten",
+    "chooser": {
+      "moment": "Spalten für „Zeitpunkt“",
+      "range": "Spalten für „Bereich“"
+    },
+    "trend": "Verlaufskurven",
+    "resetColumns": "Standardspalten wiederherstellen",
+    "rest": {
+      "one": "{count} weiterer Prozess",
+      "other": "{count} weitere Prozesse"
+    },
+    "search": "Prozesse suchen",
+    "emptyRange": "In diesem Bereich sind keine Prozesse aufgezeichnet",
+    "netService": "Mit Standardrechten wird zum Aufzeichnen der Netzwerknutzung pro Prozess der privilegierte Dienst benötigt.",
+    "live": "Neueste Prozesse"
+  },
+  "column": {
+    "moment": {
+      "cpu": "CPU",
+      "mem": "Arbeitsspeicher",
+      "disk": "Datenträger",
+      "diskRead": "Datenträger lesen",
+      "diskWrite": "Datenträger schreiben",
+      "io": "I/O",
+      "net": "Netzwerk",
+      "gpu": "GPU",
+      "gpuMem": "Dedizierter GPU-Speicher",
+      "power": "Energieverbrauch",
+      "threads": "Threads",
+      "handles": "Handles"
+    },
+    "range": {
+      "cpu": "CPU (Mittel)",
+      "cpuMax": "CPU (Spitze)",
+      "mem": "Arbeitsspeicher (Spitze)",
+      "disk": "Datenträger gelesen und geschrieben",
+      "diskRead": "Datenträger gelesen",
+      "diskWrite": "Datenträger geschrieben",
+      "io": "I/O übertragen",
+      "net": "Netzwerk übertragen",
+      "gpu": "GPU (Mittel)",
+      "gpuMem": "Dedizierter GPU-Speicher (Spitze)",
+      "power": "Energieverbrauch",
+      "seen": "Aufgezeichnete Zeit",
+      "threads": "Threads",
+      "handles": "Handles"
+    },
+    "trend": "Verlauf · {name}",
+    "trendTitle": "Verlauf im gewählten Bereich, mit dem Wert der obersten Spur"
+  },
+  "trend": {
+    "cpu": "CPU",
+    "mem": "Arbeitsspeicher",
+    "disk": "Datenträger",
+    "net": "Netzwerk",
+    "gpu": "GPU"
+  },
+  "clearCursor": "Cursor entfernen (Esc)",
+  "selection": {
+    "zoom": "Auf Auswahl zoomen"
+  },
+  "copy": {
+    "text": "{name} (PID {pids})"
+  },
+  "error": {
+    "directory": "Wählen Sie einen beschreibbaren Ordner mit vollständigem Pfad; neuer und aktueller Speicherort dürfen einander nicht enthalten.",
+    "standardRights": "Mit Standardrechten kann Argus nicht in diesen Ordner schreiben; nach einem Start mit Standardrechten würde der Verlauf nicht gespeichert. Wählen Sie einen anderen Ordner.",
+    "move": "Der Verlauf konnte nicht verschoben werden. Prüfen Sie, ob das Ziel Dateien mit gleichem Namen enthält, und die Zugriffsrechte beider Ordner.",
+    "save": "Die Verlaufseinstellungen konnten nicht gespeichert werden.",
+    "open": "Der Verlaufsordner konnte nicht im Datei-Explorer geöffnet werden.",
+    "clear": "Der Verlauf konnte nicht gelöscht werden. Prüfen Sie die Ordnerberechtigungen und ob Dateien verwendet werden."
+  },
+  "picker": {
+    "title": "Benutzerdefinierter Zeitraum",
+    "last5m": "Letzte 5 Minuten",
+    "last15m": "Letzte 15 Minuten",
+    "last1h": "Letzte Stunde",
+    "last6h": "Letzte 6 Stunden",
+    "last24h": "Letzte 24 Stunden",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "last7d": "Letzte 7 Tage",
+    "last30d": "Letzte 30 Tage",
+    "all": "Alle Aufzeichnungen",
+    "month": "{month} {year}",
+    "weekdays": "Mo Di Mi Do Fr Sa So",
+    "start": "Beginn",
+    "end": "Ende",
+    "apply": "Anwenden",
+    "follow": "Beim Ende jetzt den neuesten Aufzeichnungen folgen",
+    "overview": "30-Tage-Übersicht und Ereignisse anzeigen",
+    "dayTip": {
+      "one": "{date} · {count} Stunde aufgezeichnet · CPU im Mittel {cpu}",
+      "other": "{date} · {count} Stunden aufgezeichnet · CPU im Mittel {cpu}"
+    },
+    "error": {
+      "format": "Zeiten im Format {example} eingeben",
+      "order": "Das Ende muss nach dem Beginn liegen",
+      "none": "In diesem Zeitraum gibt es keine Aufzeichnungen (die erste stammt vom {first})",
+      "empty": "Noch keine Aufzeichnungen"
+    },
+    "heatTitle": "30-Tage-Übersicht",
+    "heatHint": "Eine Zelle pro Stunde",
+    "noRecord": "Keine Aufzeichnungen",
+    "heat": {
+      "cpu": "CPU-Auslastung",
+      "gpu": "GPU-Auslastung",
+      "mem": "Speicherauslastung",
+      "temp": "CPU-Temperatur",
+      "net": "Netzwerkempfang"
+    },
+    "eventsTitle": "Ereignisse",
+    "eventsCount": {
+      "one": "{range} · {count} Ereignis",
+      "other": "{range} · {count} Ereignisse"
+    },
+    "noEvents": "An den gewählten Tagen gibt es keine Ereignisse",
+    "eventsLoading": "Ereignisse werden gesucht…",
+    "filter": {
+      "all": "Alle",
+      "cpu": "CPU",
+      "temp": "Temperatur",
+      "mem": "Speicher",
+      "gpu": "GPU",
+      "net": "Netzwerk",
+      "disk": "Datenträger",
+      "gap": "Keine Aufzeichnungen"
+    },
+    "event": {
+      "cpu": "Hohe CPU-Last",
+      "temp": "CPU zu heiß",
+      "mem": "Speicher knapp",
+      "gpu": "Lange hohe GPU-Last",
+      "net": "Großer Download",
+      "disk": "Datenträger ausgelastet"
+    },
+    "eventPeak": "{time} · Spitze {peak}"
+  },
+  "chooser": {
+    "search": "Werte suchen",
+    "all": "Alle",
+    "empty": "Keine passenden Werte"
+  },
+  "devicePart": {
+    "diskOf": "Lesen und Schreiben",
+    "diskActive": "Aktive Zeit",
+    "diskResponse": "Mittlere Antwortzeit",
+    "deviceTemp": "Temperatur",
+    "nicOf": "Senden und Empfangen",
+    "gpuUtil": "Auslastung",
+    "gpuDedicated": "Dedizierter GPU-Speicher",
+    "gpuShared": "Gemeinsamer GPU-Speicher",
+    "gpuPower": "Leistung",
+    "gpuClock": "Geschwindigkeit",
+    "gpuHotspot": "Hotspot-Temperatur",
+    "gpuMemoryTemp": "VRAM-Temperatur",
+    "gpuFan": "Lüfter"
+  },
+  "page": {
+    "system": "Systemverlauf"
+  },
+  "notSaved": {
+    "denied": "Der Verlauf wird nicht gespeichert: Argus kann nicht in den Verlaufsordner schreiben.",
+    "full": "Der Verlauf wird nicht gespeichert: Das Laufwerk des Verlaufsordners ist voll.",
+    "other": "Der Verlauf wird nicht gespeichert: Das Schreiben in den Verlaufsordner ist fehlgeschlagen. Details stehen im Diagnoseprotokoll.",
+    "locate": "Speicherort ändern"
+  }
+}

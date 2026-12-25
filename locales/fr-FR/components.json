@@ -1,0 +1,589 @@
+{
+  "sections": {
+    "tray": "Zone de notification",
+    "desktop": "Moniteur de bureau",
+    "taskbar": "Moniteur de barre des tâches",
+    "thresholds": "Seuils",
+    "planned": "Autres composants"
+  },
+  "tray": {
+    "icon": {
+      "title": "Icône de la zone de notification",
+      "desc": "Tous les styles sauf l’icône de l’application reflètent l’utilisation du CPU en direct. Tendance, Part et Chiffre changent de couleur selon l’utilisation du CPU dans « Seuils » ; la couleur de Coureur indique la mémoire utilisée : ambre à partir de 70 %, rouge à partir de 90 %.",
+      "logo": "Icône de l’application",
+      "load": "Tendance",
+      "share": "Part",
+      "number": "Chiffre",
+      "runner": "Coureur"
+    },
+    "card": {
+      "title": "Carte au survol",
+      "desc": "Affiche les mesures en temps réel du CPU, de la mémoire, du GPU et du réseau tant que le pointeur reste sur l’icône. Désactivée, l’info-bulle du système s’affiche."
+    },
+    "menu": {
+      "title": "Clic droit sur l’icône",
+      "desc": "Le panneau rapide affiche les mesures en temps réel, les processus les plus actifs et les actions courantes ; le menu n’affiche que les actions courantes.",
+      "panel": "Panneau rapide",
+      "menu": "Menu"
+    },
+    "moved": {
+      "title": "Zone de notification et composants",
+      "desc": "L’icône, le panneau rapide, le comportement à la fermeture de la fenêtre et l’actualisation dans la zone de notification.",
+      "open": "Ouvrir Composants"
+    },
+    "show": {
+      "title": "Afficher l’icône dans la zone de notification",
+      "desc": "Désactivé, Argus continue de s’exécuter en arrière-plan ; l’échantillonnage, l’historique et les règles se poursuivent.",
+      "exits": "Masquer l’icône n’affecte ni l’échantillonnage, ni l’historique, ni les règles. La fermeture de la fenêtre quitte Argus au lieu de le laisser en arrière-plan.",
+      "onlyRelaunch": "Le raccourci global, le moniteur de barre des tâches et le moniteur de bureau sont désactivés : une fois la fenêtre fermée, seul un nouveau lancement d’Argus la rouvre."
+    },
+    "hide": {
+      "title": "Masquer l’icône de la zone de notification ?",
+      "confirm": "Masquer l’icône",
+      "body": "Une fois masquée, relancez Argus pour rouvrir la fenêtre. L’échantillonnage et les règles continuent en arrière-plan.",
+      "toast": "Icône masquée. Vous pouvez la réafficher à tout moment dans Composants."
+    },
+    "closeQuit": {
+      "title": "Quitter Argus ?",
+      "body": {
+        "both": "Le moniteur de barre des tâches et le moniteur de bureau se fermeront avec Argus. « Continuer » active « Continuer en arrière-plan après la fermeture ».",
+        "taskbar": "Le moniteur de barre des tâches se fermera avec Argus. « Continuer » active « Continuer en arrière-plan après la fermeture ».",
+        "desktop": "Le moniteur de bureau se fermera avec Argus. « Continuer » active « Continuer en arrière-plan après la fermeture »."
+      },
+      "keep": "Continuer",
+      "quit": "Quitter quand même",
+      "dontAsk": "Ne plus demander"
+    }
+  },
+  "metrics": {
+    "title": "Mesures affichées",
+    "group": {
+      "cpu": "CPU",
+      "memory": "Mémoire",
+      "gpu": "GPU",
+      "disk": "Disque",
+      "network": "Réseau",
+      "board": "Carte mère",
+      "other": "Autres"
+    },
+    "all": {
+      "disk": "Disques (intelligent)",
+      "diskDetail": "Débit total, activité/temp. max.",
+      "network": "Tous les adaptateurs réseau",
+      "networkDetail": "Débit total",
+      "board": "Tous les ventilateurs de carte mère",
+      "boardDetail": "Vitesse la plus élevée"
+    },
+    "gpuMemory": "{memory} dédiés",
+    "gpuMain": "{memory} · GPU par défaut",
+    "diskNumber": "Disque {index}",
+    "absent": "Non connecté"
+  },
+  "metric": {
+    "cpu": {
+      "name": "CPU",
+      "short": "CPU",
+      "option": "Utilisation",
+      "tag": "Util."
+    },
+    "cpuTemperature": {
+      "name": "Température CPU",
+      "short": "CPU",
+      "option": "Température",
+      "tag": "Temp."
+    },
+    "cpuClock": {
+      "name": "Fréquence CPU",
+      "short": "CPU",
+      "option": "Fréquence",
+      "tag": "Fréq."
+    },
+    "cpuPower": {
+      "name": "Puissance CPU",
+      "short": "CPU",
+      "option": "Puissance",
+      "tag": "Puiss."
+    },
+    "memory": {
+      "name": "Mémoire",
+      "short": "RAM",
+      "option": "Pourcentage"
+    },
+    "memoryUsed": {
+      "name": "Mémoire utilisée",
+      "short": "RAM",
+      "option": "Utilisée"
+    },
+    "gpu": {
+      "name": "GPU",
+      "short": "GPU",
+      "option": "Utilisation",
+      "tag": "Util."
+    },
+    "gpuTemperature": {
+      "name": "Température GPU",
+      "short": "GPU",
+      "option": "Température",
+      "tag": "Temp."
+    },
+    "gpuMemory": {
+      "name": "Mémoire GPU",
+      "short": "VRAM",
+      "option": "Mémoire",
+      "tag": "VRAM"
+    },
+    "gpuClock": {
+      "name": "Fréquence GPU",
+      "short": "GPU",
+      "option": "Fréquence",
+      "tag": "Fréq."
+    },
+    "gpuPower": {
+      "name": "Puissance GPU",
+      "short": "GPU",
+      "option": "Puissance",
+      "tag": "Puiss."
+    },
+    "gpuFan": {
+      "name": "Ventilateur GPU",
+      "short": "Vent.",
+      "option": "Ventilateur",
+      "tag": "Vent."
+    },
+    "disk": {
+      "name": "Disque",
+      "option": "Lecture/écriture"
+    },
+    "diskActive": {
+      "name": "Temps d’activité disque",
+      "short": "Disque",
+      "option": "Temps d’activité"
+    },
+    "diskTemperature": {
+      "name": "Température disque",
+      "short": "Disque",
+      "option": "Température"
+    },
+    "network": {
+      "name": "Réseau",
+      "option": "Réception/envoi"
+    },
+    "battery": {
+      "name": "Batterie",
+      "short": "Batt.",
+      "option": "Niveau de charge",
+      "tag": "Charge"
+    },
+    "batteryPower": {
+      "name": "Puissance batterie",
+      "short": "Batt.",
+      "option": "Puissance batterie",
+      "tag": "Puiss."
+    },
+    "uptime": {
+      "name": "Durée de fonctionnement",
+      "short": "Durée",
+      "option": "Durée de marche"
+    },
+    "read": "L",
+    "write": "É",
+    "onDevice": "{device} {metric}",
+    "gpuHotspot": {
+      "name": "Température du point chaud GPU",
+      "short": "Pt chaud",
+      "option": "Point chaud",
+      "tag": "Pt chaud"
+    },
+    "gpuMemoryTemperature": {
+      "name": "Température VRAM",
+      "short": "VRAM",
+      "option": "Température VRAM",
+      "tag": "Temp. VRAM"
+    },
+    "memoryTemperature": {
+      "name": "Température de la mémoire",
+      "short": "RAM",
+      "option": "Température"
+    },
+    "boardFan": {
+      "name": "Ventilateur de carte mère",
+      "numbered": "Vent. {index}",
+      "short": "Vent.",
+      "option": "Ventilateur"
+    }
+  },
+  "desktop": {
+    "title": "Moniteur de bureau",
+    "desc": "Affiche les mesures choisies dans une petite fenêtre sur le bureau. Double-cliquez pour ouvrir Argus et cliquez avec le bouton droit pour ouvrir le menu.",
+    "color": {
+      "title": "Couleur des valeurs",
+      "desc": "Couleur des valeurs à l’état normal ; change selon les seuils en cas de dépassement.",
+      "default": "Monochrome",
+      "custom": "Personnalisé",
+      "pick": "Couleur"
+    },
+    "layout": {
+      "title": "Disposition",
+      "panel": "Panneau",
+      "strip": "Bande"
+    },
+    "style": {
+      "title": "Style",
+      "tiles": "Vignettes",
+      "matrix": "Matrice",
+      "list": "Liste",
+      "curves": "Courbes",
+      "gauges": "Jauges",
+      "classic": "Classique"
+    },
+    "grouping": {
+      "title": "Regroupement",
+      "cards": "Cartes",
+      "stripes": "Bandes de couleur",
+      "rules": "Séparateurs"
+    },
+    "topmost": {
+      "title": "Toujours au premier plan"
+    },
+    "locked": {
+      "title": "Verrouiller la position"
+    },
+    "clickThrough": {
+      "title": "Laisser passer les clics",
+      "desc": "Les clics et les glissements atteignent la fenêtre située en dessous. Une fois activée, cette option se désactive depuis la fenêtre d’Argus."
+    },
+    "opacity": {
+      "title": "Opacité"
+    },
+    "menu": {
+      "open": "Ouvrir Argus",
+      "topmost": "Toujours au premier plan",
+      "locked": "Verrouiller la position",
+      "settings": "Modifier le moniteur de bureau…",
+      "hide": "Désactiver le moniteur de bureau",
+      "look": "Disposition",
+      "tiles": "Panneau de vignettes",
+      "matrix": "Panneau matriciel",
+      "list": "Panneau en liste",
+      "curves": "Panneau de courbes",
+      "gauges": "Panneau de jauges",
+      "strip": "Bande"
+    },
+    "background": {
+      "title": "Opacité de l’arrière-plan",
+      "fixed": "Argus s’exécute avec des fenêtres opaques ; ce réglage est sans effet."
+    },
+    "zoom": {
+      "title": "Zoom"
+    },
+    "width": {
+      "title": "Largeur",
+      "brief": "Réduit",
+      "full": "Complet",
+      "double": "Deux colonnes"
+    },
+    "graph": {
+      "title": "Graphique",
+      "desc": "Ce que les vignettes affichent avec leurs valeurs. Le changement s’applique à tous les appareils ; choisissez-en un autre pour un seul sous Contenu.",
+      "curve": "Courbe",
+      "bar": "Barre",
+      "none": "Aucun"
+    },
+    "devices": {
+      "swap": "Permuter les deux mesures"
+    },
+    "card": {
+      "title": "Fiche de mesure au survol",
+      "desc": "Lorsque le pointeur reste sur un groupe de mesures, affiche à côté un aperçu du périphérique et les applications les plus actives. Ne s’affiche pas si « Laisser passer les clics » est activé."
+    }
+  },
+  "taskbar": {
+    "title": "Moniteur de barre des tâches",
+    "desc": "Affiche les mesures choisies dans la barre des tâches. Un clic affiche ou masque la fenêtre ; un clic droit ouvre un panneau pour changer le style et les mesures affichées.",
+    "place": {
+      "title": "Position",
+      "desc": "« Côté gauche » correspond au haut d’une barre des tâches verticale. Si les boutons de la barre des tâches native de Windows 11 sont alignés à gauche, le moniteur reste près de la zone de notification.",
+      "tray": "Près de la zone de notification",
+      "start": "Côté gauche"
+    },
+    "display": {
+      "title": "Écran",
+      "desc": "Si l’écran choisi n’est pas connecté ou n’affiche pas de barre des tâches, le moniteur s’affiche sur l’écran principal.",
+      "primary": "Écran principal",
+      "item": "{name} ({width} × {height})",
+      "unnamed": "Écran {index}",
+      "absent": "Écran déconnecté"
+    },
+    "style": {
+      "title": "Style",
+      "labels": "Étiquettes",
+      "graphs": "Courbes sur deux lignes",
+      "curves": "Courbes",
+      "capsules": "Pastilles",
+      "figures": "Grands chiffres"
+    },
+    "panel": {
+      "settings": "Modifier le moniteur de barre des tâches…",
+      "adjust": "Ajuster la position",
+      "hide": "Désactiver le moniteur de barre des tâches"
+    },
+    "rows": {
+      "title": "Lignes",
+      "two": "Deux lignes",
+      "one": "Une ligne"
+    },
+    "color": {
+      "title": "Couleur des valeurs",
+      "desc": "Couleur des valeurs à l’état normal ; change selon les seuils en cas de dépassement.",
+      "ink": "Monochrome",
+      "tone": "Coloré",
+      "custom": "Personnalisé",
+      "pick": "Couleur"
+    },
+    "labelColor": {
+      "title": "Couleur des libellés",
+      "system": "Monochrome",
+      "device": "Coloré",
+      "custom": "Personnalisé",
+      "pick": "Couleur"
+    },
+    "size": {
+      "title": "Taille du texte",
+      "small": "Petite",
+      "medium": "Moyenne",
+      "large": "Grande"
+    },
+    "opacity": {
+      "title": "Opacité"
+    },
+    "format": {
+      "title": "Format des valeurs",
+      "standard": {
+        "title": "Standard",
+        "desc": "Comme sur le moniteur de bureau"
+      },
+      "compact": {
+        "title": "Compact",
+        "desc": "Débits avec la seule initiale de l’unité"
+      },
+      "steady": {
+        "title": "Stable",
+        "desc": "Moyenne des 3 dernières mesures"
+      },
+      "custom": "Personnalisé",
+      "brief": {
+        "title": "Écriture des débits",
+        "desc": "La forme courte omet B et /s et ne garde que l’initiale de l’unité."
+      },
+      "megabytes": {
+        "title": "Plus petite unité des débits",
+        "desc": "Avec {unit}, les débits inférieurs à 1 {unit} s’affichent aussi en {unit}.",
+        "auto": "Automatique"
+      },
+      "decimals": {
+        "title": "Décimales",
+        "desc": "Décimales des pourcentages, températures et débits ; Automatique reprend le moniteur de bureau.",
+        "auto": "Automatique",
+        "none": "0",
+        "one": "1"
+      },
+      "percent": {
+        "title": "Signe pour cent",
+        "show": "Afficher",
+        "hide": "Masquer"
+      },
+      "average": {
+        "title": "Lissage",
+        "desc": "Affiche la moyenne des dernières mesures ; les mesures, les seuils et l’historique ne changent pas.",
+        "off": "Désactivé",
+        "two": "Moyenne de 2",
+        "three": "Moyenne de 3"
+      },
+      "summary": {
+        "brief": "Débits courts",
+        "megabytes": "Au moins {unit}",
+        "whole": "Nombres entiers",
+        "tenths": "1 décimale",
+        "bare": "Sans signe %"
+      }
+    },
+    "cut": {
+      "title": {
+        "one": "Pas de place dans la barre des tâches pour {count} autre mesure",
+        "many": "Pas de place dans la barre des tâches pour {count} autres mesures",
+        "other": "Pas de place dans la barre des tâches pour {count} autres mesures"
+      },
+      "hint": "Clic droit pour réorganiser ou retirer des mesures",
+      "note": {
+        "one": "Pas de place dans la barre des tâches : {count} mesure en pointillés n’est pas affichée",
+        "many": "Pas de place dans la barre des tâches : {count} mesures en pointillés ne sont pas affichées",
+        "other": "Pas de place dans la barre des tâches : {count} mesures en pointillés ne sont pas affichées"
+      },
+      "tag": "Non affichée"
+    },
+    "detail": {
+      "stat": {
+        "temperature": "Température",
+        "clock": "Fréquence",
+        "power": "Puissance",
+        "used": "Utilisée",
+        "available": "Disponible",
+        "committed": "Validée",
+        "memory": "Mémoire",
+        "read": "Lecture",
+        "write": "Écriture",
+        "connection": "Connexion",
+        "kind": "Type",
+        "link": "Vitesse"
+      },
+      "received": "Réception",
+      "sent": "Envoi",
+      "busiestDisk": "Le plus actif : {disk}",
+      "rest": {
+        "one": "{count} autre processus",
+        "many": "{count} autres processus",
+        "other": "{count} autres processus"
+      },
+      "idle": "Aucun processus ne l’utilise",
+      "allDiskRates": "Les débits par application cumulent tous les disques.",
+      "allNetworkRates": "Les débits par application cumulent toutes les cartes réseau.",
+      "networkUnavailable": "Les données de trafic réseau par processus sont indisponibles.",
+      "more": "Plus d’actions",
+      "performance": "Ouvrir dans Performances",
+      "history": "Voir l’historique"
+    },
+    "font": {
+      "title": "Police",
+      "unsuitable": "La police {name} ne peut pas afficher les mesures. La police par défaut est utilisée."
+    },
+    "fontWeight": {
+      "title": "Graisse du texte",
+      "standard": "Standard",
+      "bold": "Gras"
+    },
+    "offset": {
+      "title": "Décalage",
+      "trayDesc": "Écart par rapport à la zone de notification (à 100 %) pour laisser place à d’autres widgets.",
+      "startDesc": "Écart par rapport au bord gauche de la barre des tâches (à 100 %) pour d’autres widgets.",
+      "topDesc": "Écart par rapport au haut de la barre des tâches (à 100 %) pour d’autres widgets.",
+      "unit": "px",
+      "pixels": "Pixels",
+      "reset": "Rétablir",
+      "roomLeft": "Encore {count} px vers la gauche (le repère indique la limite où tout reste affiché).",
+      "roomRight": "Encore {count} px vers la droite (le repère indique la limite où tout reste affiché).",
+      "roomUp": "Encore {count} px vers le haut (le repère indique la limite où tout reste affiché).",
+      "roomDown": "Encore {count} px vers le bas (le repère indique la limite où tout reste affiché).",
+      "farthest": "À la position la plus éloignée où toutes les mesures s’affichent.",
+      "cut": {
+        "one": "Espace insuffisant : {count} mesure masquée (+{count}).",
+        "many": "Espace insuffisant : {count} mesures masquées (+{count}).",
+        "other": "Espace insuffisant : {count} mesures masquées (+{count})."
+      },
+      "unknown": "Une fois le moniteur de barre des tâches affiché, la position la plus éloignée où toutes les mesures s’affichent est indiquée ici."
+    },
+    "adjust": {
+      "title": "Ajuster la position du moniteur de barre des tâches",
+      "fromTray": "Depuis la zone de notification",
+      "fromStart": "Depuis le bord gauche",
+      "fromTop": "Depuis le bord supérieur",
+      "hint": "Faites glisser le moniteur pour le déplacer ; il s’aimante au bord et au point le plus éloigné qui affiche toutes les valeurs. Un clic ailleurs termine aussi.",
+      "done": "Terminé"
+    },
+    "card": {
+      "title": "Fiche de mesure au survol",
+      "desc": "Lorsque le pointeur reste sur une mesure, affiche un aperçu du périphérique et les applications les plus actives ; sur « +N », énumère les mesures non affichées."
+    }
+  },
+  "planned": {
+    "state": "Prévu",
+    "lookout": {
+      "title": "Vigie",
+      "desc": "Mesures en temps réel et notifications dans une capsule en haut de l’écran."
+    }
+  },
+  "panel": {
+    "label": "Panneau rapide d’Argus",
+    "open": "Ouvrir Argus",
+    "busiest": "Les plus actifs",
+    "update": "La version {version} est prête",
+    "updateHint": "Voir les nouveautés et installer",
+    "install": "Mettre à jour",
+    "settings": "Paramètres de la zone de notification",
+    "quit": "Quitter Argus"
+  },
+  "card": {
+    "click": "Clic : afficher ou masquer la fenêtre",
+    "rightPanel": "Clic droit : ouvrir le panneau rapide",
+    "rightMenu": "Clic droit : ouvrir le menu",
+    "update": "Version {version}"
+  },
+  "thresholds": {
+    "title": "Élevé et critique",
+    "desc": "Communs au moniteur de bureau et à celui de la barre des tâches ; l’icône de la zone de notification suit la ligne Utilisation du CPU, sauf Coureur. Les valeurs passent à l’ambre à « Élevé » et au rouge à « Critique » ; « Durée » fixe le temps de dépassement avant le changement de couleur.",
+    "reading": "Mesure",
+    "now": "Actuel",
+    "high": "Élevé",
+    "critical": "Critique",
+    "hold": "Durée",
+    "atOnce": "Immédiat",
+    "seconds": "{seconds} s",
+    "reported": "Auto",
+    "reset": "Rétablir les valeurs par défaut",
+    "resetAll": "Tout rétablir",
+    "note": "La température du disque utilise par défaut son seuil d’alerte (ou 70 °C) ; la batterie ne s’applique que sur batterie."
+  },
+  "editor": {
+    "edit": "Modifier…",
+    "shows": "{style} · {names}",
+    "showsMore": {
+      "one": "{style} · {names}, etc. ({count} élément)",
+      "many": "{style} · {names}, etc. ({count} éléments)",
+      "other": "{style} · {names}, etc. ({count} éléments)"
+    },
+    "at": "{monitor} › {tab}",
+    "openAt": "Ouvrir dans l’éditeur",
+    "tab": {
+      "content": "Contenu",
+      "look": "Apparence",
+      "window": "Fenêtre",
+      "place": "Position"
+    },
+    "show": "Afficher",
+    "nothing": "Aucune mesure affichée",
+    "remove": "Retirer",
+    "empty": "Aucun appareil n’est affiché. Ajoutez-en un ci-dessous.",
+    "add": "Ajouter un appareil",
+    "back": "Retour",
+    "device": {
+      "readings": "Mesures",
+      "names": "Noms",
+      "graph": "Graphique",
+      "device": "Appareil",
+      "single": "Standard",
+      "double": "Double"
+    },
+    "look": {
+      "size": "Taille",
+      "colors": "Couleur et opacité",
+      "text": "Texte"
+    },
+    "place": {
+      "end": "Côté",
+      "drag": "Glisser sur la barre des tâches",
+      "adjust": "Ajuster la position"
+    },
+    "stage": {
+      "zoomed": "Zoom {zoom} %",
+      "width": "Taille réelle · largeur {width}",
+      "actual": "Taille réelle",
+      "night": "Arrière-plan sombre",
+      "day": "Arrière-plan clair",
+      "white": "Arrière-plan blanc",
+      "taskbar": "Barre des tâches · {display}"
+    },
+    "title": {
+      "desktop": "Modifier le moniteur de bureau",
+      "taskbar": "Modifier le moniteur de barre des tâches"
+    }
+  }
+}

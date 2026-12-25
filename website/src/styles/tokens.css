@@ -1,0 +1,97 @@
+@font-face {
+  font-family: "Geist Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+/* The site speaks the app's visual language: Segoe UI Variable, the Windows
+   accent blue, Mica and Acrylic surfaces with 1px strokes, and the five data
+   colours of the overview strip. Geist covers Latin text where Segoe is missing. */
+:root {
+  color-scheme: light;
+  --font:
+    "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", "Geist Variable",
+    system-ui, "Microsoft YaHei UI", "PingFang SC", "Noto Sans SC", sans-serif;
+  --display:
+    "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI",
+    "Geist Variable", system-ui, "Microsoft YaHei UI", "PingFang SC",
+    "Noto Sans SC", sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --pad: clamp(20px, 4vw, 48px);
+  --max: 1180px;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --header: 56px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-fluent: cubic-bezier(0.1, 0.9, 0.2, 1);
+
+  --bg: #eef1f6;
+  --surface: rgb(255 255 255 / 0.66);
+  --surface-solid: #f8f9fb;
+  --surface-2: rgb(0 0 0 / 0.05);
+  --stroke: rgb(0 0 0 / 0.08);
+  --stroke-2: rgb(0 0 0 / 0.14);
+  --ink: #1b1c22;
+  /* Text without a colour of its own (body): Fumadocs' neutral foreground,
+     which the site has always shown, on every page. */
+  --ink-body: hsl(0 0% 3.9%);
+  --ink-2: #555a68;
+  /* At least 4.5:1 on --bg; --accent-text also on the accent's 16% tint (badges). */
+  --ink-3: #666a7a;
+  --accent: #0067c0;
+  --accent-hover: #1975c5;
+  --accent-text: #005eaf;
+  --on-accent: #ffffff;
+  --glow: rgb(0 103 192 / 0.12);
+  --shadow: 0 10px 30px rgb(20 40 80 / 0.1);
+  --series-cpu: #0a8bbd;
+  --series-mem: #6a52ec;
+  --series-io: #c27a00;
+  --series-net: #1f9d55;
+  --series-gpu: #d6336c;
+  --wall: #cfdcf0;
+  --petal-a: #6aa7ec;
+  --petal-b: #9cc8f5;
+  --petal-c: #3f7fd6;
+  --glass: rgb(243 243 243 / 0.74);
+  --taskbar: rgb(238 240 244 / 0.82);
+  --selection: rgb(0 103 192 / 0.22);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: rgb(255 255 255 / 0.04);
+  --surface-solid: #16171a;
+  --surface-2: rgb(255 255 255 / 0.07);
+  --stroke: rgb(255 255 255 / 0.08);
+  --stroke-2: rgb(255 255 255 / 0.14);
+  --ink: #f1f2f6;
+  --ink-body: hsl(0 0% 92%);
+  --ink-2: #a9adbb;
+  --ink-3: #868a98;
+  --accent: #4cc2ff;
+  --accent-hover: #6ccdff;
+  --accent-text: #6fcfff;
+  --on-accent: #00213b;
+  --glow: rgb(76 194 255 / 0.1);
+  --shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  --series-cpu: #46cff4;
+  --series-mem: #9b8cff;
+  --series-io: #f4b446;
+  --series-net: #4fd18b;
+  --series-gpu: #ff7aa8;
+  --wall: #07142b;
+  --petal-a: #1c5fbf;
+  --petal-b: #2f86d8;
+  --petal-c: #0e3a86;
+  --glass: rgb(32 32 32 / 0.72);
+  --taskbar: rgb(28 28 30 / 0.8);
+  --selection: rgb(76 194 255 / 0.28);
+}

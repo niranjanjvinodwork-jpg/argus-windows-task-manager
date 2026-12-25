@@ -1,0 +1,119 @@
+{
+  "loadingProcesses": "プロセスを読み込み中…",
+  "nav": {
+    "expand": "ナビゲーションを拡張する",
+    "collapse": "ナビゲーションを折りたたむ",
+    "resize": "ナビゲーションのサイズを変更する"
+  },
+  "page": {
+    "processes": "プロセス",
+    "performance": "パフォーマンス",
+    "services": "サービス",
+    "startup": "スタートアップ",
+    "network": "接続",
+    "history": "履歴",
+    "components": "コンポーネント",
+    "settings": "設定",
+    "about": "バージョン情報"
+  },
+  "pageTitle": "{page}（Ctrl+{key}）",
+  "elevation": {
+    "admin": "管理者",
+    "service": "特権サービス",
+    "standard": "標準ユーザー"
+  },
+  "interval": {
+    "label": "更新間隔",
+    "option": "{seconds} 秒ごと"
+  },
+  "background": {
+    "notice": {
+      "minimized": "最小化中の負荷を抑えるため、更新間隔を {from} 秒から {to} 秒に延ばしました。",
+      "tray": "通知領域への常駐中の負荷を抑えるため、更新間隔を {from} 秒から {to} 秒に延ばしました。",
+      "adjust": "調整",
+      "quiet": "今後表示しない"
+    }
+  },
+  "pause": "更新を一時停止",
+  "resume": "更新を再開",
+  "window": {
+    "onTop": "常に手前に表示",
+    "onTopOff": "常に手前に表示を解除"
+  },
+  "more": {
+    "label": "その他の操作",
+    "runTask": "新しいタスクの実行…",
+    "fileLock": "ファイルを使用しているプロセスを検索…",
+    "fileLockDetail": "ドロップも可",
+    "rules": "プロセスのルール…",
+    "exportCsv": "現在のページを CSV としてエクスポート…",
+    "csvFile": "CSV ファイル",
+    "csvSaved": "CSV ファイルをエクスポートしました。",
+    "csvFailed": "CSV ファイルを保存できませんでした。フォルダーへの書き込み権限と、ファイルが使用中かどうかを確認してください。",
+    "csvRows": {
+      "other": "{count}行"
+    }
+  },
+  "details": {
+    "label": "詳細ペイン",
+    "mode": {
+      "open": "常に表示",
+      "auto": "プロセス選択時に表示",
+      "closed": "非表示"
+    },
+    "current": "詳細ペイン：{mode}",
+    "next": "クリックすると「{mode}」に変更します。右クリックで直接選択できます"
+  },
+  "search": {
+    "processes": "名前、PID、パスまたはサービスを検索します",
+    "short": "検索",
+    "clear": "検索をクリア"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "アプリ"
+    },
+    "tree": {
+      "label": "ツリー"
+    },
+    "list": {
+      "label": "一覧"
+    },
+    "treemap": {
+      "label": "分布"
+    }
+  },
+  "status": {
+    "threads": "スレッド",
+    "handles": "ハンドル",
+    "cached": "キャッシュ済み",
+    "pagedPool": "ページ プール",
+    "uptime": "稼働時間",
+    "orderHeld": "並べ替えを一時停止中",
+    "orderHeldHint": "ポインターがプロセス一覧上にある間は行の位置を固定し、値は引き続き更新します。一覧から離れると現在の並べ替えで並べ直します。",
+    "paused": "更新を一時停止中",
+    "holdHint": "プロセス ページとパフォーマンス ページでは Ctrl を押している間、更新を一時停止します",
+    "interval": "{seconds} 秒ごとに更新",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nクリックすると、このバージョンの新機能が表示されます。右クリックしてバージョン番号をコピーします"
+  },
+  "star": {
+    "title": "GitHub で Argus にスターを付ける",
+    "body": "Argus は無料のオープンソース ソフトウェアです。GitHub のスターは、より多くの人に知ってもらうきっかけになり、開発を続ける励みになります。",
+    "open": "GitHub でスターを付ける",
+    "quiet": "今後表示しない",
+    "off": "スターのリマインダーをオフにしました。設定で再度オンにできます。",
+    "settings": "設定を開く"
+  },
+  "portable": {
+    "title": "ポータブル版を実行しています",
+    "body": "ポータブル版はアプリ内更新、スタート メニューのショートカット、Windows のアンインストール項目に対応していません。特権サービス、管理者実行、タスク マネージャー置き換えを有効にした場合は、実行ファイルを削除する前に設定でシステム コンポーネントを整理してください。日常利用にはインストール版をおすすめします（設定と履歴は引き継がれます）。",
+    "website": "ウェブサイトからダウンロード",
+    "github": "GitHub からダウンロード"
+  },
+  "pickWindow": {
+    "label": "ウィンドウからプロセスを特定",
+    "hint": "押したまま対象のウィンドウへドラッグし、離すと所有プロセスを表示します",
+    "dragNotice": "照準を押したまま対象のウィンドウへドラッグし、離すと所有プロセスを表示します。"
+  }
+}

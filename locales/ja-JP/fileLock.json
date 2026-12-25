@@ -1,0 +1,48 @@
+{
+  "title": "ファイルを使用しているプロセス",
+  "intro": "ファイルやフォルダーをウィンドウにドロップして確認できます。",
+  "dropZone": "ファイルまたはフォルダーをウィンドウにドロップするか、",
+  "pickFile": "ファイルを選択",
+  "pickFolder": "フォルダーを選択",
+  "recheck": "再確認",
+  "checking": "確認中…",
+  "error": {
+    "notFound": "ファイルまたはフォルダーが見つかりませんでした。",
+    "failed": "チェックに失敗しました：{error}"
+  },
+  "none": "このパスを使用しているプロセスは見つかりませんでした。",
+  "found": {
+    "other": "これらのファイルまたはフォルダーを使用中のプロセスが {count} 件見つかりました。"
+  },
+  "kind": {
+    "service": "サービス",
+    "explorer": "ファイルエクスプローラー",
+    "console": "コンソール",
+    "critical": "重要なシステム プロセス"
+  },
+  "service": "サービス{name}",
+  "handleCount": {
+    "other": "{count} ハンドル"
+  },
+  "showProcess": "プロセスで表示",
+  "end": "タスクの終了",
+  "checked": {
+    "other": "{count} 個のファイルを確認しました。{handles}"
+  },
+  "handles": {
+    "service": {
+      "other": "特権サービスが {count} 個のハンドルを確認しました。"
+    },
+    "local": {
+      "other": "ローカルで {count} 個のハンドルを確認しました。"
+    },
+    "unfinished": "ハンドル クエリが完了しませんでした。"
+  },
+  "incomplete": "結果は不完全です。アクセスできないプロセス：{denied} 件、読み取れないハンドル：{skipped} 件、検索のタイムアウト：{timeouts} 回。{limit}",
+  "limitReached": "クエリ制限に達しました。",
+  "serviceHint": "設定で特権サービスを有効にして、より多くのシステム プロセスを確認します。",
+  "unchecked": {
+    "other": "ほかに {count} 個のファイルを確認できませんでした。"
+  },
+  "truncated": "フォルダー内のファイルが多いため、最初の {count} 件のみを確認しました。"
+}

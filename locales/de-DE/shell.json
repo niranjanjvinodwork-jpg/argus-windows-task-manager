@@ -1,0 +1,120 @@
+{
+  "loadingProcesses": "Prozesse werden gelesen…",
+  "nav": {
+    "expand": "Navigation erweitern",
+    "collapse": "Navigation einklappen",
+    "resize": "Größe der Navigation ändern"
+  },
+  "page": {
+    "processes": "Prozesse",
+    "performance": "Leistung",
+    "services": "Dienste",
+    "startup": "Autostart",
+    "network": "Verbindungen",
+    "history": "Verlauf",
+    "components": "Komponenten",
+    "settings": "Einstellungen",
+    "about": "Info"
+  },
+  "pageTitle": "{page} (Strg+{key})",
+  "elevation": {
+    "admin": "Administrator",
+    "service": "Privilegierter Dienst",
+    "standard": "Standardbenutzer"
+  },
+  "interval": {
+    "label": "Aktualisierungsintervall",
+    "option": "Alle {seconds} s"
+  },
+  "background": {
+    "notice": {
+      "minimized": "Bei minimiertem Fenster hat Argus alle {to} s statt alle {from} s aktualisiert, um Ressourcen zu sparen.",
+      "tray": "Während Argus im Infobereich ausgeblendet war, wurde alle {to} s statt alle {from} s aktualisiert, um Ressourcen zu sparen.",
+      "adjust": "Anpassen",
+      "quiet": "Nicht erneut erinnern"
+    }
+  },
+  "pause": "Aktualisierung anhalten",
+  "resume": "Aktualisierung fortsetzen",
+  "window": {
+    "onTop": "Immer im Vordergrund",
+    "onTopOff": "Nicht mehr im Vordergrund halten"
+  },
+  "more": {
+    "label": "Weitere Aktionen",
+    "runTask": "Neue Aufgabe ausführen…",
+    "fileLock": "Prozesse suchen, die eine Datei verwenden…",
+    "fileLockDetail": "Auch per Ablegen",
+    "rules": "Prozessregeln…",
+    "exportCsv": "Aktuelle Seite als CSV exportieren…",
+    "csvFile": "CSV-Dateien",
+    "csvSaved": "CSV-Datei exportiert.",
+    "csvFailed": "Die CSV-Datei konnte nicht gespeichert werden. Prüfen Sie die Schreibberechtigung für den Ordner und ob die Datei verwendet wird.",
+    "csvRows": {
+      "one": "{count} Zeile",
+      "other": "{count} Zeilen"
+    }
+  },
+  "details": {
+    "label": "Detailbereich",
+    "mode": {
+      "open": "Immer anzeigen",
+      "auto": "Wird angezeigt, wenn ein Prozess ausgewählt ist",
+      "closed": "Ausblenden"
+    },
+    "current": "Detailbereich: {mode}",
+    "next": "Klicken Sie für „{mode}“; Klicken Sie mit der rechten Maustaste, um auszuwählen"
+  },
+  "search": {
+    "processes": "Nach Name, PID, Pfad oder Dienst suchen",
+    "short": "Suchen",
+    "clear": "Suche löschen"
+  },
+  "viewMode": {
+    "apps": {
+      "label": "Apps"
+    },
+    "tree": {
+      "label": "Baum"
+    },
+    "list": {
+      "label": "Liste"
+    },
+    "treemap": {
+      "label": "Verteilung"
+    }
+  },
+  "status": {
+    "threads": "Threads",
+    "handles": "Handles",
+    "cached": "Im Cache",
+    "pagedPool": "Ausgelagerter Pool",
+    "uptime": "Betriebszeit",
+    "orderHeld": "Sortierung angehalten",
+    "orderHeldHint": "Der Zeiger befindet sich über der Prozessliste: Die Zeilen bleiben an ihrem Platz, die Werte werden weiter aktualisiert. Sobald der Zeiger die Liste verlässt, werden die Zeilen neu sortiert.",
+    "paused": "Aktualisierung angehalten",
+    "holdHint": "Auf den Seiten „Prozesse“ und „Leistung“ Strg gedrückt halten, um kurz anzuhalten",
+    "interval": "Aktualisiert alle {seconds} s",
+    "version": "v{version}",
+    "versionHint": "Argus {version} · {build}\nKlicken, um die Neuerungen dieser Version anzuzeigen; rechtsklicken, um die Versionsnummer zu kopieren"
+  },
+  "star": {
+    "title": "Argus auf GitHub einen Stern geben",
+    "body": "Argus ist kostenlos und quelloffen. Ein Stern auf GitHub hilft anderen, Argus zu finden, und motiviert die Weiterentwicklung.",
+    "open": "Stern auf GitHub vergeben",
+    "quiet": "Nicht erneut erinnern",
+    "off": "Die Stern-Erinnerung wurde deaktiviert. Sie lässt sich in den Einstellungen wieder aktivieren.",
+    "settings": "Einstellungen öffnen"
+  },
+  "portable": {
+    "title": "Dies ist die portable Version",
+    "body": "Die portable Version bietet keine In-App-Updates, keine Startmenüverknüpfung und keinen Windows-Deinstallationseintrag. Wenn Sie den privilegierten Dienst, Administratorstart oder den Task-Manager-Ersatz aktivieren, bereinigen Sie diese vor dem Löschen in den Einstellungen; für den Alltag wird die installierte Version empfohlen (Einstellungen und Verlauf bleiben erhalten).",
+    "website": "Von der Website herunterladen",
+    "github": "Von GitHub herunterladen"
+  },
+  "pickWindow": {
+    "label": "Prozess über Fenster finden",
+    "hint": "Gedrückt halten, auf ein Zielfenster ziehen und loslassen, um den Prozess anzuzeigen",
+    "dragNotice": "Fadenkreuz gedrückt halten, auf ein Zielfenster ziehen und loslassen, um den Prozess anzuzeigen."
+  }
+}

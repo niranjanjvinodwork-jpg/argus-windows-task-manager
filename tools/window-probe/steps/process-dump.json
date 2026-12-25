@@ -1,0 +1,26 @@
+{
+  "about": "核对进程菜单的“调试”与“创建内存转储文件”：单个进程在登记了调试器时（用 `resolve` 送入 `registered_debugger` 结果）两项都有，应用组没有，lsass.exe 的转储项禁用并注明原因；取消登记后“调试”消失；调试的确认框；转储进行中、完成与失败的通知（用 `resolve` 给出结果）。模拟快照不启动调试器、不写转储；真实路径由采集层的子进程测试验证。",
+  "window": [1200, 900],
+  "steps": [
+    {"control":{"page":"processes","view":"apps","details":"closed","motion":"off","preference":{"processSort":{"key":"cpu","desc":true}},"sample":{"set":{"/processes":[{"pid":10001,"createTime":100,"name":"Review.exe","path":"C:/Program Files/Contoso/Review.exe","cpu":3,"workingSet":10485760},{"pid":700,"createTime":50,"name":"lsass.exe","path":"C:/Windows/System32/lsass.exe","cpu":2,"workingSet":10485760},{"pid":10002,"createTime":200,"name":"Pair.exe","path":"C:/Program Files/Contoso/Pair.exe","cpu":1,"workingSet":10485760},{"pid":10003,"ppid":10002,"createTime":300,"name":"Pair.exe","path":"C:/Program Files/Contoso/Pair.exe","cpu":0.5,"workingSet":10485760}]}},"pointerOutside":true},"wait":500},
+    {"control":{"resolve":{"command":"registered_debugger","cache":"debugger","ok":true,"value":"vsjitdebugger.exe"}}},
+    {"control":{"rowMenu":0},"inspect":"menu","label":"single-process","expect":{"state.open":true,"state.items.6":"高级","state.items.11":"打开文件位置"}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"advanced","expect":{"state.submenuItems.0.label":"进程检查","state.submenuItems.1.label":"添加规则","state.submenuItems.3.label":"创建内存转储文件","state.submenuItems.4.label":"调试","state.submenuItems.3.disabled":false,"state.submenuItems.4.disabled":false},"capture":"single-process-menu"},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"rowMenu":1}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"credentials","expect":{"state.submenuItems.3.label":"创建内存转储文件","state.submenuItems.3.disabled":true},"capture":"lsass-menu"},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"rowMenu":2},"inspect":"menu","label":"group","expect":{"state.open":true,"state.items.10":"展开","state.items.11":"打开文件位置"}},
+    {"control":{"keys":["down","down","down","down","enter"]},"inspect":"menu","label":"group-advanced","expect":{"state.submenuItems.length":1,"state.submenuItems.0.label":"添加规则"},"capture":"group-menu"},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"resolve":{"command":"registered_debugger","cache":"debugger","ok":true,"value":null}}},
+    {"control":{"rowMenu":0}},
+    {"control":{"keys":["down","down","down","down","down","enter"]},"inspect":"menu","label":"no-debugger","expect":{"state.submenuItems.length":4,"state.submenuItems.3.label":"创建内存转储文件"}},
+    {"control":{"keys":["escape","escape"]}},
+    {"control":{"dialog":"debug","args":{"pid":10001,"createTime":100,"name":"Review","debugger":"vsjitdebugger.exe"}},"wait":400,"inspect":"layout","label":"debug-confirmation","expect":{"dialog.kind":"debug"},"capture":"debug-confirmation"},
+    {"control":{"keys":["escape"]},"inspect":"layout","label":"debug-cancelled","expect":{"dialog":null}},
+    {"control":{"dialog":"dump","args":{"pid":10001,"createTime":100,"name":"Review"}},"wait":300,"inspect":"layout","label":"dump-writing","expect":{"dialog":null,"toasts.0":"正在为 Review 创建内存转储文件…","skippedRequest.command":"create_dump"},"capture":"dump-writing"},
+    {"control":{"resolve":{"command":"create_dump","args":{"pid":10001,"createTime":100,"name":"Review"},"ok":true,"value":"C:\\Users\\Contoso\\AppData\\Local\\Temp\\Review.DMP"}},"wait":500,"inspect":"layout","label":"dump-done","expect":{"toasts.0":"C:\\\u200bUsers\\\u200bContoso\\\u200bAppData\\\u200bLocal\\\u200bTemp\\\u200bReview.DMP"},"capture":"dump-done"},
+    {"control":{"theme":"light","resolve":{"command":"create_dump","args":{"pid":10001,"createTime":100,"name":"Review"},"ok":false,"value":{"kind":"accessDenied"}}},"wait":500,"capture":"dump-denied-light"}
+  ]
+}

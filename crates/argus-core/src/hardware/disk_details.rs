@@ -1,0 +1,408 @@
+//! On-demand, read-only disk information. Keep device queries off the sampler:
+//! only `HealthLog` is read periodically, on a disk's own worker thread.
+
+mod ata;
+mod ata_health;
+#[cfg(windows)]
+mod io;
+mod legacy;
+mod nvme;
+mod pcie;
+mod scsi;
+mod usb;
+mod usb_bridge;
+
+#[cfg(windows)]
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize, Serializer};
+
+#[cfg(windows)]
+pub(super) use io::HealthLog;
+
+pub use ata::{AtaAttribute, AtaIdentity};
+pub use ata_health::{AtaHealth, AtaMetric, AtaMetricSource};
+pub use legacy::{SmartHealth, SmartSource};
+pub use scsi::{ScsiCounter, ScsiIdentity};
+
+pub use nvme::{NvmeHealth, NvmeIdentity, NvmeTemperature, NvmeThermalManagement, NvmeVersion};
+pub use pcie::{PcieLink, PcieLinkRate};
+pub use usb::{UsbDevice, UsbLink, UsbSpeed};
+
+/// NVMe counters are 128-bit. Decimal strings survive JSON and UI round trips.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(try_from = "String")]
+pub struct DiskCounter(pub u128);
+
+impl TryFrom<String> for DiskCounter {
+    type Error = std::num::ParseIntError;
+    fn try_from(value: String) -> Result<Self, Self::Error> {
+        value.parse().map(Self)
+    }
+}
+
+impl Serialize for DiskCounter {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(&self.0.to_string())
+    }
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DiskDetails {
+    pub index: u32,
+    /// Unix milliseconds when this explicit query started.
+    pub queried_at: u64,
+    pub identity: Option<DiskIdentity>,
+    pub capacity_bytes: Option<u64>,
+    pub volumes: Vec<String>,
+    pub solid_state: Option<bool>,
+    pub logical_sector_bytes: Option<u32>,
+    pub physical_sector_bytes: Option<u32>,
+    /// Windows storage-stack TRIM support, independent of the NVMe capability bit.
+    pub trim_enabled: Option<bool>,
+    pub pcie_link: Option<PcieLink>,
+    pub usb_link: Option<UsbLink>,
+    /// The USB device (bridge chip) a USB disk sits on.
+    pub usb_device: Option<UsbDevice>,
+    /// Service name of the storage driver that serves the disk; None when PnP
+    /// does not name it, or in the reply of an older service.
+    pub driver: Option<String>,
+    pub nvme_identity: Option<NvmeIdentity>,
+    pub nvme_health: Option<NvmeHealth>,
+    pub ata_identity: Option<AtaIdentity>,
+    pub scsi_identity: Option<ScsiIdentity>,
+    pub smart_health: Option<SmartHealth>,
+    /// Derived locally from the model and raw attributes, including older service replies.
+    pub ata_health: Option<AtaHealth>,
+    pub via_service: bool,
+    pub queries: Vec<DiskQueryStatus>,
+}
+
+/// Why the health of a disk that answers is not read: what Argus would have to
+/// know of its model or of its bridge.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UnsupportedDisk {
+    /// A SATA SSD of a family whose SMART attributes are not decoded.
+    SolidState,
+    /// A USB bridge that refuses the standard queries and has no entry in the
+    /// table of those with commands of their own.
+    UsbBridge,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct DiskIdentity {
+    pub model: Option<String>,
+    /// Returned only by this detail API; never added to periodic snapshots/logs.
+    pub serial_number: Option<String>,
+    pub firmware_revision: Option<String>,
+    pub bus: String,
+    pub bus_code: u32,
+    pub removable: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DiskQuery {
+    Open,
+    Identity,
+    Capacity,
+    SeekPenalty,
+    Alignment,
+    Trim,
+    PcieLink,
+    NvmeIdentity,
+    NvmeHealth,
+    FailurePrediction,
+    SmartAccess,
+    AtaIdentity,
+    AtaAttributes,
+    AtaThresholds,
+    AtaStatus,
+    ScsiIdentity,
+    ScsiHealth,
+    ScsiTemperature,
+    ScsiReadErrors,
+    ScsiWriteErrors,
+    /// NVMe Identify and health log through a USB bridge's vendor commands.
+    UsbBridgeIdentity,
+    UsbBridgeHealth,
+    Service,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum DiskQueryState {
+    Ready,
+    Unsupported,
+    AccessDenied,
+    Unavailable,
+    InvalidData,
+    ServiceOutdated,
+    ServiceUnavailable,
+}
+
+impl DiskQueryState {
+    /// The state's name, as it is serialized.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Ready => "ready",
+            Self::Unsupported => "unsupported",
+            Self::AccessDenied => "accessDenied",
+            Self::Unavailable => "unavailable",
+            Self::InvalidData => "invalidData",
+            Self::ServiceOutdated => "serviceOutdated",
+            Self::ServiceUnavailable => "serviceUnavailable",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiskQueryStatus {
+    pub query: DiskQuery,
+    pub state: DiskQueryState,
+    #[serde(default)]
+    pub win32_error: Option<u32>,
+}
+
+#[cfg(any(windows, test))]
+#[derive(Debug)]
+pub(super) struct Failure {
+    pub state: DiskQueryState,
+    pub code: Option<u32>,
+}
+
+#[cfg(any(windows, test))]
+impl Failure {
+    #[cfg(windows)]
+    pub fn native(error: windows::core::Error) -> Self {
+        let hresult = error.code().0 as u32;
+        let code = if hresult >> 16 == 0x8007 {
+            hresult & 0xffff
+        } else {
+            hresult
+        };
+        Self {
+            state: match code {
+                1 | 50 => DiskQueryState::Unsupported,
+                5 | 1314 => DiskQueryState::AccessDenied,
+                _ => DiskQueryState::Unavailable,
+            },
+            code: Some(code),
+        }
+    }
+
+    pub fn invalid() -> Self {
+        Self {
+            state: DiskQueryState::InvalidData,
+            code: None,
+        }
+    }
+}
+
+#[cfg(any(windows, test))]
+pub(super) type DiskResult<T> = std::result::Result<T, Failure>;
+
+impl DiskDetails {
+    #[cfg(windows)]
+    fn empty(index: u32) -> Self {
+        Self {
+            index,
+            queried_at: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_millis() as u64,
+            identity: None,
+            capacity_bytes: None,
+            volumes: Vec::new(),
+            solid_state: None,
+            logical_sector_bytes: None,
+            physical_sector_bytes: None,
+            trim_enabled: None,
+            pcie_link: None,
+            usb_link: None,
+            usb_device: None,
+            driver: None,
+            nvme_identity: None,
+            nvme_health: None,
+            ata_identity: None,
+            scsi_identity: None,
+            smart_health: None,
+            ata_health: None,
+            via_service: false,
+            queries: Vec::new(),
+        }
+    }
+}
+
+/// Queries one PhysicalDrive by number with a zero-access device handle.
+/// Missing devices and unsupported properties are represented in `queries`.
+/// Each call reads fresh data exactly once and closes every handle on return.
+/// Call on a worker. No cache, polling thread, timer, or sampler integration.
+#[cfg(windows)]
+pub fn query(index: u32) -> DiskDetails {
+    let mut details = io::query(index);
+    details.refresh_ata_health();
+    details
+}
+
+/// Fixed read-only ATA/SAT/SCSI queries, called by the existing service.
+/// Opening the device with read/write access grants IOCTL access only: every
+/// command below is an identity or health read. No settings or media are written.
+#[cfg(windows)]
+pub fn query_privileged(index: u32) -> DiskDetails {
+    let mut details = query(index);
+    legacy::supplement(&mut details);
+    details.refresh_ata_health();
+    details
+}
+
+impl DiskDetails {
+    /// Decode existing attributes without querying hardware or changing the service protocol.
+    pub fn refresh_ata_health(&mut self) {
+        self.ata_health = ata_health::decode(self);
+    }
+
+    /// The drive's model. An ATA identity belongs to the device behind a
+    /// bridge, so it wins.
+    pub fn drive_model(&self) -> Option<&str> {
+        self.ata_identity
+            .as_ref()
+            .and_then(|i| i.model.as_deref())
+            .or_else(|| self.identity.as_ref().and_then(|i| i.model.as_deref()))
+    }
+
+    pub fn drive_firmware(&self) -> Option<&str> {
+        self.ata_identity
+            .as_ref()
+            .and_then(|i| i.firmware_revision.as_deref())
+            .or_else(|| {
+                self.identity
+                    .as_ref()
+                    .and_then(|i| i.firmware_revision.as_deref())
+            })
+    }
+
+    fn is_solid_state(&self) -> Option<bool> {
+        self.ata_identity
+            .as_ref()
+            .and_then(|i| i.solid_state)
+            .or(self.solid_state)
+    }
+
+    /// Whether support for this disk is what is missing. Queries that were
+    /// not allowed, not answered in time or not sent do not count: they say
+    /// nothing about the hardware.
+    pub fn unsupported(&self) -> Option<UnsupportedDisk> {
+        if self.nvme_identity.is_some() || self.nvme_health.is_some() {
+            return None;
+        }
+        if let Some(health) = &self.smart_health {
+            return (self.is_solid_state() == Some(true)
+                && !health.attributes.is_empty()
+                && self.ata_health.is_none())
+            .then_some(UnsupportedDisk::SolidState);
+        }
+        // Memory sticks and card readers have no health to read.
+        let fixed = self
+            .identity
+            .as_ref()
+            .is_some_and(|i| i.bus == "usb" && !i.removable)
+            && self.capacity_bytes.is_some_and(|bytes| bytes > 0);
+        let refused = self.queries.iter().any(|status| {
+            status.query == DiskQuery::AtaIdentity
+                && matches!(
+                    status.state,
+                    DiskQueryState::Unsupported | DiskQueryState::InvalidData
+                )
+        });
+        let unlisted = self
+            .usb_device
+            .is_some_and(|device| usb_bridge::plan(device).is_none());
+        (fixed && refused && unlisted).then_some(UnsupportedDisk::UsbBridge)
+    }
+
+    /// The vendor's driver that keeps this disk's health from being read:
+    /// only Windows' own NVMe driver is asked for it (see `io::probe_nvme`).
+    /// RAID is what such drivers often call the bus of the NVMe disks they
+    /// serve. None where the health came from elsewhere.
+    pub fn unasked_driver(&self) -> Option<&str> {
+        const WINDOWS: [&str; 5] = ["stornvme", "storahci", "atapi", "storvsc", "spaceport"];
+        let bus = self.identity.as_ref()?.bus.as_str();
+        (self.nvme_health.is_none()
+            && self.smart_health.is_none()
+            && matches!(bus, "nvme" | "raid"))
+        .then_some(self.driver.as_deref())?
+        .filter(|driver| !WINDOWS.iter().any(|own| own.eq_ignore_ascii_case(driver)))
+    }
+
+    pub fn needs_smart_supplement(&self) -> bool {
+        self.nvme_identity.is_none()
+            && self.nvme_health.is_none()
+            && self.identity.as_ref().is_some_and(|i| {
+                matches!(
+                    i.bus.as_str(),
+                    "ata" | "sata" | "usb" | "scsi" | "sas" | "raid"
+                )
+            })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counters_remain_exact_in_json_values() {
+        let value = DiskCounter(u128::MAX);
+        assert_eq!(serde_json::to_value(value).unwrap(), u128::MAX.to_string());
+        assert_eq!(serde_json::to_value(DiskCounter(0)).unwrap(), "0");
+        assert_eq!(
+            serde_json::from_value::<DiskCounter>(serde_json::to_value(value).unwrap())
+                .unwrap()
+                .0,
+            u128::MAX
+        );
+    }
+
+    #[test]
+    fn a_vendor_driver_explains_only_health_that_nothing_else_told() {
+        let disk = |bus: &str, driver: Option<&str>| -> DiskDetails {
+            serde_json::from_value(serde_json::json!({
+                "identity": {"model": "Contoso SSD", "bus": bus},
+                "driver": driver,
+            }))
+            .unwrap()
+        };
+        for (bus, driver, unasked) in [
+            ("nvme", Some("secnvme"), true),
+            ("nvme", Some("iaStorVD"), true),
+            ("raid", Some("iaStorAC"), true),
+            ("nvme", Some("StorNVMe"), false),
+            ("raid", Some("storahci"), false),
+            ("nvme", None, false),
+            // These answer the queries for SATA and USB disks, or decline them.
+            ("sata", Some("iaStorAC"), false),
+            ("usb", Some("RTSPER"), false),
+        ] {
+            let details = disk(bus, driver);
+            assert_eq!(
+                details.unasked_driver(),
+                driver.filter(|_| unasked),
+                "{bus} {driver:?}"
+            );
+            assert!(details.unsupported().is_none());
+        }
+        let mut answered = disk("nvme", Some("secnvme"));
+        answered.smart_health = Some(
+            serde_json::from_value(serde_json::json!({
+                "source": "ata", "predictFailure": false, "attributes": [], "counters": [],
+            }))
+            .unwrap(),
+        );
+        assert_eq!(answered.unasked_driver(), None);
+        assert_eq!(DiskDetails::default().unasked_driver(), None);
+    }
+}
